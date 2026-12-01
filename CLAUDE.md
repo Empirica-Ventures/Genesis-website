@@ -142,6 +142,9 @@ PNG endpoint — no account or API key needed, it's a plain GET request.
   that redirect's `destination`; the printed code stays valid. The redirect
   is `"permanent": false` on purpose: browsers cache permanent redirects,
   so a phone that scanned it once would keep going to the old form.
+- `qr-code-heavy-backpack.png` — dynamic: encodes
+  `https://www.genesiseducation.solutions/heavy-backpack`, which `vercel.json`
+  redirects (temporarily) to the "Heavy Bagpack" video on Google Drive.
 
 ### Generating a new one
 

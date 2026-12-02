@@ -145,6 +145,9 @@ PNG endpoint — no account or API key needed, it's a plain GET request.
 - `qr-code-heavy-backpack.png` — dynamic: encodes
   `https://www.genesiseducation.solutions/heavy-backpack`, which `vercel.json`
   redirects (temporarily) to the "Heavy Bagpack" video on Google Drive.
+- `qr-code-youtube.png` — dynamic: encodes
+  `https://www.genesiseducation.solutions/youtube`, which `vercel.json`
+  redirects (temporarily) to a Genesis YouTube video.
 
 ### Generating a new one
 

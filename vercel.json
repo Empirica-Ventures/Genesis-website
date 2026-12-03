@@ -12,11 +12,6 @@
       "permanent": false
     },
     {
-      "source": "/hs/p1-s04-v05",
-      "destination": "https://youtu.be/OSOeNqY9Je8",
-      "permanent": false
-    },
-    {
       "source": "/youtube",
       "destination": "https://www.youtube.com/watch?v=i4lTvRNkRP4",
       "permanent": false

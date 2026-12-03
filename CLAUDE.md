@@ -163,6 +163,9 @@ PNG endpoint — no account or API key needed, it's a plain GET request.
   `https://www.genesiseducation.solutions/hs/p1-meet-bhulan`, redirected to the
   Home Schooling Project 1 video "Meet Bhulan" on Google Drive. Home Schooling
   videos live under `/hs/` (e.g. `/hs/p<project>-<short-title>`).
+- `qr-code-hs-p1-animal-groups.png` — dynamic: encodes
+  `https://www.genesiseducation.solutions/hs/p1-animal-groups`, redirected to
+  the Home Schooling Project 1 video "Animal Groups" on Google Drive.
 
 ### Generating a new one
 

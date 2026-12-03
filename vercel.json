@@ -12,6 +12,11 @@
       "permanent": false
     },
     {
+      "source": "/hs/p1-animal-groups",
+      "destination": "https://drive.google.com/file/d/1MzGWml4hjvY-094b5_zE-Z1DH9Xhl0Q_/view?usp=sharing",
+      "permanent": false
+    },
+    {
       "source": "/hs/p1-meet-bhulan",
       "destination": "https://drive.google.com/file/d/14cUyQLK7FrKYaxddOyt2s7foszYh0-KJ/view?usp=drive_link",
       "permanent": false

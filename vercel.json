@@ -12,6 +12,11 @@
       "permanent": false
     },
     {
+      "source": "/hs/p1-my-animal-poem",
+      "destination": "https://drive.google.com/file/d/1xfw8rJ1btivjJ0Om-61DBOgianwQjAO4/view?usp=drive_link",
+      "permanent": false
+    },
+    {
       "source": "/hs/p1-build-a-shoebox",
       "destination": "https://drive.google.com/file/d/1N_Gy2VGc0huZriglNqbWeb6pNMu1j_Fz/view?usp=drive_link",
       "permanent": false

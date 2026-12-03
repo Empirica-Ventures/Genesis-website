@@ -12,6 +12,11 @@
       "permanent": false
     },
     {
+      "source": "/hs/p1-museum-guide",
+      "destination": "https://drive.google.com/file/d/1h8CI-c0xQnA6xDikHJRAfdYY3vIyDFgo/view?usp=drive_link",
+      "permanent": false
+    },
+    {
       "source": "/hs/p1-my-animal-poem",
       "destination": "https://drive.google.com/file/d/1xfw8rJ1btivjJ0Om-61DBOgianwQjAO4/view?usp=drive_link",
       "permanent": false

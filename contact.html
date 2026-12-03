@@ -159,6 +159,10 @@ class Component extends DCLogic {
       if (f.hp) { go(); return; }
       this.setState({ sending: true, failed: false });
       let src = ''; try { src = sessionStorage.getItem('ges_cta') || ''; } catch (x) {}
+      fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ form: 'contact', page: document.title, name: f.name, role: f.role, school: f.school, area: f.area,
+          phone: f.phone, email: f.email, grades: this.state.grades.join(', '), notes: f.notes, source: src || document.referrer || 'direct' })
+      }).catch(() => {});
       fetch('https://formsubmit.co/ajax/hello@genesiseducation.solutions', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ _subject: 'Walkthrough request: ' + f.school + ' (' + f.role + ')', _template: 'table', Name: f.name, Role: f.role, School: f.school, Area: f.area, Phone: f.phone, Email: f.email || '-', Grades: this.state.grades.join(', ') || '-', Notes: f.notes || '-', Lead_source: src || document.referrer || 'direct' })

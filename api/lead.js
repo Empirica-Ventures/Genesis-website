@@ -1,20 +1,26 @@
-// POST /api/lead  { file, page, name, school, phone, email }
-// Forwards a download-form lead to the owner's WhatsApp through CallMeBot
-// (https://www.callmebot.com/blog/free-api-whatsapp-messages/). The download
-// form calls this alongside FormSubmit, without waiting for it, so a slow or
-// failed WhatsApp send never affects the visitor's download.
+// POST /api/lead
+//   download form: { form: 'download', file, page, name, school, phone, email }
+//   contact form:  { form: 'contact', page, name, role, school, area, phone, email, grades, notes, source }
+// Saves the lead for the leads portal (team-leads.html, read back by /api/leads) and, for downloads,
+// forwards it to the owner's WhatsApp through CallMeBot
+// (https://www.callmebot.com/blog/free-api-whatsapp-messages/). Both forms call this alongside
+// FormSubmit without waiting for it, so a slow or failed save or send never affects the visitor.
 //
 // Env vars (Vercel project settings, see .env.example):
 //   CALLMEBOT_PHONE   the WhatsApp number that receives the alerts, e.g. +923001234567
 //   CALLMEBOT_APIKEY  the key CallMeBot sent to that number
+//   BLOB_READ_WRITE_TOKEN  set by the Vercel Blob store (also used by the team upload page)
 'use strict';
 
-const MAX_LEN = 200;
+const { saveLead } = require('./_leads');
 
-function clean(value) {
+const MAX_LEN = 200;
+const MAX_NOTES = 1000;
+
+function clean(value, max = MAX_LEN) {
   if (typeof value !== 'string') return '';
   // drop control characters (incl. newlines) so a field can't fake extra lines in the message
-  return value.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, MAX_LEN);
+  return value.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max);
 }
 
 // A Pakistani mobile as typed on the form (0300 1234567, +92 300..., 92300...) -> 923001234567
@@ -35,35 +41,13 @@ function sameSite(req) {
   }
 }
 
-module.exports = async function handler(req, res) {
-  if (req.method !== 'POST') {
-    res.setHeader('Allow', 'POST');
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-  if (!sameSite(req)) {
-    return res.status(403).json({ error: 'Forbidden' });
-  }
-
-  const body = req.body && typeof req.body === 'object' ? req.body : {};
-  const lead = {
-    file: clean(body.file) || 'Download',
-    page: clean(body.page),
-    name: clean(body.name),
-    school: clean(body.school),
-    phone: clean(body.phone),
-    email: clean(body.email),
-  };
-  if (!lead.name || !lead.school || lead.phone.replace(/\D/g, '').length < 10) {
-    return res.status(400).json({ error: 'Missing details' });
-  }
-
+async function sendWhatsApp(lead) {
   const to = process.env.CALLMEBOT_PHONE;
   const apikey = process.env.CALLMEBOT_APIKEY;
   if (!to || !apikey) {
     console.error('CALLMEBOT_PHONE or CALLMEBOT_APIKEY is not set; WhatsApp lead alert skipped');
-    return res.status(503).json({ error: 'Not configured' });
+    return 'not_configured';
   }
-
   const reply = waNumber(lead.phone);
   const text = [
     `New download: ${lead.file}`,
@@ -80,11 +64,49 @@ module.exports = async function handler(req, res) {
     const r = await fetch(url, { signal: AbortSignal.timeout(10000) });
     if (!r.ok) {
       console.error('CallMeBot answered', r.status, (await r.text()).slice(0, 300));
-      return res.status(502).json({ error: 'WhatsApp send failed' });
+      return 'failed';
     }
-    return res.status(200).json({ ok: true });
+    return 'sent';
   } catch (err) {
     console.error('CallMeBot request failed', err && err.message);
-    return res.status(502).json({ error: 'WhatsApp send failed' });
+    return 'failed';
   }
+}
+
+module.exports = async function handler(req, res) {
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+  if (!sameSite(req)) {
+    return res.status(403).json({ error: 'Forbidden' });
+  }
+
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const form = body.form === 'contact' ? 'contact' : 'download';
+  const lead = {
+    form,
+    file: form === 'download' ? clean(body.file) || 'Download' : '',
+    page: clean(body.page),
+    name: clean(body.name),
+    role: clean(body.role),
+    school: clean(body.school),
+    area: clean(body.area),
+    phone: clean(body.phone),
+    email: clean(body.email),
+    grades: clean(body.grades),
+    notes: clean(body.notes, MAX_NOTES),
+    source: clean(body.source),
+  };
+  if (!lead.name || !lead.school || lead.phone.replace(/\D/g, '').length < 10) {
+    return res.status(400).json({ error: 'Missing details' });
+  }
+
+  // save for the portal and send to WhatsApp side by side; one failing never stops the other
+  const [saved, whatsapp] = await Promise.all([
+    saveLead(lead).then(() => true, (err) => { console.error('Saving lead failed', err && err.message); return false; }),
+    form === 'download' ? sendWhatsApp(lead) : Promise.resolve('skipped'),
+  ]);
+  const ok = saved || whatsapp === 'sent';
+  return res.status(ok ? 200 : 502).json({ ok, saved, whatsapp });
 };

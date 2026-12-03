@@ -12,6 +12,11 @@
       "permanent": false
     },
     {
+      "source": "/hs/p1-secret-superpowers",
+      "destination": "https://drive.google.com/file/d/1LB8qYveZXN7B8XOd2C6tQeVpocO6ghV1/view?usp=sharing",
+      "permanent": false
+    },
+    {
       "source": "/hs/p1-fly-over-pakistan",
       "destination": "https://drive.google.com/file/d/1vD3YShZw8pKV6ITMURcROZo_4Bg--WhW/view?usp=sharing",
       "permanent": false

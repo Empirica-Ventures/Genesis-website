@@ -12,6 +12,11 @@
       "permanent": false
     },
     {
+      "source": "/hs/p1-meet-bhulan",
+      "destination": "https://youtu.be/NhCgYt8Dy0o",
+      "permanent": false
+    },
+    {
       "source": "/youtube",
       "destination": "https://www.youtube.com/watch?v=i4lTvRNkRP4",
       "permanent": false

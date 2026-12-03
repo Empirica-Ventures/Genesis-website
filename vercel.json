@@ -12,6 +12,11 @@
       "permanent": false
     },
     {
+      "source": "/hs/p1-bhulans-river-today",
+      "destination": "https://drive.google.com/file/d/1h0WkurV9HKweiHwYNgNTv67ojq7Zlb2r/view?usp=drive_link",
+      "permanent": false
+    },
+    {
       "source": "/hs/p1-secret-superpowers",
       "destination": "https://drive.google.com/file/d/1LB8qYveZXN7B8XOd2C6tQeVpocO6ghV1/view?usp=sharing",
       "permanent": false

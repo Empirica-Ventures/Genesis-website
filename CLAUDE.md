@@ -55,6 +55,17 @@ fire-and-forget, next to the FormSubmit email. `api/lead.js` sends them with
 CallMeBot using the `CALLMEBOT_PHONE` and `CALLMEBOT_APIKEY` env vars (see
 `.env.example`); without them it skips the WhatsApp step.
 
+Leads portal: both the download forms and the Contact ("Book a walkthrough")
+form POST their details to `api/lead.js` (the Contact patch is
+`patch_contact_lead` in the build script), which saves each one as a private
+JSON file under `leads/` in the Vercel Blob store (`api/_leads.js`; it falls
+back to an unlisted public file if the store refuses private files). The
+password-gated page `team-leads.html` (same team password as team uploads)
+lists them from `GET /api/leads`, with search and a CSV download
+(`?format=csv`). `/api/leads` also accepts `Authorization: Bearer
+<LEADS_API_TOKEN>` so Claude can read the leads to update the owner's leads
+sheet artifact.
+
 How it works, so it stays pixel-identical to the design:
 - Pages run the design tool's **own runtime** (`dc/support.js` + React 18.3.1,
   self-hosted, matching the runtime's integrity hashes). So every layout,

@@ -203,10 +203,27 @@ EXTRA_PROJECTS = [
 ]
 
 
+CONTACT_FS = "      fetch('https://formsubmit.co/ajax/hello@genesiseducation.solutions', {\n"
+
+
+def patch_contact_lead(text):
+    """Contact form: also save the request for the leads portal (api/lead.js, form 'contact'); fire-and-forget,
+    so the FormSubmit email and the thank-you page behave exactly as designed whether or not it answers."""
+    if "form: 'contact'" in text:
+        return text
+    assert text.count(CONTACT_FS) == 1, 'Contact form handler changed; re-check the leads-portal patch'
+    return text.replace(CONTACT_FS,
+        "      fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },\n"
+        "        body: JSON.stringify({ form: 'contact', page: document.title, name: f.name, role: f.role, school: f.school, area: f.area,\n"
+        "          phone: f.phone, email: f.email, grades: this.state.grades.join(', '), notes: f.notes, source: src || document.referrer || 'direct' })\n"
+        "      }).catch(() => {});\n" + CONTACT_FS)
+
+
 def patch_page(name, text, mmap):
     if name == 'Contact':
         assert FORM_OK_OLD in text, 'Contact form handler changed; re-check the FormSubmit success patch'
         text = text.replace(FORM_OK_OLD, FORM_OK_NEW)
+        text = patch_contact_lead(text)
     if name == 'Projects':
         # projects the owner added after the October handoff; drop an entry here once the design has it
         anchor = "      { g: 6, name: 'The\\nFormula',"

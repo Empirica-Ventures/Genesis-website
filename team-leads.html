@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leads | Genesis Education</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .leads-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem var(--page-pad) 5rem;
+      background: var(--off-white);
+    }
+    .leads-page__logo { height: 36px; margin-bottom: 2.5rem; }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 2.25rem;
+      box-shadow: 0 10px 40px rgba(42,42,42,0.08);
+    }
+    .login-card h1 { font-size: 1.375rem; margin-bottom: 0.4rem; color: var(--charcoal); }
+    .login-card p.hint { font-size: 0.875rem; color: #7a7a7a; margin-bottom: 1.5rem; }
+    .field { margin-bottom: 1.25rem; }
+    .field label { display: block; font-size: 0.8125rem; font-weight: 700; color: var(--charcoal); margin-bottom: 0.4rem; }
+    .field input[type="password"], .toolbar input[type="search"] {
+      width: 100%; padding: 0.75rem 1rem; border-radius: var(--radius-md);
+      border: 1.5px solid #e2e0da; font: inherit; font-size: 0.9375rem; background: var(--white);
+    }
+    .field input[type="password"]:focus, .toolbar input[type="search"]:focus { outline: none; border-color: var(--teal); }
+    .error-msg {
+      display: none; background: #fdecea; color: #b3261e; border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem; font-size: 0.8125rem; margin-bottom: 1rem;
+    }
+    .error-msg.is-visible { display: block; }
+
+    .workspace { display: none; width: 100%; max-width: 1200px; }
+    .workspace.is-visible { display: block; }
+    .workspace__header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .workspace__header h1 { font-size: 1.5rem; color: var(--charcoal); }
+    .workspace__links { display: flex; gap: 1rem; align-items: center; font-size: 0.8125rem; }
+    .workspace__links a { color: var(--deep-teal); font-weight: 700; text-decoration: none; }
+    .workspace__links a:hover { text-decoration: underline; }
+    .logout-link { font-size: 0.8125rem; color: #7a7a7a; text-decoration: underline; cursor: pointer; background: none; border: none; font-family: inherit; }
+
+    .toolbar { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+    .toolbar input[type="search"] { flex: 1 1 260px; width: auto; }
+    .toolbar select { padding: 0.7rem 0.9rem; border-radius: var(--radius-md); border: 1.5px solid #e2e0da; font: inherit; font-size: 0.875rem; background: var(--white); }
+    .count { font-size: 0.8125rem; color: #7a7a7a; margin-bottom: 0.75rem; }
+
+    .table-wrap { background: var(--white); border-radius: var(--radius-lg); overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+    th, td { text-align: left; padding: 0.7rem 0.85rem; border-bottom: 1px solid #f0eee8; vertical-align: top; }
+    th { font-weight: 700; color: var(--charcoal); background: #faf9f6; position: sticky; top: 0; white-space: nowrap; }
+    td { color: #3a3a3a; }
+    td.nowrap { white-space: nowrap; }
+    td.notes { min-width: 220px; max-width: 360px; }
+    .tag { display: inline-block; white-space: nowrap; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .tag--download { background: #e6f6f8; color: var(--deep-teal); }
+    .tag--contact { background: #fdecea; color: #b3261e; }
+    .empty { padding: 2rem; text-align: center; color: #7a7a7a; font-size: 0.875rem; }
+    td a { color: var(--deep-teal); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="leads-page">
+  <img class="leads-page__logo" src="assets/images/logo.png" alt="Genesis Education">
+
+  <!-- ── PASSWORD GATE ── -->
+  <form id="login-card" class="login-card" autocomplete="off">
+    <h1>Leads</h1>
+    <p class="hint">Enter the team password to see form submissions.</p>
+    <div class="error-msg" id="login-error"></div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required autofocus>
+    </div>
+    <button type="submit" class="btn btn--coral" style="width:100%;" id="login-btn">Enter</button>
+  </form>
+
+  <!-- ── LEADS (shown after login) ── -->
+  <div class="workspace" id="workspace">
+    <div class="workspace__header">
+      <h1>Leads</h1>
+      <div class="workspace__links">
+        <a href="/team-uploads">Team uploads</a>
+        <a href="/api/leads?format=csv" id="csv-link">Download CSV</a>
+        <button class="logout-link" id="logout-btn">Log out</button>
+      </div>
+    </div>
+
+    <div class="error-msg" id="load-error"></div>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Search name, school, phone, email…" aria-label="Search leads">
+      <select id="form-filter" aria-label="Filter by form">
+        <option value="">All forms</option>
+        <option value="download">Downloads</option>
+        <option value="contact">Walkthrough requests</option>
+      </select>
+    </div>
+    <p class="count" id="count"></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Received</th><th>Form</th><th>Name</th><th>Role</th><th>School</th><th>Area</th>
+            <th>Phone</th><th>Email</th><th>Grades</th><th>Notes</th><th>Source</th>
+          </tr>
+        </thead>
+        <tbody id="rows"><tr><td colspan="11" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="js/team-leads.js"></script>
+</body>
+</html>

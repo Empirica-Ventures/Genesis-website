@@ -159,6 +159,10 @@ PNG endpoint — no account or API key needed, it's a plain GET request.
 - `qr-code-youtube.png` — dynamic: encodes
   `https://www.genesiseducation.solutions/youtube`, which `vercel.json`
   redirects (temporarily) to a Genesis YouTube video.
+- `qr-code-hs-p1-s04-v05.png` — dynamic: encodes
+  `https://www.genesiseducation.solutions/hs/p1-s04-v05`, redirected to the
+  YouTube video for Home Schooling Project 1, Stage 04, Video 05. Home Schooling
+  videos use `/hs/p<project>-s<stage>-v<video>` (two-digit stage and video).
 
 ### Generating a new one
 

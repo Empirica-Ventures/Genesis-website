@@ -83,17 +83,22 @@ by `patch_page('Home')`). The motion is an overlay over the design's own
 reduced motion it is skipped.
 
 The Home hero (`tools/snippets/hero-slide.js`, added by `patch_page('Home')`)
-starts once the intro video fades out or the page curtain lifts. First, three
-title cards play in its middle (`CARDS`): "Structured / Project-Based Learning
-/ for Grades 4–8", "No extra classrooms needed. / It sits inside your
+animates once the intro video fades out or the page curtain lifts: its text
+(eyebrow, headline lines, "through structured" via its inner h1, paragraph,
+both buttons, the three ticks) and the photo collage slide into view piece by
+piece, each rising out of a mask at the bottom of its own slot. It is driven by
+style rules the snippet owns, removed once it has played, so hovers and layout
+stay the design's; with reduced motion it is skipped.
+
+Right under the Home logo strip, `tools/snippets/home-statements.js` adds a
+teal statements band (our own `<section data-ges-statements>`, inserted after
+the design's "Partner Schools" section and put back if a re-render drops it).
+It loops through three statements (`CARDS`): "Structured / Project-Based
+Learning / for Grades 4–8", "No extra classrooms needed. / It sits inside your
 curriculum.", "Designed around / NCP 2022 SLOs". Each slides in from the left
-line by line, holds for 1.2 s (`HOLD`) and wipes away to the right (scrolling
-or a key press skips the rest). Then the hero's text (eyebrow, headline lines,
-"through structured" via its inner h1, paragraph, both buttons, the three
-ticks) and the photo collage slide into view piece by piece, each rising out
-of a mask at the bottom of its own slot. It is driven by style rules the
-snippet owns, removed once it has played, so hovers and layout stay the
-design's; with reduced motion it is skipped.
+line by line, holds 1.2 s (`HOLD`) and wipes away to the right; it plays while
+the band is on screen and pauses when it is scrolled away. Screen readers get
+the three statements as text; with reduced motion they are shown stacked.
 
 Download form leads also go to the owner's WhatsApp: the build patches
 DownloadForm (in `patch_component`) to POST the details to `api/lead.js`,

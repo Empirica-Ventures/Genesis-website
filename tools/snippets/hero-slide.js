@@ -26,7 +26,7 @@
     ['>:nth-child(7)>li:nth-child(3)', 920]
   ];
   var COLLAGE = '[data-screen-label="Hero"]>[data-collage]';
-  var HOLD = 3500; // how long the title card stays fully on screen, in ms
+  var HOLD = 1200; // how long the title card stays fully on screen, in ms
   var all = PIECES.map(function (p) { return H + p[0]; }).concat(COLLAGE).join(',');
   var css = 'html[data-hero-wait]:not([data-hero-go]) :is(' + all + '){visibility:hidden}' +
     // the title card

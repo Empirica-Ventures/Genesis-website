@@ -56,6 +56,14 @@ frosted glass and adds one stormy-teal drop (white text on it) behind the deskto
 to the hovered link with a springy overshoot and squash-and-wobble, then
 shrinks away when the pointer leaves (a plain fade with reduced motion).
 
+The Home page's school-logo strip gets hover cards from
+`tools/snippets/school-cards.js` (added by `patch_page('Home')` via
+`add_head_script`): hovering a logo (mouse only; the design's strip already
+pauses) pops it up in a card with the school's name, from the logo's alt text,
+and its city (`CITY` map in the snippet, default "Karachi"). The card is a
+fixed layer at z-index 1001, above the page's z-index 1000 wrappers, and closes
+on scroll, resize or drag.
+
 Download form leads also go to the owner's WhatsApp: the build patches
 DownloadForm (in `patch_component`) to POST the details to `api/lead.js`,
 fire-and-forget, next to the FormSubmit email. `api/lead.js` sends them with

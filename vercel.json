@@ -12,6 +12,11 @@
       "permanent": false
     },
     {
+      "source": "/hs/p2-danas-big-test",
+      "destination": "https://drive.google.com/file/d/1I3WSdKXNTgHWrgd2tZHHPNvs3607irnI/view?usp=sharing",
+      "permanent": false
+    },
+    {
       "source": "/hs/p1-museum-guide",
       "destination": "https://drive.google.com/file/d/1h8CI-c0xQnA6xDikHJRAfdYY3vIyDFgo/view?usp=drive_link",
       "permanent": false

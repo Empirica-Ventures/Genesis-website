@@ -7,7 +7,7 @@
   if (window.__gesStatements) return; window.__gesStatements = true;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var HOLD = 1200; // how long each statement stays fully on screen, in ms
+  var HOLD = 500; // how long each statement stays fully on screen, in ms
   // [small line above, main line, small line below] ('' leaves a line out)
   var CARDS = [
     ['Structured', 'Project-Based Learning', 'for Grades 4–8'],
@@ -40,7 +40,7 @@
     '[data-stmt][data-bg=b]>[data-k]{color:#0B4F4B}[data-stmt][data-bg=c]>[data-k]{color:#FFE7E3}' +
     // each statement's background colour wipes in from the side the statement enters from. The layers sit below the
     // design's moving grid (z-index -1 inside the band), so the grid stays on top of every colour.
-    '[data-stmt-bg]{position:absolute;inset:0;z-index:-2;pointer-events:none;animation:1000ms cubic-bezier(0.65,0,0.35,1) both}' +
+    '[data-stmt-bg]{position:absolute;inset:0;z-index:-2;pointer-events:none;animation:550ms cubic-bezier(0.22,1,0.36,1) both}' +
     '[data-stmt-bg][data-dir=l]{animation-name:ges-stbg-l}[data-stmt-bg][data-dir=b]{animation-name:ges-stbg-b}' +
     '[data-stmt-bg][data-dir=r]{animation-name:ges-stbg-r}[data-stmt-bg][data-dir=t]{animation-name:ges-stbg-t}' +
     '@keyframes ges-stbg-l{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}' +
@@ -157,7 +157,7 @@
     band.appendChild(bg);
     setTimeout(function () {
       Array.prototype.forEach.call(band.querySelectorAll('[data-stmt-bg]'), function (x) { if (x !== bg && x.parentNode) x.parentNode.removeChild(x); });
-    }, 1100);
+    }, 650);
     band.appendChild(card);
     setTimeout(leave, 1300 + HOLD);
   }

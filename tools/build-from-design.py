@@ -219,7 +219,20 @@ def patch_contact_lead(text):
         "      }).catch(() => {});\n" + CONTACT_FS)
 
 
+def add_nav_liquid(text):
+    """Every page: glass nav bar + liquid hover highlight (tools/snippets/nav-liquid.js), inlined in the head
+    right before the runtime so the glass style applies from the first paint."""
+    if 'window.__gesNavLiquid' in text:
+        return text
+    js = (REPO / 'tools' / 'snippets' / 'nav-liquid.js').read_text()
+    for marker in ('<script src="./support.js"></script>', '<script src="/dc/support.js"></script>'):
+        if marker in text:
+            return text.replace(marker, '<script>' + js + '</script>\n' + marker, 1)
+    raise AssertionError('page has no runtime script tag; re-check the nav-liquid patch')
+
+
 def patch_page(name, text, mmap):
+    text = add_nav_liquid(text)
     if name == 'Contact':
         assert FORM_OK_OLD in text, 'Contact form handler changed; re-check the FormSubmit success patch'
         text = text.replace(FORM_OK_OLD, FORM_OK_NEW)

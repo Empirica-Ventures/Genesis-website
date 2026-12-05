@@ -49,6 +49,13 @@ The Formula card's "See inside →" link is replaced by a slide-to-open control
 `tools/snippets/slide-open.js`): drag the knob, tap the track or press Enter,
 and it opens `/projects/sample` through the normal page curtain.
 
+Every page gets the nav bar's glassmorphism and "liquid" hover highlight
+from `tools/snippets/nav-liquid.js`, inlined in the head by `add_nav_liquid`
+(called from `patch_page`): it restyles the design's `[data-nav-header]` as
+frosted glass and adds one glass drop behind the desktop nav links that flows
+to the hovered link with a springy overshoot and squash-and-wobble, then
+shrinks away when the pointer leaves (a plain fade with reduced motion).
+
 Download form leads also go to the owner's WhatsApp: the build patches
 DownloadForm (in `patch_component`) to POST the details to `api/lead.js`,
 fire-and-forget, next to the FormSubmit email. `api/lead.js` sends them with

@@ -328,6 +328,8 @@ def patch_page(name, text, mmap):
         text = add_head_script(text, 'gap-slide.js', 'window.__gesGapSlide')
         # the hero's text slides into view, piece by piece, once the intro and curtain are gone
         text = add_head_script(text, 'hero-slide.js', 'window.__gesHeroSlide')
+        # a band under the logo strip cycling through three statements
+        text = add_head_script(text, 'home-statements.js', 'window.__gesStatements')
         # same team, same order as the About page
         anchor = '    const team = [\n'
         grp = re.search(r"const teamGroups = \[\n      \['', \[([^\]]*)\]\]", text)

@@ -75,10 +75,10 @@ and its city (`CITY` map in the snippet, default "Karachi"). The card is a
 fixed layer at z-index 1001, above the page's z-index 1000 wrappers, and closes
 on scroll, resize or drag.
 
-The Home page's "The Gap" question ("Can your students explain…") types itself
-in like a search query, with a blinking caret, when it scrolls into view, and
-the caption fades up after it (`tools/snippets/gap-type.js`, added by
-`patch_page('Home')`). The typing is an overlay over the design's own
+The Home page's "The Gap" question ("Can your students explain…") slides into
+view when it scrolls into view: each word rises out of its own mask, line by
+line, and the caption fades up after it (`tools/snippets/gap-slide.js`, added
+by `patch_page('Home')`). The motion is an overlay over the design's own
 (transparent) text, so line wrapping and screen readers are unchanged; with
 reduced motion it is skipped.
 

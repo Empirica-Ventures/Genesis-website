@@ -202,6 +202,9 @@ PNG endpoint — no account or API key needed, it's a plain GET request.
 - `qr-code-hs-p1-museum-guide.png` — dynamic: encodes
   `https://www.genesiseducation.solutions/hs/p1-museum-guide`, redirected
   to the Home Schooling Project 1 video "How to Be a Museum Guide" on Google Drive.
+- `qr-code-hs-p2-danas-big-test.png` — dynamic: encodes
+  `https://www.genesiseducation.solutions/hs/p2-danas-big-test`, redirected
+  to the Home Schooling Project 2 video 2 "Dana's Big Test" on Google Drive.
 
 ### Generating a new one
 

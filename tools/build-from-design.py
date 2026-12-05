@@ -203,6 +203,29 @@ EXTRA_PROJECTS = [
 ]
 
 
+# Projects page card covers. A project listed here shows that mockup image (an optimiser image name, looked up
+# with __gesImg); every other project gets a Project Manual cover drawn in CSS (tools/snippets/project-covers.css).
+# To add a real mockup: put it in tools/extra-media/project-<slug>.<ext>, list it in the optimiser, add it here.
+PROJECT_COVERS = {
+    'The\\nFormula': 'formula-manuals',
+}
+
+PCOVER_HTML = (
+    '<div data-pcover="">'
+    '<sc-if value="{{ c.img }}" hint-placeholder-val="{{ false }}">'
+    '<img data-pcover-img="" src="{{ c.img }}" alt="{{ c.alt }}" loading="lazy" decoding="async"></sc-if>'
+    '<sc-if value="{{ c.drawn }}" hint-placeholder-val="{{ false }}">'
+    '<div data-pbook="" aria-hidden="true"><div data-pbook-back=""></div><div data-pbook-front="">'
+    '<span data-pbook-arc=""></span>'
+    '<span data-pbook-logo=""><b>Genesis</b><i>EDUCATION SOLUTIONS</i></span>'
+    '<span data-pbook-tag="">Project Manual</span>'
+    '<span data-pbook-title="" style="font-size:{{ c.ts }}cqw;">{{ c.name }}</span>'
+    '<span data-pbook-ur="">{{ c.ur }}</span>'
+    '<span data-pbook-strip=""></span>'
+    '</div></div></sc-if></div>'
+)
+
+
 CONTACT_FS = "      fetch('https://formsubmit.co/ajax/hello@genesiseducation.solutions', {\n"
 
 
@@ -217,6 +240,37 @@ def patch_contact_lead(text):
         "        body: JSON.stringify({ form: 'contact', page: document.title, name: f.name, role: f.role, school: f.school, area: f.area,\n"
         "          phone: f.phone, email: f.email, grades: this.state.grades.join(', '), notes: f.notes, source: src || document.referrer || 'direct' })\n"
         "      }).catch(() => {});\n" + CONTACT_FS)
+
+
+PROJ_ARTICLE = ('<article data-reveal="1" style="position:relative; display:flex; flex-direction:column; gap:12px; '
+                'padding:clamp(22px, 2.6vw, 28px);')
+PROJ_CARD = "    const card = (p) => !showGrades ? ({ name: p.name,"
+
+
+def patch_project_covers(text):
+    """Projects page: every card gets a cover on top (a mockup image from PROJECT_COVERS, or a CSS-drawn Project
+    Manual cover), with the name and description underneath as before."""
+    if 'data-pcover=' in text:
+        return text
+    assert text.count(PROJ_ARTICLE) == 1 and text.count(PROJ_CARD) == 1, \
+        'Projects card template changed; re-check the project covers patch'
+    i = text.index('>', text.index(PROJ_ARTICLE)) + 1
+    text = text[:i] + '\n                ' + PCOVER_HTML + text[i:]
+    covers = '{' + ', '.join(f"'{k}': __gesImg('{v}')" for k, v in PROJECT_COVERS.items()) + '}'
+    # cover fields: image (or ''), its alt text, and the drawn title's size in cqw, fitted to the longest word
+    helper = ("    const COVERS = " + covers + ";\n"
+              "    const cov = (p) => { const w = Math.max(...p.name.split(/\\s+/).map((x) => x.length)); "
+              "return { img: COVERS[p.name] || '', drawn: !COVERS[p.name], alt: COVERS[p.name] ? p.name.replace(/\\n/g, ' ') + ' project manuals' : '', "
+              "ts: Math.min(p.name.length > 20 ? 13 : 17, Math.floor(1400 / Math.max(w, 6)) / 10) }; };\n")
+    text = text.replace(PROJ_CARD, helper + PROJ_CARD)
+    old = text[text.index(PROJ_CARD):text.index('\n', text.index(PROJ_CARD))]
+    new = old.replace('({ name: p.name,', '({ ...cov(p), name: p.name,')
+    assert new.count('...cov(p)') == 2
+    text = text.replace(old, new)
+    css = (REPO / 'tools' / 'snippets' / 'project-covers.css').read_text()
+    marker = '<script src="./support.js"></script>' if '<script src="./support.js"></script>' in text else '<script src="/dc/support.js"></script>'
+    assert marker in text
+    return text.replace(marker, '<style data-pcover-css>' + css + '</style>\n' + marker, 1)
 
 
 def add_head_script(text, snippet, guard):
@@ -255,6 +309,7 @@ def patch_page(name, text, mmap):
         text = text.replace(see, SLIDE_OPEN_HTML)
         js = (REPO / 'tools' / 'snippets' / 'slide-open.js').read_text()
         text = text.replace('<script src="./support.js"></script>', '<script>' + js + '</script>\n<script src="./support.js"></script>', 1)
+        text = patch_project_covers(text)
     if name == 'About':
         # team members the owner added after the October handoff (EXTRA_TEAM; photos in
         # tools/extra-media/team-<id>.<ext>), skipped once the design has the same id; then show TEAM_SHOWN

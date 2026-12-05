@@ -402,7 +402,8 @@
     '@keyframes ges-hero-fade{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}' +
     'html[data-hero-go]:not([data-hero-done]) ' + COLLAGE + '{animation:ges-hero-fade 1100ms cubic-bezier(0.16,1,0.3,1) 250ms backwards!important}' +
     '@keyframes ges-hero-rise{' +
-      'from{transform:translateY(75%);clip-path:inset(-40% -12% 75% -12%)}' +
+      // starts a full height below its slot and fully clipped, so nothing shows before it rises
+      'from{transform:translateY(100%);clip-path:inset(-40% -12% 100% -12%)}' +
       'to{transform:translateY(0);clip-path:inset(-40% -12% -40% -12%)}}';
   PIECES.forEach(function (p) {
     css += 'html[data-hero-go]:not([data-hero-done]) ' + H + p[0] + '{animation:ges-hero-rise 950ms cubic-bezier(0.16,1,0.3,1) ' + p[1] + 'ms backwards!important}';

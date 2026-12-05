@@ -92,16 +92,20 @@ stay the design's; with reduced motion it is skipped.
 
 Right under the Home logo strip, `tools/snippets/home-statements.js` adds a
 teal statements band (our own `<section data-ges-statements>`, inserted after
-the design's "Partner Schools" section and put back if a re-render drops it).
-It loops through seven statements (`CARDS`: Structured Project-Based Learning
-for Grades 4–8; Nurturing 21st-Century Leaders; Sits inside your curriculum;
-No extra classroom needed; Designed around National Curriculum of Pakistan
-SLOs; Real-world application of what students learn in their class; Tarbiyah
-with Education). Its height is the tallest statement at the current width plus
-equal space above and below (`fit()`). Each slides in from the left
-line by line, holds 1.2 s (`HOLD`) and wipes away to the right; it plays while
-the band is on screen and pauses when it is scrolled away. Screen readers get
-the three statements as text; with reduced motion they are shown stacked.
+the design's *rendered* "Partner Schools" section, the one with
+`data-dc-tpl`; inserting into the raw template made the runtime render a
+second, frozen copy). Its #0F6B66 background gets the design's moving teal
+grid from `site-motion.js`, like every teal block, so it has no grid of its
+own. It loops through seven statements (`CARDS`: Structured Project-Based
+Learning for Grades 4–8; Nurturing 21st-Century Leaders; Sits inside your
+curriculum; No extra classroom needed; Designed around National Curriculum of
+Pakistan SLOs; Real-world application of what students learn in their class;
+Tarbiyah with Learning). Each enters from its own side in turn (left, bottom,
+right, top, then round again; `data-dir`), holds 1.2 s (`HOLD`) and leaves
+out the opposite side. Its height is the tallest statement at the current
+width plus equal space above and below (`fit()`). It plays while on screen
+and pauses when scrolled away. Screen readers get the statements as text; with
+reduced motion they are shown stacked.
 
 Download form leads also go to the owner's WhatsApp: the build patches
 DownloadForm (in `patch_component`) to POST the details to `api/lead.js`,

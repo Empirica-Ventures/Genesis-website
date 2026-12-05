@@ -435,35 +435,45 @@
     ['', 'No extra classroom needed', ''],
     ['Designed around', 'National Curriculum of Pakistan SLOs', ''],
     ['', 'Real-world application', 'of what students learn in their class'],
-    ['', 'Tarbiyah with Education', '']
+    ['', 'Tarbiyah with Learning', '']
   ];
-  var AFTER = 'section[data-screen-label="Partner Schools"]';
+  // the rendered logo section (it carries data-dc-tpl). The page HTML also holds the design's raw template; placing
+  // the band in there made the runtime render a second, frozen copy of it, so the band waits for the rendered one.
+  var AFTER = 'section[data-screen-label="Partner Schools"][data-dc-tpl]';
 
   var css = document.createElement('style');
   css.textContent =
     '[data-ges-statements]{position:relative;z-index:0;width:100%;box-sizing:border-box;overflow:hidden;' +
       // fit() sets the height to the tallest statement plus equal space above and below; this is the first guess
+      // the design's site-motion.js gives every #0F6B66 block its moving teal grid, so the band gets the same one
       'height:clamp(180px,25svh,260px);background-color:#0F6B66;' +
-      'background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);' +
-      'background-size:72px 72px;background-position:center;' +
       'font-family:var(--font-sans,Lato,sans-serif);color:#FFFFFF}' +
     '[data-ges-statements] [data-sr]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}' +
     '[data-stmt]{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.12em;' +
       'box-sizing:border-box;padding:0 clamp(20px,4vw,40px);text-align:center;font-weight:900;letter-spacing:-0.03em;line-height:1.04}' +
-    '[data-stmt]>span{display:block;padding:0.06em 0.1em 0.14em;animation:ges-stmt-in 1000ms cubic-bezier(0.16,1,0.3,1) backwards}' +
+    '[data-stmt]>span{display:block;padding:0.1em 0.1em;animation:1000ms cubic-bezier(0.16,1,0.3,1) backwards}' +
     '[data-stmt]>[data-k]{font-size:clamp(17px,2.3vw,28px);font-weight:700;color:#3BC0D5;letter-spacing:0.01em}' +
     '[data-stmt]>[data-m]{font-size:clamp(28px,4.6vw,60px);text-wrap:balance}' +
     '[data-stmt]>[data-s]{font-size:clamp(17px,2.3vw,28px);font-weight:700;text-wrap:balance}' +
     '[data-stmt]>span:nth-child(2){animation-delay:160ms}' +
     '[data-stmt]>span:nth-child(3){animation-delay:320ms}' +
-    '[data-stmt][data-out]>span{animation:ges-stmt-out 700ms cubic-bezier(0.7,0,0.84,0) forwards}' +
+    '[data-stmt][data-out]>span{animation:700ms cubic-bezier(0.7,0,0.84,0) forwards}' +
     '[data-stmt][data-out]>span:nth-child(2){animation-delay:90ms}' +
     '[data-stmt][data-out]>span:nth-child(3){animation-delay:180ms}' +
-    '@keyframes ges-stmt-in{from{transform:translateX(-14%);clip-path:inset(-20% 100% -20% 0)}' +
-      'to{transform:none;clip-path:inset(-20% 0 -20% 0)}}' +
-    '@keyframes ges-stmt-out{from{transform:none;clip-path:inset(-20% 0 -20% 0)}' +
-      'to{transform:translateX(10%);clip-path:inset(-20% 0 -20% 100%)}}' +
-    // reduced motion: the three statements stacked, still
+    // each statement enters from its own side (data-dir: l, b, r, t) and leaves out the opposite side
+    '[data-stmt][data-dir=l]>span{animation-name:ges-stmt-in-l}[data-stmt][data-dir=l][data-out]>span{animation-name:ges-stmt-out-r}' +
+    '[data-stmt][data-dir=b]>span{animation-name:ges-stmt-in-b}[data-stmt][data-dir=b][data-out]>span{animation-name:ges-stmt-out-t}' +
+    '[data-stmt][data-dir=r]>span{animation-name:ges-stmt-in-r}[data-stmt][data-dir=r][data-out]>span{animation-name:ges-stmt-out-l}' +
+    '[data-stmt][data-dir=t]>span{animation-name:ges-stmt-in-t}[data-stmt][data-dir=t][data-out]>span{animation-name:ges-stmt-out-b}' +
+    '@keyframes ges-stmt-in-l{from{transform:translateX(-14%);clip-path:inset(-20% 100% -20% 0)}to{transform:none;clip-path:inset(-20% 0)}}' +
+    '@keyframes ges-stmt-in-r{from{transform:translateX(14%);clip-path:inset(-20% 0 -20% 100%)}to{transform:none;clip-path:inset(-20% 0)}}' +
+    '@keyframes ges-stmt-in-b{from{transform:translateY(100%);clip-path:inset(0 -10% 100% -10%)}to{transform:none;clip-path:inset(-20% -10%)}}' +
+    '@keyframes ges-stmt-in-t{from{transform:translateY(-100%);clip-path:inset(100% -10% 0 -10%)}to{transform:none;clip-path:inset(-20% -10%)}}' +
+    '@keyframes ges-stmt-out-r{from{transform:none;clip-path:inset(-20% 0)}to{transform:translateX(10%);clip-path:inset(-20% 0 -20% 100%)}}' +
+    '@keyframes ges-stmt-out-l{from{transform:none;clip-path:inset(-20% 0)}to{transform:translateX(-10%);clip-path:inset(-20% 100% -20% 0)}}' +
+    '@keyframes ges-stmt-out-t{from{transform:none;clip-path:inset(-20% -10%)}to{transform:translateY(-100%);clip-path:inset(100% -10% 0 -10%)}}' +
+    '@keyframes ges-stmt-out-b{from{transform:none;clip-path:inset(-20% -10%)}to{transform:translateY(100%);clip-path:inset(0 -10% 100% -10%)}}' +
+    // reduced motion: the statements stacked, still
     '[data-ges-statements][data-still]{height:auto!important;display:flex;flex-direction:column;justify-content:center;gap:32px;padding:44px 0}' +
     '[data-ges-statements][data-still] [data-stmt]{position:static}' +
     '[data-ges-statements][data-still] [data-stmt]>span{animation:none}';
@@ -472,6 +482,7 @@
   function cardEl(i) {
     var c = document.createElement('div');
     c.setAttribute('data-stmt', '');
+    c.setAttribute('data-dir', 'lbrt'.charAt(i % 4)); // left, bottom, right, top, then round again
     c.setAttribute('aria-hidden', 'true');
     CARDS[i].forEach(function (t, k) {
       if (!t) return;
@@ -502,6 +513,10 @@
 
   // place the band after the logo section, and put it back if a re-render drops it
   function place() {
+    // drop any copy that is not ours (e.g. one rendered from a template by an older page version)
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ges-statements]'), function (x) {
+      if (x !== band && x.parentNode) x.parentNode.removeChild(x);
+    });
     var s = document.querySelector(AFTER);
     if (s && band.previousElementSibling !== s) s.parentNode.insertBefore(band, s.nextSibling);
   }

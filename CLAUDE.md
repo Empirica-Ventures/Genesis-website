@@ -110,6 +110,16 @@ width plus equal space above and below (`fit()`). It plays while on screen
 and pauses when scrolled away. Screen readers get the statements as text; with
 reduced motion they are shown stacked.
 
+The Approach page's "The Difference" comparison is two pricing-style cards
+(`patch_approach_compare` in the build script, styles in
+`tools/snippets/approach-compare.css`) instead of the design's table: "A typical
+activity" on the left (coral ribbon, red crosses), "A Genesis project" on the
+right (teal ribbon, green ticks, "See a sample project" button), and the
+subjects (`rows[].k`) in the centre between them, outside the cards, under a
+"VS" badge. The three columns share one grid (subgrid), so each subject lines
+up with its row in both cards. On phones the cards stack and each row shows its
+subject as a small label. The rows still come from the design's `rows` data.
+
 Download form leads also go to the owner's WhatsApp: the build patches
 DownloadForm (in `patch_component`) to POST the details to `api/lead.js`,
 fire-and-forget, next to the FormSubmit email. `api/lead.js` sends them with

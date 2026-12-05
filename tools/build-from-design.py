@@ -273,6 +273,56 @@ def patch_project_covers(text):
     return text.replace(marker, '<style data-pcover-css>' + css + '</style>\n' + marker, 1)
 
 
+CMP_HTML = (
+    '<div data-cmp="" data-no-teal-grid="" style="--cmp-rows:{n};">\n'
+    '      <div data-cmp-card="a" role="group" aria-label="A typical activity">\n'
+    '        <div data-cmp-head=""><span data-cmp-ribbon="">A TYPICAL ACTIVITY</span>'
+    '<p data-cmp-sub="" style="margin:22px 24px 0;">THE USUAL WAY<b>Made to be shown</b></p></div>\n'
+    '        <sc-for list="{{{{ rows }}}}" as="r" hint-placeholder-count="{n6}">\n'
+    '          <div data-cmp-row=""><span data-cmp-ico="" aria-hidden="true"></span>'
+    '<span><span data-cmp-k="">{{{{ r.k }}}}<i data-cmp-colon="">: </i></span>{{{{ r.a }}}}</span></div>\n'
+    '        </sc-for>\n'
+    '        <div data-cmp-foot=""><span data-cmp-btn="">Common in most classrooms</span></div>\n'
+    '      </div>\n'
+    '      <div data-cmp-mid="" aria-hidden="true">\n'
+    '        <div data-cmp-vs=""><span>VS</span></div>\n'
+    '        <sc-for list="{{{{ rows }}}}" as="r" hint-placeholder-count="{n6}">\n'
+    '          <div data-cmp-subj=""><span>{{{{ r.k }}}}</span></div>\n'
+    '        </sc-for>\n'
+    '        <div></div>\n'
+    '      </div>\n'
+    '      <div data-cmp-card="g" role="group" aria-label="A Genesis project">\n'
+    '        <div data-cmp-head=""><span data-cmp-ribbon="">A GENESIS PROJECT</span>'
+    '<p data-cmp-sub="" style="margin:22px 24px 0;">THE GENESIS WAY<b>Made to be understood</b></p></div>\n'
+    '        <sc-for list="{{{{ rows }}}}" as="r" hint-placeholder-count="{n6}">\n'
+    '          <div data-cmp-row=""><span data-cmp-ico="" aria-hidden="true"></span>'
+    '<span><span data-cmp-k="">{{{{ r.k }}}}<i data-cmp-colon="">: </i></span>{{{{ r.g }}}}</span></div>\n'
+    '        </sc-for>\n'
+    '        <div data-cmp-foot=""><a data-cmp-btn="" href="/projects/sample">See a sample project →</a></div>\n'
+    '      </div>\n'
+    '    </div>')
+
+
+def patch_approach_compare(text):
+    """Approach page "The Difference": the comparison table becomes two pricing-style cards, a typical activity on
+    the left and a Genesis project on the right, with the subjects in the centre between them
+    (styles in tools/snippets/approach-compare.css)."""
+    if 'data-cmp=' in text:
+        return text
+    start = text.find('<div role="table" data-no-teal-grid="" aria-label="A typical school activity compared with a Genesis project"')
+    assert start > 0, 'Approach comparison table changed; re-check the comparison cards patch'
+    end = text.index('</sc-for>', start)
+    end = text.index('</div>', end) + len('</div>')
+    m = re.search(r"\n      rows: \[\n(.*?)\n      \]", text, re.S)
+    assert m, 'Approach comparison rows changed; re-check the comparison cards patch'
+    n = m.group(1).count("{ k: ")
+    text = text[:start] + CMP_HTML.format(n=n + 2, n6=n) + text[end:]
+    css = (REPO / 'tools' / 'snippets' / 'approach-compare.css').read_text()
+    marker = '<script src="./support.js"></script>' if '<script src="./support.js"></script>' in text else '<script src="/dc/support.js"></script>'
+    assert marker in text
+    return text.replace(marker, '<style data-cmp-css>' + css + '</style>\n' + marker, 1)
+
+
 def add_head_script(text, snippet, guard):
     """Inline tools/snippets/<snippet> in the page head, right before the runtime script (so styles it adds apply
     from the first paint). `guard` is a string the snippet contains, so running this twice is a no-op."""
@@ -310,6 +360,9 @@ def patch_page(name, text, mmap):
         js = (REPO / 'tools' / 'snippets' / 'slide-open.js').read_text()
         text = text.replace('<script src="./support.js"></script>', '<script>' + js + '</script>\n<script src="./support.js"></script>', 1)
         text = patch_project_covers(text)
+    if name == 'Why PBL':
+        # "The Difference": two comparison cards with the subjects between them
+        text = patch_approach_compare(text)
     if name == 'About':
         # team members the owner added after the October handoff (EXTRA_TEAM; photos in
         # tools/extra-media/team-<id>.<ext>), skipped once the design has the same id; then show TEAM_SHOWN

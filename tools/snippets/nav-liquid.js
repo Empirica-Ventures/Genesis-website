@@ -1,6 +1,6 @@
 // Nav bar look, added to every page by tools/build-from-design.py:
 //   * glassmorphism on the design's floating header ([data-nav-header]);
-//   * a "liquid" hover highlight: one glass drop sits behind the desktop nav links, flows to the
+//   * a "liquid" hover highlight: one stormy-teal drop sits behind the desktop nav links, flows to the
 //     link under the pointer with a springy overshoot, squashes and wobbles as it lands, and
 //     shrinks away when the pointer leaves the nav. The current page's link keeps its own style.
 // The drop is created lazily inside the nav, so it survives React re-rendering the header.
@@ -21,16 +21,27 @@
     // the drop and the links above it
     '[data-nav-header] nav[aria-label="Main"]{position:relative}' +
     '[data-nav-header] nav[aria-label="Main"] [data-nav-link]{z-index:1}' +
-    '[data-nav-header] [data-nav-link]:not([aria-current]):hover{background-color:transparent!important;color:#0F6B66!important}' +
+    '[data-nav-header] [data-nav-link]:not([aria-current]):hover{background-color:transparent!important}' +
     '[data-nav-blob]{position:absolute;left:0;top:0;z-index:0;box-sizing:border-box;pointer-events:none;border-radius:999px;opacity:0;' +
-      'background:linear-gradient(180deg,rgba(59,192,213,0.30) 0%,rgba(15,107,102,0.16) 100%);' +
-      'border:1px solid rgba(255,255,255,0.75);' +
-      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.9),inset 0 -2px 6px rgba(15,107,102,0.12),0 6px 16px -8px rgba(15,107,102,0.5);' +
-      'backdrop-filter:blur(6px) saturate(160%);-webkit-backdrop-filter:blur(6px) saturate(160%);' +
+      // stormy teal (#0F6B66) with a glassy top sheen so it still reads as liquid
+      'background:linear-gradient(180deg,#2A8A84 0%,#0F6B66 52%,#0C5B57 100%);' +
+      'border:1px solid rgba(255,255,255,0.28);' +
+      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),inset 0 -2px 5px rgba(0,0,0,0.12),0 8px 18px -8px rgba(15,107,102,0.65);' +
       'transition:transform 560ms cubic-bezier(0.34,1.56,0.64,1),width 560ms cubic-bezier(0.34,1.56,0.64,1),height 300ms ease,opacity 220ms ease,scale 320ms cubic-bezier(0.34,1.56,0.64,1)}' +
     '[data-nav-blob][data-on]{opacity:1}' +
     '@media (prefers-reduced-motion: reduce){[data-nav-blob]{transition:opacity 150ms ease!important}}';
   (document.head || document.documentElement).appendChild(css);
+  // white text on the link under the drop. The design's runtime rewrites a link's attributes when it is
+  // hovered, so the link is targeted by position from a style rule we own instead of marking it.
+  var hot = document.createElement('style');
+  hot.setAttribute('data-ges-nav-liquid-hot', '');
+  (document.head || document.documentElement).appendChild(hot);
+  function setHot(link) {
+    if (!link) { hot.textContent = ''; return; }
+    var i = Array.prototype.indexOf.call(link.parentNode.querySelectorAll(':scope > a[data-nav-link]'), link) + 1;
+    hot.textContent = i ? '[data-nav-header] nav[aria-label="Main"]>a[data-nav-link]:nth-of-type(' + i + '),' +
+      '[data-nav-header] nav[aria-label="Main"]>a[data-nav-link]:nth-of-type(' + i + '):hover{color:#FFFFFF!important}' : '';
+  }
 
   function navOf(el) { return el && el.closest && el.closest('[data-nav-header] nav[aria-label="Main"]'); }
   function blobIn(nav) {
@@ -80,6 +91,7 @@
     } else if (prev) {
       wobble(b, Math.abs(link.getBoundingClientRect().left - prev.left));
     }
+    setHot(link);
     last = link;
   });
   document.addEventListener('pointerout', function (e) {
@@ -90,6 +102,7 @@
       if (!reduce && b.animate) b.animate([{ scale: '1 1' }, { scale: '0.7 0.7' }], { duration: 220, easing: 'ease-in' });
       b.removeAttribute('data-on');
     }
+    setHot(null);
     last = null;
   });
 })();

@@ -219,16 +219,21 @@ def patch_contact_lead(text):
         "      }).catch(() => {});\n" + CONTACT_FS)
 
 
-def add_nav_liquid(text):
-    """Every page: glass nav bar + liquid hover highlight (tools/snippets/nav-liquid.js), inlined in the head
-    right before the runtime so the glass style applies from the first paint."""
-    if 'window.__gesNavLiquid' in text:
+def add_head_script(text, snippet, guard):
+    """Inline tools/snippets/<snippet> in the page head, right before the runtime script (so styles it adds apply
+    from the first paint). `guard` is a string the snippet contains, so running this twice is a no-op."""
+    if guard in text:
         return text
-    js = (REPO / 'tools' / 'snippets' / 'nav-liquid.js').read_text()
+    js = (REPO / 'tools' / 'snippets' / snippet).read_text()
     for marker in ('<script src="./support.js"></script>', '<script src="/dc/support.js"></script>'):
         if marker in text:
             return text.replace(marker, '<script>' + js + '</script>\n' + marker, 1)
-    raise AssertionError('page has no runtime script tag; re-check the nav-liquid patch')
+    raise AssertionError(f'page has no runtime script tag; re-check the {snippet} patch')
+
+
+def add_nav_liquid(text):
+    """Every page: glass nav bar + liquid hover highlight (tools/snippets/nav-liquid.js)."""
+    return add_head_script(text, 'nav-liquid.js', 'window.__gesNavLiquid')
 
 
 def patch_page(name, text, mmap):
@@ -262,6 +267,8 @@ def patch_page(name, text, mmap):
         assert not missing, f'TEAM_SHOWN ids with no About team data: {missing}'
         text = text.replace(grp.group(0), "grp('', [" + ', '.join(map(repr, TEAM_SHOWN)) + "], light)")
     if name == 'Home':
+        # school logo strip: hovering a logo pops it up in a card with the school's name and city
+        text = add_head_script(text, 'school-cards.js', 'window.__gesSchoolCards')
         # same team, same order as the About page
         anchor = '    const team = [\n'
         grp = re.search(r"const teamGroups = \[\n      \['', \[([^\]]*)\]\]", text)

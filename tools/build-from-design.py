@@ -326,6 +326,8 @@ def patch_page(name, text, mmap):
         text = add_head_script(text, 'school-cards.js', 'window.__gesSchoolCards')
         # "The Gap" question slides into view line by line when it scrolls into view
         text = add_head_script(text, 'gap-slide.js', 'window.__gesGapSlide')
+        # the hero's text slides into view, piece by piece, once the intro and curtain are gone
+        text = add_head_script(text, 'hero-slide.js', 'window.__gesHeroSlide')
         # same team, same order as the About page
         anchor = '    const team = [\n'
         grp = re.search(r"const teamGroups = \[\n      \['', \[([^\]]*)\]\]", text)

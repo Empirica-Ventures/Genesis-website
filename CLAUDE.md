@@ -102,7 +102,10 @@ curriculum; No extra classroom needed; Designed around National Curriculum of
 Pakistan SLOs; Real-world application of what students learn in their class;
 Tarbiyah with Learning). Each enters from its own side in turn (left, bottom,
 right, top, then round again; `data-dir`), holds 1.2 s (`HOLD`) and leaves
-out the opposite side. Its height is the tallest statement at the current
+out the opposite side. The background colour changes with each statement
+(stormy teal #0F6B66, Pacific blue #3BC0D5, vibrant coral #F16356, in turn;
+`BG`): a colour layer wipes in from the statement's entry side, below the moving
+grid. Its height is the tallest statement at the current
 width plus equal space above and below (`fit()`). It plays while on screen
 and pauses when scrolled away. Screen readers get the statements as text; with
 reduced motion they are shown stacked.

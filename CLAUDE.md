@@ -82,6 +82,13 @@ by `patch_page('Home')`). The motion is an overlay over the design's own
 (transparent) text, so line wrapping and screen readers are unchanged; with
 reduced motion it is skipped.
 
+The Home hero's text (eyebrow, headline lines, paragraph, both buttons, the
+three ticks) slides into view piece by piece, each rising out of a mask at the
+bottom of its own slot, once the intro video fades out or the page curtain
+lifts (`tools/snippets/hero-slide.js`, added by `patch_page('Home')`). It is
+driven by style rules the snippet owns, removed once it has played, so hovers
+and layout stay the design's; with reduced motion it is skipped.
+
 Download form leads also go to the owner's WhatsApp: the build patches
 DownloadForm (in `patch_component`) to POST the details to `api/lead.js`,
 fire-and-forget, next to the FormSubmit email. `api/lead.js` sends them with

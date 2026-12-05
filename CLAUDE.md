@@ -63,7 +63,8 @@ Every page gets the nav bar's glassmorphism and "liquid" hover highlight
 from `tools/snippets/nav-liquid.js`, inlined in the head by `add_nav_liquid`
 (called from `patch_page`): it restyles the design's `[data-nav-header]` as
 frosted glass and adds one stormy-teal drop (white text on it) behind the desktop nav links that flows
-to the hovered link with a springy overshoot and squash-and-wobble, then
+to the hovered link with a soft overshoot and a gentle squash (kept small so it
+never spills over the neighbouring links), then
 shrinks away when the pointer leaves (a plain fade with reduced motion).
 
 The Home page's school-logo strip gets hover cards from

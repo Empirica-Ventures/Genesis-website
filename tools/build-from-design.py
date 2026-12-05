@@ -324,8 +324,8 @@ def patch_page(name, text, mmap):
     if name == 'Home':
         # school logo strip: hovering a logo pops it up in a card with the school's name and city
         text = add_head_script(text, 'school-cards.js', 'window.__gesSchoolCards')
-        # "The Gap" question types itself in, like a search query, when it scrolls into view
-        text = add_head_script(text, 'gap-type.js', 'window.__gesGapType')
+        # "The Gap" question slides into view line by line when it scrolls into view
+        text = add_head_script(text, 'gap-slide.js', 'window.__gesGapSlide')
         # same team, same order as the About page
         anchor = '    const team = [\n'
         grp = re.search(r"const teamGroups = \[\n      \['', \[([^\]]*)\]\]", text)

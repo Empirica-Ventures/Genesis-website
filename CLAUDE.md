@@ -82,8 +82,11 @@ by `patch_page('Home')`). The motion is an overlay over the design's own
 (transparent) text, so line wrapping and screen readers are unchanged; with
 reduced motion it is skipped.
 
-The Home hero's text (eyebrow, headline lines, paragraph, both buttons, the
-three ticks) slides into view piece by piece, each rising out of a mask at the
+The Home hero first shows a title card in its middle, "Structured /
+Project-Based Learning / for Grades 4–8", sliding in from the left line by
+line; it holds for 3.5 s (`HOLD`), wipes away to the right (scrolling or a key
+press skips it), and then the hero's text (eyebrow, headline lines, paragraph,
+both buttons, the three ticks) and the photo collage slide into view piece by piece, each rising out of a mask at the
 bottom of its own slot, once the intro video fades out or the page curtain
 lifts (`tools/snippets/hero-slide.js`, added by `patch_page('Home')`). It is
 driven by style rules the snippet owns, removed once it has played, so hovers

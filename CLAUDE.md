@@ -93,9 +93,12 @@ stay the design's; with reduced motion it is skipped.
 Right under the Home logo strip, `tools/snippets/home-statements.js` adds a
 teal statements band (our own `<section data-ges-statements>`, inserted after
 the design's "Partner Schools" section and put back if a re-render drops it).
-It loops through three statements (`CARDS`): "Structured / Project-Based
-Learning / for Grades 4–8", "No extra classrooms needed. / It sits inside your
-curriculum.", "Designed around / NCP 2022 SLOs". Each slides in from the left
+It loops through seven statements (`CARDS`: Structured Project-Based Learning
+for Grades 4–8; Nurturing 21st-Century Leaders; Sits inside your curriculum;
+No extra classroom needed; Designed around National Curriculum of Pakistan
+SLOs; Real-world application of what students learn in their class; Tarbiyah
+with Education). Its height is the tallest statement at the current width plus
+equal space above and below (`fit()`). Each slides in from the left
 line by line, holds 1.2 s (`HOLD`) and wipes away to the right; it plays while
 the band is on screen and pauses when it is scrolled away. Screen readers get
 the three statements as text; with reduced motion they are shown stacked.

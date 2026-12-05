@@ -49,6 +49,16 @@ The Formula card's "See inside →" link is replaced by a slide-to-open control
 `tools/snippets/slide-open.js`): drag the knob, tap the track or press Enter,
 and it opens `/projects/sample` through the normal page curtain.
 
+Every Projects page card has a cover on top, with the name and description
+below it (`patch_project_covers` in the build script, styles in
+`tools/snippets/project-covers.css`). A project listed in `PROJECT_COVERS`
+(name → optimiser image name) shows that mockup image; The Formula uses
+`formula-manuals`. Every other project gets a Project Manual cover drawn in
+CSS (grid paper, Genesis wordmark, orange arc, title, teal/coral/blue strip).
+When the owner sends a real mockup, put it in
+`tools/extra-media/project-<slug>.<ext>`, add it to the optimiser, and add it
+to `PROJECT_COVERS`.
+
 Every page gets the nav bar's glassmorphism and "liquid" hover highlight
 from `tools/snippets/nav-liquid.js`, inlined in the head by `add_nav_liquid`
 (called from `patch_page`): it restyles the design's `[data-nav-header]` as

@@ -126,6 +126,18 @@ they ask for it back, set `PARTNERS_GALLERY = 'mosaic'` in the build script and
 rebuild (or, without the handoff, restore `partners.html` from before PR #59's
 carousel commit); nothing else needs changing.
 
+Right under Genesis Ignite, the Partners page has a "Genesis Certification
+Days" section (`patch_partners_cert`, `CERT_SECTION`): the same heading layout
+and the same glass carousel, with the owner's photos from the certificate
+ceremonies. Genesis Ignite (teacher training) and the certification days are
+separate programmes, so keep their photos apart. The photos are
+`tools/extra-media/cert-NN.jpg` (encoded by the optimiser with `CERT_BOX`,
+looked up as `cert-NN`), shown in the order of `CERT_PHOTOS`; to add one, drop
+it in as the next `cert-NN`, add the number to `CERT_PHOTOS`, and rebuild. The
+carousel script handles every `[data-gc]` on the page, each on its own. The
+section was applied to the built pages directly (same patch and optimiser
+code), because the design handoff wasn't available at the time.
+
 The Approach page's "The Difference" comparison is two pricing-style cards
 (`patch_approach_compare` in the build script, styles in
 `tools/snippets/approach-compare.css`) instead of the design's table: "A typical

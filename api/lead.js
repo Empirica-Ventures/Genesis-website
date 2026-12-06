@@ -1,5 +1,6 @@
 // POST /api/lead
-//   download form: { form: 'download', file, page, name, school, phone, email }
+//   download form: { form: 'download', file, page, name, school, city, phone, whatsapp, email }
+//   (the city is saved in the "area" column, which the contact form uses for its city / area)
 //   contact form:  { form: 'contact', page, name, role, school, area, phone, email, grades, notes, source }
 // Saves the lead for the leads portal (team-leads.html, read back by /api/leads) and, for downloads,
 // forwards it to the owner's WhatsApp through CallMeBot
@@ -48,12 +49,14 @@ async function sendWhatsApp(lead) {
     console.error('CALLMEBOT_PHONE or CALLMEBOT_APIKEY is not set; WhatsApp lead alert skipped');
     return 'not_configured';
   }
-  const reply = waNumber(lead.phone);
+  const reply = waNumber(lead.whatsapp) || waNumber(lead.phone);
   const text = [
     `New download: ${lead.file}`,
     `Name: ${lead.name}`,
     `School: ${lead.school}`,
+    lead.area ? `City: ${lead.area}` : '',
     `Phone: ${lead.phone}`,
+    lead.whatsapp ? `WhatsApp: ${lead.whatsapp}` : '',
     `Email: ${lead.email || '-'}`,
     lead.page ? `Page: ${lead.page}` : '',
     reply ? `Reply: https://wa.me/${reply}` : '',
@@ -91,8 +94,9 @@ module.exports = async function handler(req, res) {
     name: clean(body.name),
     role: clean(body.role),
     school: clean(body.school),
-    area: clean(body.area),
+    area: clean(body.area) || clean(body.city),
     phone: clean(body.phone),
+    whatsapp: clean(body.whatsapp),
     email: clean(body.email),
     grades: clean(body.grades),
     notes: clean(body.notes, MAX_NOTES),

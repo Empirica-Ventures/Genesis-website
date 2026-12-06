@@ -537,6 +537,62 @@ def patch_page(name, text, mmap):
     return text
 
 
+def _df_field(label, name, attrs, err):
+    # one form field in the design's own markup (label, 16px input, coral error line)
+    return ('      <label style="display:flex; flex-direction:column; gap:6px; font-size:14px; font-weight:700; color:var(--fg-1);">' + label + '\n'
+            '        <input name="' + name + '" value="{{ f.' + name + ' }}" onChange="{{ set.' + name + ' }}" ' + attrs
+            + ' required="required" aria-invalid="{{ inv.' + name + ' }}" style="font: inherit; font-weight: 400; font-size: 16px; min-height: 46px; padding: 0 14px; border-radius: 4px; border: 1px solid {{ bd.' + name
+            + ' }}; background: #ffffff; color: var(--fg-1); outline: none" style-focus="border-color:var(--color-teal-500); box-shadow:0 0 0 3px rgba(25,150,150,0.15);">\n'
+            '        <sc-if value="{{ inv.' + name + ' }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px; font-weight:400; color:var(--color-coral-700);">' + err + '</span></sc-if>\n'
+            '      </label>\n')
+
+
+DOWNLOAD_FIELDS = [  # the owner's list, in order; every one is required
+    ('Full name', 'name', 'autocomplete="name"', 'Please enter your full name.'),
+    ('School name', 'school', 'autocomplete="organization"', 'Please enter your school&#39;s name.'),
+    ('City', 'city', 'autocomplete="address-level2"', 'Please enter your city.'),
+    ('Phone number', 'phone', 'type="tel" autocomplete="tel" placeholder="+92 3xx xxxxxxx"', 'Please enter a phone number we can reach you on.'),
+    ('WhatsApp number', 'whatsapp', 'type="tel" placeholder="+92 3xx xxxxxxx"', 'Please enter your WhatsApp number.'),
+    ('Email', 'email', 'type="email" autocomplete="email" placeholder="you@school.edu.pk"', 'Please enter a valid email address.'),
+]
+
+
+def patch_download_fields(text):
+    # DownloadForm: the owner's six required fields (full name, school, city, phone, WhatsApp, email) instead
+    # of the design's four (email optional), and the new note under the form
+    if "'city', 'phone', 'whatsapp'" in text:
+        return text
+    a = text.index('      <label style="display:flex; flex-direction:column; gap:6px; font-size:14px; font-weight:700; color:var(--fg-1);">Full name')
+    b = text.index('      <input type="text" name="_honey"')
+    assert 'Email (optional)' in text[a:b], 'DownloadForm fields changed; re-check patch_download_fields'
+    text = text[:a] + ''.join(_df_field(*fl) for fl in DOWNLOAD_FIELDS) + text[b:]
+    reps = [
+        ("f: { name: '', school: '', phone: '', email: '', hp: '' }",
+         "f: { name: '', school: '', city: '', phone: '', whatsapp: '', email: '', hp: '' }"),
+        ("['name', 'school', 'phone', 'email', 'hp'].forEach(",
+         "['name', 'school', 'city', 'phone', 'whatsapp', 'email', 'hp'].forEach("),
+        ("const inv = { name: !!err.name, school: !!err.school, phone: !!err.phone };",
+         "const inv = { name: !!err.name, school: !!err.school, city: !!err.city, phone: !!err.phone, whatsapp: !!err.whatsapp, email: !!err.email };"),
+        ("const er = { name: !f.name.trim(), school: !f.school.trim(), phone: f.phone.replace(/\\D/g, '').length < 10 };\n"
+         "      if (er.name || er.school || er.phone) { this.setState({ err: er }); return; }",
+         "const er = { name: !f.name.trim(), school: !f.school.trim(), city: !f.city.trim(), phone: f.phone.replace(/\\D/g, '').length < 10,\n"
+         "        whatsapp: f.whatsapp.replace(/\\D/g, '').length < 10, email: !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(f.email.trim()) };\n"
+         "      if (Object.keys(er).some((k) => er[k])) { this.setState({ err: er });\n"
+         "        const bad = e.target.querySelector('input[name=\"' + Object.keys(er).find((k) => er[k]) + '\"]'); bad && bad.focus(); return; }"),
+        ("name: f.name, school: f.school, phone: f.phone, email: f.email })",
+         "name: f.name, school: f.school, city: f.city, phone: f.phone, whatsapp: f.whatsapp, email: f.email })"),
+        ("Name: f.name, School: f.school, Phone: f.phone, Email: f.email || '-' })",
+         "Name: f.name, School: f.school, City: f.city, Phone: f.phone, WhatsApp: f.whatsapp, Email: f.email })"),
+        ("consentText: this.props.fileUrl ? 'Your download starts straight away. We may follow up on WhatsApp.' : 'We’ll send the file and may follow up on WhatsApp.'",
+         "consentText: (this.props.fileUrl ? 'You can download the ' + (isBooklet ? 'sample project' : fileName) + ' after filling in this form.'"
+         " : 'Fill in this form and we’ll send you the ' + fileName + '.') + ' We’ll reach you later on WhatsApp.'"),
+    ]
+    for old, new in reps:
+        assert text.count(old) == 1, 'DownloadForm logic changed; re-check patch_download_fields: ' + old[:50]
+        text = text.replace(old, new)
+    return text
+
+
 def patch_component(name, text):
     if name == 'DownloadForm':
         # also send the lead to the owner's WhatsApp (api/lead.js); fire-and-forget, so the download and the
@@ -549,6 +605,7 @@ def patch_component(name, text):
         old = "}).then((r) => {\n        if (!r.ok) throw new Error();"
         assert old in text, 'DownloadForm handler changed; re-check the FormSubmit success patch'
         text = text.replace(old, "}).then((r) => {\n        if (!r.ok) throw new Error(); return r.json(); }).then((d) => {\n        if (d && (d.success === false || d.success === 'false')) throw new Error();")
+        text = patch_download_fields(text)
     if name == 'SiteNav':
         # the runtime calls componentDidUpdate(prevProps) without prevState, so this check threw on every
         # update in the design; guard it so it stays the same no-op without the console error.

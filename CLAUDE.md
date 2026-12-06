@@ -113,11 +113,11 @@ reduced motion they are shown stacked.
 The Partners page's "Genesis Ignite" training photos are a glass carousel
 (`patch_partners_carousel` in the build script; `tools/snippets/partners-carousel.css`
 and `.js`) instead of the design's pop-up mosaic with "Show all photos": every
-photo (the design's 8 plus `restN`) sits in a frosted-glass card shaped to the
+photo (the design's 8 plus `restN`) sits in a frosted-glass card (no colour glow
+behind the strip: the owner found it odd) shaped to the
 photo's own aspect ratio (the build reads each optimised `assets/img/training-*`
 file, so nothing is cropped; the owner asked for this), with frame heights
-varying in turn (`GC_HEIGHTS`; very wide photos kept shorter), over soft
-coral/white/teal glows. The list is rendered twice so the strip loops without a seam; it glides
+varying in turn (`GC_HEIGHTS`; very wide photos kept shorter). The list is rendered twice so the strip loops without a seam; it glides
 right to left, stops while the mouse is over it, follows a mouse or finger drag
 (then coasts and carries on), moves with the arrow keys when focused, and rests
 offscreen. With reduced motion it doesn't glide but can still be dragged.
@@ -126,7 +126,9 @@ they ask for it back, set `PARTNERS_GALLERY = 'mosaic'` in the build script and
 rebuild (or, without the handoff, restore `partners.html` from before PR #59's
 carousel commit); nothing else needs changing.
 
-Genesis Ignite has a stormy teal background (#0F6B66, with the moving teal grid)
+Genesis Ignite has a stormy teal background (#0F6B66) on its full-width wrapper
+with the section itself transparent, as in the page's hero, so the moving teal
+grid covers the whole band
 and less space above and below than the design (`patch_partners_ignite_style`:
 the design doubles the padding; both photo sections now use only the section's
 `clamp(40px, 5vw, 72px)`). Right under Genesis Ignite, the Partners page has a "Genesis Certification

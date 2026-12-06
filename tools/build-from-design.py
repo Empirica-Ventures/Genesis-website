@@ -389,9 +389,9 @@ def image_ratios(prefix):
 CERT_PHOTOS = ['02', '03', '01', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20']
 CERT_SECTION = (
     '<div style="background-color:#3BC0D5;"><section data-screen-label="Certification Days" style="overflow:hidden; '
-    'background:var(--color-teal-50); max-width: 1200px; margin: 0 auto; padding: clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); '
+    'background:var(--color-teal-50); max-width: 1200px; margin: 0 auto; padding: clamp(40px, 5vw, 72px) clamp(20px, 4vw, 40px); '
     'box-sizing: border-box;">\n'
-    '    <div style="max-width:1200px; margin:0 auto; padding:clamp(72px, 9vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; '
+    '    <div style="max-width:1200px; margin:0 auto; padding:0 clamp(20px, 4vw, 40px); box-sizing:border-box; '
     'display:flex; flex-direction:column; gap:40px;">\n'
     '      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap:24px clamp(48px, 6vw, 96px); align-items:end;">\n'
     '        <div style="display:flex; flex-direction:column; gap:20px;">\n'
@@ -406,6 +406,25 @@ CERT_SECTION = (
                                                                    'Photos from Genesis certification days') + '\n'
     '    </div>\n'
     '  </section></div>')
+
+
+def patch_partners_ignite_style(text):
+    """Partners "Genesis Ignite": stormy teal background (site-motion.js adds the moving teal grid) and less space
+    above and below; the design doubles the padding (section and inner wrapper)."""
+    head = ('<div style="background-color:#3BC0D5;"><section data-screen-label="Teacher Training" style="overflow:hidden; '
+            'background:var(--color-teal-50); max-width: 1200px; margin: 0 auto; padding: clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); '
+            'box-sizing: border-box;">')
+    if head not in text:
+        assert 'data-screen-label="Teacher Training" style="overflow:hidden; background:#0F6B66;' in text, \
+            'Partners Genesis Ignite section changed; re-check its style patch'
+        return text
+    i = text.index(head)
+    inner = '<div style="max-width:1200px; margin:0 auto; padding:clamp(72px, 9vw, 128px) clamp(20px, 4vw, 40px);'
+    j = text.index(inner, i)
+    assert j - i < 400, 'Partners Genesis Ignite wrapper changed; re-check its style patch'
+    text = text[:j] + '<div style="max-width:1200px; margin:0 auto; padding:0 clamp(20px, 4vw, 40px);' + text[j + len(inner):]
+    return text.replace(head, head.replace('#3BC0D5', '#0F6B66').replace('var(--color-teal-50)', '#0F6B66')
+                        .replace('clamp(48px, 7vw, 128px)', 'clamp(40px, 5vw, 72px)'), 1)
 
 
 def patch_partners_cert(text):
@@ -513,6 +532,7 @@ def patch_page(name, text, mmap):
         if PARTNERS_GALLERY == 'carousel':
             text = patch_partners_carousel(text)
         text = patch_partners_cert(text)
+        text = patch_partners_ignite_style(text)
     return text
 
 

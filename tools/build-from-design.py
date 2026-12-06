@@ -323,6 +323,45 @@ def patch_approach_compare(text):
     return text.replace(marker, '<style data-cmp-css>' + css + '</style>\n' + marker, 1)
 
 
+# Partners "Genesis Ignite" photos: 'carousel' (the glass carousel, tools/snippets/partners-carousel.*) or
+# 'mosaic' (the design's own pop-up mosaic with "Show all photos"). The owner calls the mosaic "the design style
+# with image pop-up"; to bring it back, set this to 'mosaic' and rebuild.
+PARTNERS_GALLERY = 'carousel'
+GC_SIZES = [1, 2, 3, 4, 5, 3, 1, 2, 5, 4]   # frame shape per photo, in turn (styles: data-gc-s in the CSS)
+GC_HTML = (
+    '<div data-gc="" data-no-motion="" tabindex="0" role="region" aria-roledescription="carousel" '
+    'aria-label="Photos from Genesis teacher training sessions">\n'
+    '        <div data-gc-track="">\n'
+    '          <sc-for list="{{ reel }}" as="ph" hint-placeholder-count="12">\n'
+    '            <figure data-gc-card="" data-gc-s="{{ ph.s }}" aria-hidden="{{ ph.dup }}"><img src="{{ ph.src }}" '
+    'alt="{{ ph.alt }}" loading="lazy" draggable="false" style="object-position:{{ ph.pos }};"></figure>\n'
+    '          </sc-for>\n'
+    '        </div>\n'
+    '      </div>')
+
+
+def patch_partners_carousel(text):
+    """Partners page: the training-photo mosaic (and its "Show all photos" button) becomes one glass carousel with
+    every photo, in frames of different shapes and sizes, gliding without end and draggable."""
+    if 'data-gc=' in text:
+        return text
+    start = text.find('<div data-mosaic="" data-no-motion="" data-in="{{ mosIn }}"')
+    btn = '<button onClick="{{ toggleAll }}"'
+    assert start > 0 and text.count(btn) == 1, 'Partners mosaic changed; re-check the carousel patch'
+    end = text.index('</button>', text.index(btn)) + len('</button>')
+    text = text[:start] + GC_HTML + text[end:]
+    ret = '    return {\n      mosaic: first.map(tile),'
+    assert ret in text, 'Partners gallery logic changed; re-check the carousel patch'
+    reel = ("      reel: (() => { const sz = " + repr(GC_SIZES) + "; const all = mos.concat(restN.map(restAlt)).map(([n, pos, alt, src], i) => "
+            "({ src: src || __gesImg('training-' + n), pos: pos || 'center', alt, s: String(sz[i % sz.length]), dup: 'false' })); "
+            "return all.concat(all.map((p) => ({ ...p, alt: '', dup: 'true' }))); })(),\n")
+    text = text.replace(ret, '    return {\n' + reel + '      mosaic: first.map(tile),')
+    css = (REPO / 'tools' / 'snippets' / 'partners-carousel.css').read_text()
+    marker = '<script src="./support.js"></script>' if '<script src="./support.js"></script>' in text else '<script src="/dc/support.js"></script>'
+    text = text.replace(marker, '<style data-gc-css>' + css + '</style>\n' + marker, 1)
+    return add_head_script(text, 'partners-carousel.js', 'window.__gesCarousel')
+
+
 def add_head_script(text, snippet, guard):
     """Inline tools/snippets/<snippet> in the page head, right before the runtime script (so styles it adds apply
     from the first paint). `guard` is a string the snippet contains, so running this twice is a no-op."""
@@ -404,6 +443,8 @@ def patch_page(name, text, mmap):
             print('Partners gallery: no photo for training-' + ', training-'.join(dropped) + ' (left out)')
         keep += [n for n in EXTRA_GALLERY if n not in keep and f'training-{n}' in have]
         text = text.replace(m.group(0), 'const restN = [' + ', '.join(f"'{n}'" for n in keep) + '];')
+        if PARTNERS_GALLERY == 'carousel':
+            text = patch_partners_carousel(text)
     return text
 
 

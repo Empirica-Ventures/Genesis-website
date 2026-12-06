@@ -110,6 +110,20 @@ width plus equal space above and below (`fit()`). It plays while on screen
 and pauses when scrolled away. Screen readers get the statements as text; with
 reduced motion they are shown stacked.
 
+The Partners page's "Genesis Ignite" training photos are a glass carousel
+(`patch_partners_carousel` in the build script; `tools/snippets/partners-carousel.css`
+and `.js`) instead of the design's pop-up mosaic with "Show all photos": every
+photo (the design's 8 plus `restN`) sits in a frosted-glass card, in five frame
+shapes and sizes taken in turn (`GC_SIZES`, `data-gc-s`), over soft coral/white/teal
+glows. The list is rendered twice so the strip loops without a seam; it glides
+right to left, stops while the mouse is over it, follows a mouse or finger drag
+(then coasts and carries on), moves with the arrow keys when focused, and rests
+offscreen. With reduced motion it doesn't glide but can still be dragged.
+**The owner calls the old mosaic "the design style with image pop-up".** If
+they ask for it back, set `PARTNERS_GALLERY = 'mosaic'` in the build script and
+rebuild (or, without the handoff, restore `partners.html` from before PR #59's
+carousel commit); nothing else needs changing.
+
 The Approach page's "The Difference" comparison is two pricing-style cards
 (`patch_approach_compare` in the build script, styles in
 `tools/snippets/approach-compare.css`) instead of the design's table: "A typical

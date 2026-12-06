@@ -144,6 +144,113 @@
   });
 })();
 </script>
+<style data-gc-css>/* Partners page "Genesis Ignite" photos as a glass carousel (added by tools/build-from-design.py,
+   patch_partners_carousel; motion in tools/snippets/partners-carousel.js). Every photo sits in a frosted-glass
+   card, the cards come in five frame shapes and sizes (data-gc-s), and the strip glides from right to left. */
+[data-gc]{--gc-h:clamp(250px,30vw,400px);position:relative;overflow:hidden;isolation:isolate;
+  margin:0 calc(-1 * clamp(20px,4vw,40px));padding:34px 0 44px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);outline:none}
+[data-gc][data-drag]{cursor:grabbing}
+/* soft colour behind the strip, so the glass has something to frost */
+[data-gc]::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(closest-side at 14% 50%,rgba(241,99,86,0.5),transparent),
+    radial-gradient(closest-side at 40% 50%,rgba(255,255,255,0.55),transparent),
+    radial-gradient(closest-side at 64% 50%,rgba(15,107,102,0.45),transparent),
+    radial-gradient(closest-side at 88% 50%,rgba(255,255,255,0.5),transparent)}
+[data-gc-track]{display:flex;align-items:center;gap:clamp(16px,2vw,28px);width:max-content;padding:0 14px;will-change:transform}
+[data-gc-card]{--ar:3/4;--k:1;flex:none;margin:0;box-sizing:border-box;height:calc(var(--gc-h) * var(--k));aspect-ratio:var(--ar);
+  padding:clamp(7px,0.8vw,11px);border-radius:clamp(16px,1.8vw,24px);
+  background:linear-gradient(140deg,rgba(255,255,255,0.42),rgba(255,255,255,0.12) 55%,rgba(255,255,255,0.22));
+  border:1px solid rgba(255,255,255,0.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.75),inset 0 -1px 0 rgba(255,255,255,0.15),0 22px 40px -24px rgba(7,59,56,0.5);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  transition:transform 380ms cubic-bezier(0.22,1,0.36,1),box-shadow 380ms ease}
+[data-gc-card][data-gc-s="2"]{--ar:4/3;--k:0.7}
+[data-gc-card][data-gc-s="3"]{--ar:1/1;--k:0.82}
+[data-gc-card][data-gc-s="4"]{--ar:4/5;--k:0.62}
+[data-gc-card][data-gc-s="5"]{--ar:3/2;--k:0.86}
+[data-gc-card] img{width:100%;height:100%;object-fit:cover;display:block;border-radius:clamp(10px,1.1vw,15px);pointer-events:none;-webkit-user-drag:none}
+@media (hover:hover){[data-gc]:not([data-drag]) [data-gc-card]:hover{transform:translateY(-8px) scale(1.035);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),0 34px 60px -22px rgba(7,59,56,0.7)}}
+[data-gc]:focus-visible{box-shadow:inset 0 0 0 2px #FFFFFF}
+@media (prefers-reduced-motion: reduce){[data-gc-card]{transition:none!important}}
+</style>
+<script>// Partners page "Genesis Ignite" glass photo carousel, added by tools/build-from-design.py (styles in
+// partners-carousel.css). The strip glides from right to left without end (the photo list is rendered twice, so
+// it loops seamlessly). It stops while the mouse is over it; press and drag (mouse or finger) and it follows the
+// pointer, then coasts and carries on. The arrow keys move it when it has focus. Offscreen, it rests.
+(function () {
+  if (window.__gesCarousel) return; window.__gesCarousel = true;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var x = 0, v = 0, last = 0, hover = false, drag = null, coast = 0, nudge = 0;
+  var box = null, track = null;
+
+  function speed() { return reduce ? 0 : (innerWidth < 700 ? 30 : 42); }   // px per second
+  function find() {
+    if (track && track.isConnected && box.isConnected) return true;
+    box = document.querySelector('[data-gc]'); track = box && box.querySelector('[data-gc-track]');
+    if (!track || !track.children.length) return false;
+    bind(box); return true;
+  }
+  function half() { return track.scrollWidth / 2; }
+  function wrap() { var w = half(); if (w > 0) { while (x <= -w) x += w; while (x > 0) x -= w; } }
+
+  function bind(el) {
+    if (el.__gc) return; el.__gc = true;
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hover = false; });
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;
+      drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x, lx: e.clientX, lt: performance.now(), moved: false, v: 0 };
+      coast = 0;
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (!drag.moved) {
+        // a finger moving mostly up/down is a page scroll, not a drag
+        if (e.pointerType !== 'mouse' && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) { drag = null; return; }
+        if (Math.abs(dx) < 5) return;
+        drag.moved = true; el.setAttribute('data-drag', '');
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      var now = performance.now(), dt = Math.max(1, now - drag.lt);
+      drag.v = 0.8 * ((e.clientX - drag.lx) / dt * 1000) + 0.2 * drag.v;
+      drag.lx = e.clientX; drag.lt = now;
+      x = drag.x0 + dx; wrap(); paint();
+      e.preventDefault();
+    });
+    function end(e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved) { coast = Math.max(-2500, Math.min(2500, drag.v)); }
+      drag = null; el.removeAttribute('data-drag');
+    }
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { nudge += 320; e.preventDefault(); }
+      if (e.key === 'ArrowRight') { nudge -= 320; e.preventDefault(); }
+    });
+  }
+  function paint() { track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; }
+  function visible() { var r = box.getBoundingClientRect(); return r.bottom > -50 && r.top < innerHeight + 50; }
+
+  function frame(t) {
+    requestAnimationFrame(frame);
+    var dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t;
+    if (!find() || document.hidden || !visible()) return;
+    if (drag) return;
+    if (Math.abs(coast) > 5) { x += coast * dt; coast *= Math.pow(0.04, dt); }   // glide out of a fling
+    else coast = 0;
+    if (nudge) { var step = nudge * Math.min(1, dt * 8); x += step; nudge -= step; if (Math.abs(nudge) < 0.5) nudge = 0; }
+    if (!hover && !coast && !nudge) x -= speed() * dt;
+    wrap(); paint();
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 <script src="/dc/support.js"></script>
 </head>
 <body>
@@ -218,19 +325,13 @@
         </div>
         <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #FFFFFF; text-wrap: pretty">Before a project reaches students, teachers work through it in groups: the same Manual, decisions and presentation.</p>
       </div>
-      <div data-mosaic="" data-no-motion="" data-in="{{ mosIn }}" ref="{{ mosRef }}" style="display:grid; grid-template-columns:repeat({{ mosCols }}, minmax(0, 1fr)); gap:0; padding:12px clamp(8px, 2vw, 24px) 24px; perspective:1400px; perspective-origin:50% 30%;">
-        <sc-for list="{{ mosaic }}" as="ph" hint-placeholder-count="8">
-          <figure data-mos-tile="" style="--t:{{ ph.t }}; --d:{{ ph.d }}; z-index:{{ ph.z }}; position:relative; margin:{{ ph.m }}; aspect-ratio:3 / 4; border-radius:14px; overflow:hidden; background:#0B4F4B; border:5px solid #FFFFFF; box-shadow:0 2px 4px rgba(0,0,0,0.08), 0 26px 50px -18px rgba(0,0,0,0.45); box-sizing:border-box;"><img src="{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" style="width:100%; height:100%; object-fit:cover; object-position:{{ ph.pos }}; display:block;"></figure>
-        </sc-for>
-      </div>
-      <sc-if value="{{ showAll }}" hint-placeholder-val="{{ false }}">
-        <div data-mosaic="" data-mosaic-rest="" data-no-motion="" data-in="{{ restIn }}" style="display:grid; grid-template-columns:repeat({{ mosCols }}, minmax(0, 1fr)); gap:0; margin-top:-104px; position:relative; z-index:1; padding:12px clamp(8px, 2vw, 24px) 24px; perspective:1400px; perspective-origin:50% 30%;">
-          <sc-for list="{{ rest }}" as="ph" hint-placeholder-count="10">
-            <figure data-mos-tile="" style="--t:{{ ph.t }}; --d:{{ ph.d }}; z-index:{{ ph.z }}; position:relative; margin:{{ ph.m }}; aspect-ratio:3 / 4; border-radius:14px; overflow:hidden; background:#0B4F4B; border:5px solid #FFFFFF; box-shadow:0 2px 4px rgba(0,0,0,0.08), 0 26px 50px -18px rgba(0,0,0,0.45); box-sizing:border-box;"><img src="{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" style="width:100%; height:100%; object-fit:cover; object-position:{{ ph.pos }}; display:block;"></figure>
+      <div data-gc="" data-no-motion="" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos from Genesis teacher training sessions">
+        <div data-gc-track="">
+          <sc-for list="{{ reel }}" as="ph" hint-placeholder-count="12">
+            <figure data-gc-card="" data-gc-s="{{ ph.s }}" aria-hidden="{{ ph.dup }}"><img src="{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" draggable="false" style="object-position:{{ ph.pos }};"></figure>
           </sc-for>
         </div>
-      </sc-if>
-      <button onClick="{{ toggleAll }}" style="all: unset; cursor: pointer; align-self: flex-start; font-size: 16px; font-weight: 700; color: #FFFFFF" style-hover="text-decoration:underline;" type="button">{{ allLabel }}</button>
+      </div>
     </div>
   </section></div><div style="background-color:#0F6B66;"><dc-import name="CtaBand" title="Join them for the next academic year" hint-size="100%,520px"></dc-import></div>
 
@@ -296,6 +397,7 @@ class Component extends DCLogic {
           m: (row ? '-28px' : '0') + ' ' + (c === cols - 1 ? '0' : '-14px') + ' 0 ' + (c === 0 ? '0' : '-14px') };
       };
     return {
+      reel: (() => { const sz = [1, 2, 3, 4, 5, 3, 1, 2, 5, 4]; const all = mos.concat(restN.map(restAlt)).map(([n, pos, alt, src], i) => ({ src: src || __gesImg('training-' + n), pos: pos || 'center', alt, s: String(sz[i % sz.length]), dup: 'false' })); return all.concat(all.map((p) => ({ ...p, alt: '', dup: 'true' }))); })(),
       mosaic: first.map(tile),
       rest: more.map(tile), restIn: this.state.restIn ? '1' : '0',
       tileBasis: (100 / (this.state.w >= 900 ? 5 : 2)) + '%',

@@ -327,14 +327,16 @@ def patch_approach_compare(text):
 # 'mosaic' (the design's own pop-up mosaic with "Show all photos"). The owner calls the mosaic "the design style
 # with image pop-up"; to bring it back, set this to 'mosaic' and rebuild.
 PARTNERS_GALLERY = 'carousel'
-GC_SIZES = [1, 2, 3, 4, 5, 3, 1, 2, 5, 4]   # frame shape per photo, in turn (styles: data-gc-s in the CSS)
+# Every frame takes its photo's own aspect ratio (read from the optimised file in assets/img/), so nothing is
+# cropped; only the frame heights vary, in turn (a share of the strip height; very wide photos are kept shorter).
+GC_HEIGHTS = [1, 0.8, 0.92, 0.72, 0.86]
 GC_HTML = (
     '<div data-gc="" data-no-motion="" tabindex="0" role="region" aria-roledescription="carousel" '
     'aria-label="Photos from Genesis teacher training sessions">\n'
     '        <div data-gc-track="">\n'
     '          <sc-for list="{{ reel }}" as="ph" hint-placeholder-count="12">\n'
-    '            <figure data-gc-card="" data-gc-s="{{ ph.s }}" aria-hidden="{{ ph.dup }}"><img src="{{ ph.src }}" '
-    'alt="{{ ph.alt }}" loading="lazy" draggable="false" style="object-position:{{ ph.pos }};"></figure>\n'
+    '            <figure data-gc-card="" aria-hidden="{{ ph.dup }}" style="--ar:{{ ph.ar }}; --k:{{ ph.k }};"><img src="{{ ph.src }}" '
+    'alt="{{ ph.alt }}" loading="lazy" draggable="false"></figure>\n'
     '          </sc-for>\n'
     '        </div>\n'
     '      </div>')
@@ -352,8 +354,16 @@ def patch_partners_carousel(text):
     text = text[:start] + GC_HTML + text[end:]
     ret = '    return {\n      mosaic: first.map(tile),'
     assert ret in text, 'Partners gallery logic changed; re-check the carousel patch'
-    reel = ("      reel: (() => { const sz = " + repr(GC_SIZES) + "; const all = mos.concat(restN.map(restAlt)).map(([n, pos, alt, src], i) => "
-            "({ src: src || __gesImg('training-' + n), pos: pos || 'center', alt, s: String(sz[i % sz.length]), dup: 'false' })); "
+    from PIL import Image
+    ratios = {}
+    for f in (REPO / 'assets' / 'img').glob('training-*.*.*'):
+        if f.suffix in ('.webp', '.jpg', '.jpeg', '.png'):
+            with Image.open(f) as im:
+                ratios[f.name.split('.')[0][len('training-'):]] = f'{im.width} / {im.height}'
+    reel = ("      reel: (() => { const hs = " + repr(GC_HEIGHTS) + "; const AR = " + json.dumps(ratios, sort_keys=True) + "; "
+            "const all = mos.map((m) => [m[0], m[2]]).concat(restN.map((n, i) => restAlt(n, i)).map((r, i) => [restN[i], r[2]])).map(([n, alt], i) => { const ar = AR[n] || '3 / 4'; "
+            "const [w, h] = ar.split(' / ').map(Number); "
+            "return { src: __gesImg('training-' + n), alt, ar, k: String(Math.min(hs[i % hs.length], 1.5 * h / w).toFixed(3)), dup: 'false' }; }); "
             "return all.concat(all.map((p) => ({ ...p, alt: '', dup: 'true' }))); })(),\n")
     text = text.replace(ret, '    return {\n' + reel + '      mosaic: first.map(tile),')
     css = (REPO / 'tools' / 'snippets' / 'partners-carousel.css').read_text()

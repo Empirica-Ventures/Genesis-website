@@ -52,6 +52,9 @@ for p in ('adil', 'hasnain', 'ibrahim', 'jawad', 'muzzammil', 'nabeel', 'rizwan'
     DISPLAY[f'assets/web/team-{p}.jpg'] = TEAM_BOX
 # Partners mosaic + "show all" grid: the largest tile is ~760x930 device px; give every training photo that budget
 TRAINING_BOX = (800, 1000, 'cover')
+# Partners "Genesis Certification Days" carousel photos (tools/extra-media/cert-NN.*): frames are up to 400 CSS px
+# tall, so 800 device px on the short side covers 2x retina
+CERT_BOX = (800, 800, 'cover')
 SCHOOLS = ['al-badar', 'meb', 'stanmore', 'genex', 'avicenna', 'signature', 'graceful', 'rashid-minhas', 'al-zaytuna-round']
 LOGO_BOX = (900, 384, 'contain')  # partner logo tiles, never upscaled beyond the source
 
@@ -170,6 +173,9 @@ def main(design):
     for src in sorted((REPO / 'tools' / 'extra-media').glob('training-*.*')):
         if not (design / 'assets/web' / f'{src.stem}.jpg').exists():
             do(f'tools/extra-media/{src.name}', TRAINING_BOX, f'{src.stem}.webp')
+    # certification-day photos (Partners page, tools/extra-media/cert-NN.*; listed by CERT_PHOTOS in the build)
+    for src in sorted((REPO / 'tools' / 'extra-media').glob('cert-*.*')):
+        do(f'tools/extra-media/{src.name}', CERT_BOX, f'{src.stem}.webp')
     # team photos for people the owner added outside the handoff (EXTRA_TEAM in build-from-design.py)
     for src in sorted((REPO / 'tools' / 'extra-media').glob('team-*.*')):
         if not (design / 'assets/web' / f'{src.stem}.jpg').exists():

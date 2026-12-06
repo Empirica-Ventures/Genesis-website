@@ -354,22 +354,79 @@ def patch_partners_carousel(text):
     text = text[:start] + GC_HTML + text[end:]
     ret = '    return {\n      mosaic: first.map(tile),'
     assert ret in text, 'Partners gallery logic changed; re-check the carousel patch'
-    from PIL import Image
-    ratios = {}
-    for f in (REPO / 'assets' / 'img').glob('training-*.*.*'):
-        if f.suffix in ('.webp', '.jpg', '.jpeg', '.png'):
-            with Image.open(f) as im:
-                ratios[f.name.split('.')[0][len('training-'):]] = f'{im.width} / {im.height}'
+    ratios = image_ratios('training-')
     reel = ("      reel: (() => { const hs = " + repr(GC_HEIGHTS) + "; const AR = " + json.dumps(ratios, sort_keys=True) + "; "
             "const all = mos.map((m) => [m[0], m[2]]).concat(restN.map((n, i) => restAlt(n, i)).map((r, i) => [restN[i], r[2]])).map(([n, alt], i) => { const ar = AR[n] || '3 / 4'; "
             "const [w, h] = ar.split(' / ').map(Number); "
             "return { src: __gesImg('training-' + n), alt, ar, k: String(Math.min(hs[i % hs.length], 1.5 * h / w).toFixed(3)), dup: 'false' }; }); "
             "return all.concat(all.map((p) => ({ ...p, alt: '', dup: 'true' }))); })(),\n")
     text = text.replace(ret, '    return {\n' + reel + '      mosaic: first.map(tile),')
-    css = (REPO / 'tools' / 'snippets' / 'partners-carousel.css').read_text()
-    marker = '<script src="./support.js"></script>' if '<script src="./support.js"></script>' in text else '<script src="/dc/support.js"></script>'
-    text = text.replace(marker, '<style data-gc-css>' + css + '</style>\n' + marker, 1)
+    return add_carousel_assets(text)
+
+
+def add_carousel_assets(text):
+    """The glass carousels' styles and motion (tools/snippets/partners-carousel.*), once per page."""
+    if 'data-gc-css' not in text:
+        css = (REPO / 'tools' / 'snippets' / 'partners-carousel.css').read_text()
+        marker = '<script src="./support.js"></script>' if '<script src="./support.js"></script>' in text else '<script src="/dc/support.js"></script>'
+        text = text.replace(marker, '<style data-gc-css>' + css + '</style>\n' + marker, 1)
     return add_head_script(text, 'partners-carousel.js', 'window.__gesCarousel')
+
+
+def image_ratios(prefix):
+    """'NN' -> 'w / h' for the optimised assets/img/<prefix>NN.* files (each carousel frame takes its photo's own shape)."""
+    from PIL import Image
+    ratios = {}
+    for f in (REPO / 'assets' / 'img').glob(prefix + '*.*.*'):
+        if f.suffix in ('.webp', '.jpg', '.jpeg', '.png'):
+            with Image.open(f) as im:
+                ratios[f.name.split('.')[0][len(prefix):]] = f'{im.width} / {im.height}'
+    return ratios
+
+
+# Partners "Genesis Certification Days": a second glass carousel under Genesis Ignite, with the owner's photos from
+# the certificate ceremonies (tools/extra-media/cert-NN.*, encoded by the optimiser), in this order.
+CERT_PHOTOS = ['02', '03', '01', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20']
+CERT_SECTION = (
+    '<div style="background-color:#3BC0D5;"><section data-screen-label="Certification Days" style="overflow:hidden; '
+    'background:var(--color-teal-50); max-width: 1200px; margin: 0 auto; padding: clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); '
+    'box-sizing: border-box;">\n'
+    '    <div style="max-width:1200px; margin:0 auto; padding:clamp(72px, 9vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; '
+    'display:flex; flex-direction:column; gap:40px;">\n'
+    '      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap:24px clamp(48px, 6vw, 96px); align-items:end;">\n'
+    '        <div style="display:flex; flex-direction:column; gap:20px;">\n'
+    '          <span style="font-size: 13px; font-weight: 700; letter-spacing: 0em; color: #FFFFFF">GENESIS CERTIFICATION DAYS</span>\n'
+    '          <h2 style="margin: 0; font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; line-height: 1.12; letter-spacing: -0.02em; '
+    'color: #FFFFFF; text-wrap: balance">Students present their projects and earn their certificates.</h2>\n'
+    '        </div>\n'
+    '        <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #FFFFFF; text-wrap: pretty">At the end of a project, students '
+    'present what they built to a real audience and receive their Genesis certificates.</p>\n'
+    '      </div>\n'
+    '      ' + GC_HTML.replace('{{ reel }}', '{{ certReel }}').replace('Photos from Genesis teacher training sessions',
+                                                                   'Photos from Genesis certification days') + '\n'
+    '    </div>\n'
+    '  </section></div>')
+
+
+def patch_partners_cert(text):
+    """Partners page: the "Genesis Certification Days" carousel section, right under Genesis Ignite."""
+    if 'data-screen-label="Certification Days"' in text:
+        return text
+    anchor = '<div style="background-color:#0F6B66;"><dc-import name="CtaBand" title="Join them for the next academic year"'
+    ret = '    return {\n'
+    assert text.count(anchor) == 1 and 'data-screen-label="Teacher Training"' in text and text.count(ret) == 1, \
+        'Partners page changed; re-check the certification days patch'
+    text = text.replace(anchor, CERT_SECTION + anchor)
+    ratios = image_ratios('cert-')
+    missing = [n for n in CERT_PHOTOS if n not in ratios]
+    assert not missing, f'certification photos with no optimised image: {missing}'
+    reel = ("      certReel: (() => { const hs = " + repr(GC_HEIGHTS) + "; const AR = " + json.dumps(ratios, sort_keys=True) + "; "
+            "const all = " + json.dumps(CERT_PHOTOS) + ".map((n, i) => { const ar = AR[n]; const [w, h] = ar.split(' / ').map(Number); "
+            "return { src: __gesImg('cert-' + n), alt: 'Genesis certification day, photo ' + (i + 1), ar, "
+            "k: String(Math.min(hs[i % hs.length], 1.5 * h / w).toFixed(3)), dup: 'false' }; }); "
+            "return all.concat(all.map((p) => ({ ...p, alt: '', dup: 'true' }))); })(),\n")
+    text = text.replace(ret, ret + reel)
+    return add_carousel_assets(text)
 
 
 def add_head_script(text, snippet, guard):
@@ -455,6 +512,7 @@ def patch_page(name, text, mmap):
         text = text.replace(m.group(0), 'const restN = [' + ', '.join(f"'{n}'" for n in keep) + '];')
         if PARTNERS_GALLERY == 'carousel':
             text = patch_partners_carousel(text)
+        text = patch_partners_cert(text)
     return text
 
 

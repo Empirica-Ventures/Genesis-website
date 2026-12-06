@@ -62,7 +62,10 @@ to `PROJECT_COVERS`.
 Every page gets the nav bar's glassmorphism and "liquid" hover highlight
 from `tools/snippets/nav-liquid.js`, inlined in the head by `add_nav_liquid`
 (called from `patch_page`): it restyles the design's `[data-nav-header]` as
-frosted glass and adds one stormy-teal drop (white text on it) behind the desktop nav links that flows
+frosted glass (and the search too: the round search button, the search
+panel and its field are glass, over a lightly blurred page; the panel's
+frosting sits on `[data-search-panel]` itself, because the design fades and
+clips that element, which stops a blur on the card inside it) and adds one stormy-teal drop (white text on it) behind the desktop nav links that flows
 to the hovered link with a soft overshoot and a gentle squash (kept small so it
 never spills over the neighbouring links), then
 shrinks away when the pointer leaves (a plain fade with reduced motion).

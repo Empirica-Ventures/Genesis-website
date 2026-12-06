@@ -126,8 +126,12 @@ they ask for it back, set `PARTNERS_GALLERY = 'mosaic'` in the build script and
 rebuild (or, without the handoff, restore `partners.html` from before PR #59's
 carousel commit); nothing else needs changing.
 
-Right under Genesis Ignite, the Partners page has a "Genesis Certification
-Days" section (`patch_partners_cert`, `CERT_SECTION`): the same heading layout
+Genesis Ignite has a stormy teal background (#0F6B66, with the moving teal grid)
+and less space above and below than the design (`patch_partners_ignite_style`:
+the design doubles the padding; both photo sections now use only the section's
+`clamp(40px, 5vw, 72px)`). Right under Genesis Ignite, the Partners page has a "Genesis Certification
+Days" section (`patch_partners_cert`, `CERT_SECTION`), on the Pacific blue
+background: the same heading layout
 and the same glass carousel, with the owner's photos from the certificate
 ceremonies. Genesis Ignite (teacher training) and the certification days are
 separate programmes, so keep their photos apart. The photos are

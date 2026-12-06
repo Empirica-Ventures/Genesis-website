@@ -113,9 +113,11 @@ reduced motion they are shown stacked.
 The Partners page's "Genesis Ignite" training photos are a glass carousel
 (`patch_partners_carousel` in the build script; `tools/snippets/partners-carousel.css`
 and `.js`) instead of the design's pop-up mosaic with "Show all photos": every
-photo (the design's 8 plus `restN`) sits in a frosted-glass card, in five frame
-shapes and sizes taken in turn (`GC_SIZES`, `data-gc-s`), over soft coral/white/teal
-glows. The list is rendered twice so the strip loops without a seam; it glides
+photo (the design's 8 plus `restN`) sits in a frosted-glass card shaped to the
+photo's own aspect ratio (the build reads each optimised `assets/img/training-*`
+file, so nothing is cropped; the owner asked for this), with frame heights
+varying in turn (`GC_HEIGHTS`; very wide photos kept shorter), over soft
+coral/white/teal glows. The list is rendered twice so the strip loops without a seam; it glides
 right to left, stops while the mouse is over it, follows a mouse or finger drag
 (then coasts and carries on), moves with the arrow keys when focused, and rests
 offscreen. With reduced motion it doesn't glide but can still be dragged.

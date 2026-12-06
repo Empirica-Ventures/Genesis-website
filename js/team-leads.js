@@ -46,17 +46,35 @@
     return td;
   }
 
+  // a number as a link that opens a WhatsApp chat with it
+  function waCell(phone) {
+    const td = cell('', 'nowrap');
+    const wa = waNumber(phone || '');
+    if (wa) {
+      const a = document.createElement('a');
+      a.href = 'https://wa.me/' + wa;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      a.textContent = phone;
+      a.title = 'Open a WhatsApp chat';
+      td.appendChild(a);
+    } else {
+      td.textContent = phone || '';
+    }
+    return td;
+  }
+
   function render() {
     const q = search.value.trim().toLowerCase();
     const f = formFilter.value;
     const shown = leads.filter((l) => (!f || l.form === f) &&
-      (!q || ['name', 'role', 'school', 'area', 'phone', 'email', 'notes', 'file'].some((k) => String(l[k] || '').toLowerCase().includes(q))));
+      (!q || ['name', 'role', 'school', 'area', 'phone', 'whatsapp', 'email', 'notes', 'file'].some((k) => String(l[k] || '').toLowerCase().includes(q))));
     count.textContent = shown.length === leads.length ? `${leads.length} leads` : `${shown.length} of ${leads.length} leads`;
     rows.textContent = '';
     if (!shown.length) {
       const tr = document.createElement('tr');
       const td = cell(leads.length ? 'No leads match.' : 'No leads yet. They appear here as soon as someone fills in a form.', 'empty');
-      td.colSpan = 11;
+      td.colSpan = 12;
       tr.appendChild(td);
       rows.appendChild(tr);
       return;
@@ -74,20 +92,8 @@
       tr.appendChild(cell(l.role));
       tr.appendChild(cell(l.school));
       tr.appendChild(cell(l.area));
-      const phoneTd = cell('', 'nowrap');
-      const wa = waNumber(l.phone || '');
-      if (wa) {
-        const a = document.createElement('a');
-        a.href = 'https://wa.me/' + wa;
-        a.target = '_blank';
-        a.rel = 'noopener';
-        a.textContent = l.phone;
-        a.title = 'Open a WhatsApp chat';
-        phoneTd.appendChild(a);
-      } else {
-        phoneTd.textContent = l.phone || '';
-      }
-      tr.appendChild(phoneTd);
+      tr.appendChild(waCell(l.phone));
+      tr.appendChild(waCell(l.whatsapp));
       tr.appendChild(cell(l.email));
       tr.appendChild(cell(l.grades));
       tr.appendChild(cell(l.notes, 'notes'));

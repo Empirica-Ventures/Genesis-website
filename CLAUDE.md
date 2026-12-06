@@ -163,6 +163,19 @@ fire-and-forget, next to the FormSubmit email. `api/lead.js` sends them with
 CallMeBot using the `CALLMEBOT_PHONE` and `CALLMEBOT_APIKEY` env vars (see
 `.env.example`); without them it skips the WhatsApp step.
 
+The download form (DownloadForm, on Program, Thank You and the Sample Project
+page) asks for six required fields, in the owner's order: Full name, School
+name, City, Phone number, WhatsApp number, Email (`DOWNLOAD_FIELDS` and
+`patch_download_fields` in the build script, called from `patch_component`).
+Phone and WhatsApp need 10+ digits, the email must look valid, and the first
+missing field gets focus. The note under it reads "You can download the sample
+project after filling in this form. We'll reach you later on WhatsApp." (the
+Company Profile forms say "Fill in this form and we'll send you the Genesis
+Company Profile." before the WhatsApp line). City and WhatsApp go to FormSubmit
+and `api/lead.js`; the lead stores the city in its `area` column (shown as
+"City / Area" in the leads portal) and the WhatsApp number in `whatsapp`
+(its own portal column, and the "Reply" link in the WhatsApp alert).
+
 Leads portal: both the download forms and the Contact ("Book a walkthrough")
 form POST their details to `api/lead.js` (the Contact patch is
 `patch_contact_lead` in the build script), which saves each one as a private

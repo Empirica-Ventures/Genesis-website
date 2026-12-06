@@ -8,7 +8,7 @@ const crypto = require('crypto');
 const { put, list, get } = require('@vercel/blob');
 
 const PREFIX = 'leads/';
-const COLUMNS = ['id', 'receivedAt', 'form', 'file', 'name', 'role', 'school', 'area', 'phone', 'email', 'grades', 'notes', 'source', 'page'];
+const COLUMNS = ['id', 'receivedAt', 'form', 'file', 'name', 'role', 'school', 'area', 'phone', 'whatsapp', 'email', 'grades', 'notes', 'source', 'page'];
 
 async function saveLead(fields) {
   const now = new Date();

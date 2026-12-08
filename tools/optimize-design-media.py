@@ -214,8 +214,12 @@ def main(design):
     pdf = 'assets/downloads/Genesis-The-Formula-Sample-Project.pdf'
     shutil.copy(design / pdf, REPO / pdf)
 
-    ssim = encode_video(design / 'assets/web/genesis-intro.mp4', OUT / 'genesis-intro.mp4')
-    v0, v1 = (design / 'assets/web/genesis-intro.mp4').stat().st_size, (OUT / 'genesis-intro.mp4').stat().st_size
+    # the owner's own intro (tools/extra-media/genesis-intro.mp4, the Dec 2026 logo animation) wins over the handoff's
+    intro = REPO / 'tools' / 'extra-media' / 'genesis-intro.mp4'
+    if not intro.exists():
+        intro = design / 'assets/web/genesis-intro.mp4'
+    ssim = encode_video(intro, OUT / 'genesis-intro.mp4')
+    v0, v1 = intro.stat().st_size, (OUT / 'genesis-intro.mp4').stat().st_size
     rows.append(('assets/web/genesis-intro.mp4', '1920x1080', '1920x1080', v0, v1, f'h264 SSIM {ssim:.4f}', 1))
     files['assets/web/genesis-intro.mp4'] = '/assets/img/' + hashed(OUT / 'genesis-intro.mp4').name
 

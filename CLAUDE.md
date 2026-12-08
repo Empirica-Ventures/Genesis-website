@@ -217,7 +217,12 @@ How it works, so it stays pixel-identical to the design:
   Home reel, Program ring and Approach hero) become one cached file.
 - **Code-built paths:** paths the page code builds at runtime go through
   `window.__gesImg(name)`.
-- **Intro video:** H.264 re-encode at 1080p (SSIM 0.9995), 1.9 MB → 0.4 MB.
+- **Intro video:** H.264 re-encode at 1080p. Since December 2026 the intro is the owner's own
+  logo animation (icon fills in piece by piece, then the text slides out from behind it), from
+  `tools/extra-media/genesis-intro.mp4`, which the optimiser uses instead of the handoff's video.
+  The site enlarges the intro to cover the screen and crops its sides (a phone shows only the
+  middle ~60%), so the logo in that file is only 1050 of 1920 px wide; keep any replacement's
+  content inside that middle area.
 - **Fonts:** Lato 300/400/700/900 + italics and Poppins 700 are self-hosted
   in `assets/fonts/`. Lato uses the hinted builds Google serves to Windows,
   so text renders as with Google Fonts everywhere. Don't add Google Fonts back.

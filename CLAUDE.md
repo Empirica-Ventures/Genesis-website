@@ -334,6 +334,9 @@ PNG endpoint — no account or API key needed, it's a plain GET request.
 - `qr-code-hs-p3-orbi-meets-zoomi.png` — dynamic: encodes
   `https://www.genesiseducation.solutions/hs/p3-orbi-meets-zoomi`, redirected
   to the Home Schooling Project 3 video 2 "Orbi Meets Zoomi" on Google Drive.
+- `qr-code-hs-p3-orbis-promise.png` — dynamic: encodes
+  `https://www.genesiseducation.solutions/hs/p3-orbis-promise`, redirected
+  to the Home Schooling Project 3 video 5 "Orbi's Promise" on Google Drive.
 
 ### Generating a new one
 

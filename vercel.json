@@ -17,6 +17,11 @@
       "permanent": false
     },
     {
+      "source": "/hs/p3-meet-orbi",
+      "destination": "https://drive.google.com/file/d/170qUaICIOYxR3sQug1y2si5jFlTTLnZr/view?usp=sharing",
+      "permanent": false
+    },
+    {
       "source": "/hs/p3-orbi-meets-zoomi",
       "destination": "https://drive.google.com/file/d/1GIWHMjUlPpbBIo6mYzTC6sDQaCFqqA-U/view?usp=sharing",
       "permanent": false

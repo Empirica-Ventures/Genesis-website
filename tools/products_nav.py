@@ -1,9 +1,10 @@
-"""Give the hand-written programmes page (products.html) the site's own navigation bar.
+"""Give the hand-written programmes page (products.html) the site's own navigation bar and footer.
 
 products.html isn't built from the design, so it borrows the SiteNav from a built page (privacy.html):
 the runtime, the bundled shared components and the nav's own patches (glass + liquid hover) go between
 the <!-- site-nav:head --> markers in its head, and an <x-dc> that renders only <dc-import name="SiteNav">
-goes between the <!-- site-nav:body --> markers at the top of its body. The page's own content stays
+and <dc-import name="SiteFooter"> goes between the <!-- site-nav:body --> markers after its <main>
+(the nav is position:fixed, so it still sits at the top). The page's own content stays
 outside <x-dc>, so the design runtime never touches it. Not copied: the floating "Explore our
 programmes" button (this is the page it opens), the intro video and the teal-grid motion.
 
@@ -59,8 +60,10 @@ def nav_parts(shell):
     nav = re.search(r'<dc-import name="SiteNav"[^>]*></dc-import>', body_html)
     assert nav, 'built page has no SiteNav import'
     nav_tag = re.sub(r'active="[^"]*"', 'active=""', nav.group(0))
+    footer = re.search(r'<dc-import name="SiteFooter"[^>]*></dc-import>', body_html)
+    assert footer, 'built page has no SiteFooter import'
     body = ('<x-dc data-ges-nav-only>\n' + helmet + '\n'
-            '<div style="font-family:var(--font-sans);">\n  ' + nav_tag + '\n</div>\n</x-dc>')
+            '<div style="font-family:var(--font-sans);">\n  ' + nav_tag + '\n  ' + footer.group(0) + '\n</div>\n</x-dc>')
     return assets, body
 
 

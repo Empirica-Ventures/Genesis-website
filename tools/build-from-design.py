@@ -468,6 +468,8 @@ def add_nav_liquid(text):
 
 def patch_page(name, text, mmap):
     text = add_nav_liquid(text)
+    # floating "Explore our programmes" button to /products (products.html), fixed near the bottom
+    text = add_head_script(text, 'products-fab.js', 'window.__gesProductsFab')
     if name == 'Contact':
         assert FORM_OK_OLD in text, 'Contact form handler changed; re-check the FormSubmit success patch'
         text = text.replace(FORM_OK_OLD, FORM_OK_NEW)

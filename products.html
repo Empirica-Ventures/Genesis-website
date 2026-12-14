@@ -3,17 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Unlisted page: not linked from the site and kept out of search engines (vercel.json also sends X-Robots-Tag). -->
-<meta name="robots" content="noindex, nofollow">
 <title>Our Programmes | Genesis Education Solutions</title>
 <meta name="description" content="The Genesis Program for schools, Home Schooling projects, Madaris training and teacher training by Genesis Education Solutions.">
 <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: 'Lato'; font-weight: 400; font-style: normal; font-display: swap; src: url(/assets/fonts/lato-400.woff2) format('woff2'); }
   @font-face { font-family: 'Lato'; font-weight: 700; font-style: normal; font-display: swap; src: url(/assets/fonts/lato-700.woff2) format('woff2'); }
   @font-face { font-family: 'Lato'; font-weight: 900; font-style: normal; font-display: swap; src: url(/assets/fonts/lato-900.woff2) format('woff2'); }
-  @font-face { font-family: 'Poppins'; font-weight: 700; font-style: normal; font-display: swap; src: url(/assets/fonts/poppins-700.woff2) format('woff2'); }
 
   :root {
     --teal: #0F6B66; --teal-dark: #0a4f4b; --blue: #3BC0D5; --coral: #F16356;
@@ -24,15 +21,12 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; font-family: 'Lato', system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  h1, h2, h3 { font-family: 'Poppins', 'Lato', sans-serif; line-height: 1.2; margin: 0; }
+  h1, h2, h3 { font-family: 'Lato', system-ui, sans-serif; font-weight: 900; line-height: 1.2; margin: 0; }
   a { color: var(--teal); }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--pad); }
 
   /* header */
   .top { background: var(--teal); color: var(--white); position: relative; overflow: hidden; }
-  .top::before { content: ''; position: absolute; inset: 0; opacity: .12;
-    background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
-    background-size: 36px 36px; pointer-events: none; }
   .top .wrap { position: relative; padding-top: 22px; padding-bottom: clamp(36px, 6vw, 64px); }
   .brand { display: inline-block; }
   .brand img { height: 40px; width: auto; display: block; }
@@ -70,7 +64,7 @@
   .compare { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 28px 0; font-size: .97rem; }
   .compare th, .compare td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .compare tr:last-child th, .compare tr:last-child td { border-bottom: 0; }
-  .compare thead th { background: var(--tint-teal); color: var(--teal-dark); font-family: 'Poppins', sans-serif; font-size: .9rem; }
+  .compare thead th { background: var(--tint-teal); color: var(--teal-dark); font-size: .9rem; }
   .compare tbody th { color: var(--muted); font-weight: 700; width: 26%; }
 
   .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 8px; }
@@ -103,7 +97,7 @@
   .product.on { border-color: var(--teal); background: var(--tint-teal); }
   .product .pick { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
   .product .pick input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--teal); flex: 0 0 auto; cursor: pointer; }
-  .product .pname { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--teal-dark); line-height: 1.25; display: block; }
+  .product .pname { font-weight: 700; font-size: 1.05rem; color: var(--teal-dark); line-height: 1.25; display: block; }
   .product .age { display: inline-block; margin-top: 6px; font-size: .8rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: var(--tint-coral); color: #b4382c; }
   .qty { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
   .qty .label { margin: 0; font-size: .85rem; color: var(--muted); font-weight: 700; }

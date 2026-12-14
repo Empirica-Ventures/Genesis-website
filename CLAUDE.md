@@ -184,7 +184,10 @@ floating "Explore our programmes" button (`tools/snippets/products-fab.js`, adde
 curtain are gone, then stays fixed near the bottom, centred, above the design's
 mobile bottom bar and the cookie notice, and steps away while the search or mobile
 menu is open. The button was applied to the built pages directly with the same
-helper, because the design handoff wasn't available at the time. Four tabs, each with its own
+helper, because the design handoff wasn't available at the time. Switching tabs is
+animated: a teal highlight slides to the new tab, the old content slides out and the
+new slides in from the side you moved towards, its cards rising in one after another
+(instant with reduced motion; a direct `#tab` link opens without animation). Four tabs, each with its own
 link (`/products#genesis-program`, `#home-schooling`, `#madaris`,
 `#teacher-training`): the Genesis Program (summary of the site's program content;
 "Project walkthrough" goes to the existing download form at

@@ -2,8 +2,11 @@
 //   download form: { form: 'download', file, page, name, school, city, phone, whatsapp, email }
 //   (the city is saved in the "area" column, which the contact form uses for its city / area)
 //   contact form:  { form: 'contact', page, name, role, school, area, phone, email, grades, notes, source }
-// Saves the lead for the leads portal (team-leads.html, read back by /api/leads) and, for downloads,
-// forwards it to the owner's WhatsApp through CallMeBot
+//   /products page (products.html):
+//     Home Schooling order: { form: 'order', file, page, name, phone, email, area (address, city), grades (ages), notes (projects × qty), source }
+//     Madaris / teacher training request: { form: 'madaris' | 'training', file, page, name, phone, email, school (madrasa / school), area (city), notes, source }
+// Saves the lead for the leads portal (team-leads.html, read back by /api/leads) and, for every form but
+// the contact form, forwards it to the owner's WhatsApp through CallMeBot
 // (https://www.callmebot.com/blog/free-api-whatsapp-messages/). Both forms call this alongside
 // FormSubmit without waiting for it, so a slow or failed save or send never affects the visitor.
 //
@@ -50,14 +53,16 @@ async function sendWhatsApp(lead) {
     return 'not_configured';
   }
   const reply = waNumber(lead.whatsapp) || waNumber(lead.phone);
+  const heading = { order: 'New Home Schooling order', madaris: 'New Madaris training request', training: 'New teacher training request' };
   const text = [
-    `New download: ${lead.file}`,
+    heading[lead.form] || `New download: ${lead.file}`,
     `Name: ${lead.name}`,
-    `School: ${lead.school}`,
-    lead.area ? `City: ${lead.area}` : '',
+    lead.school ? `${lead.form === 'madaris' ? 'Madrasa' : 'School'}: ${lead.school}` : '',
+    lead.area ? `${lead.form === 'order' ? 'Address' : 'City'}: ${lead.area}` : '',
     `Phone: ${lead.phone}`,
     lead.whatsapp ? `WhatsApp: ${lead.whatsapp}` : '',
     `Email: ${lead.email || '-'}`,
+    lead.form !== 'download' && lead.notes ? lead.notes : '',
     lead.page ? `Page: ${lead.page}` : '',
     reply ? `Reply: https://wa.me/${reply}` : '',
   ].filter(Boolean).join('\n');
@@ -86,10 +91,11 @@ module.exports = async function handler(req, res) {
   }
 
   const body = req.body && typeof req.body === 'object' ? req.body : {};
-  const form = body.form === 'contact' ? 'contact' : 'download';
+  const FORMS = ['contact', 'order', 'madaris', 'training'];
+  const form = FORMS.includes(body.form) ? body.form : 'download';
   const lead = {
     form,
-    file: form === 'download' ? clean(body.file) || 'Download' : '',
+    file: form === 'contact' ? '' : clean(body.file) || 'Download',
     page: clean(body.page),
     name: clean(body.name),
     role: clean(body.role),
@@ -102,14 +108,15 @@ module.exports = async function handler(req, res) {
     notes: clean(body.notes, MAX_NOTES),
     source: clean(body.source),
   };
-  if (!lead.name || !lead.school || lead.phone.replace(/\D/g, '').length < 10) {
+  const complete = form === 'order' ? lead.area && lead.notes : lead.school;
+  if (!lead.name || !complete || lead.phone.replace(/\D/g, '').length < 10) {
     return res.status(400).json({ error: 'Missing details' });
   }
 
   // save for the portal and send to WhatsApp side by side; one failing never stops the other
   const [saved, whatsapp] = await Promise.all([
     saveLead(lead).then(() => true, (err) => { console.error('Saving lead failed', err && err.message); return false; }),
-    form === 'download' ? sendWhatsApp(lead) : Promise.resolve('skipped'),
+    form !== 'contact' ? sendWhatsApp(lead) : Promise.resolve('skipped'),
   ]);
   const ok = saved || whatsapp === 'sent';
   return res.status(ok ? 200 : 502).json({ ok, saved, whatsapp });

@@ -38,11 +38,16 @@
 
   /* tabs */
   .tabs-bar { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 10px 0; }
+  .tabs { position: relative; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 10px 0; }
+  /* the teal highlight behind the selected tab; it slides from tab to tab */
+  .tab-ink { position: absolute; left: 0; top: 10px; height: calc(100% - 20px); width: 0; border-radius: 999px; background: var(--teal); box-shadow: 0 6px 16px rgba(15,107,102,.25); pointer-events: none; z-index: 0;
+    transition: transform .5s cubic-bezier(.34,1.3,.64,1), width .5s cubic-bezier(.34,1.3,.64,1); }
+  .tab-ink.no-anim { transition: none; }
   .tabs::-webkit-scrollbar { display: none; }
-  .tab { flex: 0 0 auto; font: inherit; font-weight: 700; font-size: .95rem; color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; transition: background .2s, color .2s; }
+  .tab { position: relative; z-index: 1; flex: 0 0 auto; font: inherit; font-weight: 700; font-size: .95rem; color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; transition: background .2s, color .2s; }
   .tab:hover { background: var(--tint-teal); color: var(--teal); }
-  .tab[aria-selected="true"] { background: var(--teal); color: var(--white); }
+  .tab[aria-selected="true"] { background: transparent; color: var(--white); transition: color .25s .1s; }
+  .no-ink .tab[aria-selected="true"] { background: var(--teal); }
   .tab:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 
   main.wrap { padding-top: clamp(28px, 5vw, 56px); padding-bottom: 72px; }
@@ -155,7 +160,8 @@
 
 <nav class="tabs-bar" aria-label="Programmes">
   <div class="wrap">
-    <div class="tabs" role="tablist">
+    <div class="tabs no-ink" role="tablist">
+      <span class="tab-ink no-anim" aria-hidden="true"></span>
       <button class="tab" role="tab" id="tab-genesis-program" aria-controls="genesis-program" aria-selected="true">Genesis Program</button>
       <button class="tab" role="tab" id="tab-home-schooling" aria-controls="home-schooling" aria-selected="false" tabindex="-1">Home Schooling</button>
       <button class="tab" role="tab" id="tab-madaris" aria-controls="madaris" aria-selected="false" tabindex="-1">Madaris Training</button>
@@ -324,18 +330,72 @@
   /* ---------- tabs (each tab has its own shareable link: /products#home-schooling, …) ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   function panelOf(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
+  var tablist = document.querySelector('.tabs');
+  var ink = document.querySelector('.tab-ink');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = null, run = 0;
+
+  // slide the teal highlight under the selected tab
+  function moveInk(tab, animate) {
+    ink.classList.toggle('no-anim', !animate || reduce);
+    ink.style.width = tab.offsetWidth + 'px';
+    ink.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+    tablist.classList.remove('no-ink');
+  }
+
+  // pieces of a panel that rise in one after another
+  function pieces(panel) {
+    return Array.prototype.slice.call(panel.querySelectorAll(
+      '.panel-head > *, .grid > .card, .note, .compare, .cta, .form-card'));
+  }
+
   function select(tab, focus, push) {
+    var prev = current;
+    current = tab;
     tabs.forEach(function (t) {
       var on = t === tab;
       t.setAttribute('aria-selected', on ? 'true' : 'false');
       t.tabIndex = on ? 0 : -1;
-      panelOf(t).hidden = !on;
     });
+    moveInk(tab, !!prev);
     if (focus) tab.focus();
-    tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    var r = tab.getBoundingClientRect(), lr = tablist.getBoundingClientRect();
+    if (r.left < lr.left || r.right > lr.right) tablist.scrollTo({ left: tab.offsetLeft - 16, behavior: reduce ? 'auto' : 'smooth' });
     var id = tab.getAttribute('aria-controls');
     if (push && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+
+    var next = panelOf(tab);
+    if (!prev || prev === tab || reduce || !next.animate) {
+      tabs.forEach(function (t) { panelOf(t).hidden = t !== tab; });
+      return;
+    }
+    // the old content slides out one way, the new content slides in from the other
+    var dir = tabs.indexOf(tab) > tabs.indexOf(prev) ? 1 : -1;
+    var old = panelOf(prev), mine = ++run;
+    tabs.forEach(function (t) { var p = panelOf(t); if (p !== old && p !== next) p.hidden = true; });
+    old.getAnimations().forEach(function (a) { a.cancel(); });
+    var out = old.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-40 * dir) + 'px)' }],
+      { duration: 180, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    out.onfinish = function () {
+      if (mine !== run) return;
+      out.cancel();
+      old.hidden = true;
+      next.hidden = false;
+      // keep the tabs in view if the page was scrolled down past them
+      // (the tab bar sits right under the header, so the header's height is where the content starts)
+      var top = document.querySelector('.top').offsetHeight;
+      if (scrollY > top) scrollTo({ top: top, behavior: 'auto' });
+      next.animate([{ opacity: 0, transform: 'translateX(' + (60 * dir) + 'px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 480, easing: 'cubic-bezier(.16,1,.3,1)' });
+      pieces(next).forEach(function (el, i) {
+        el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 520, delay: 60 + Math.min(i, 8) * 55, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+      });
+    };
   }
+  addEventListener('resize', function () { if (current) moveInk(current, false); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (current) moveInk(current, false); });
+
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { select(t, false, true); });
     t.addEventListener('keydown', function (e) {
@@ -354,6 +414,7 @@
   }
   window.addEventListener('hashchange', fromHash);
   fromHash();
+  if (!current) select(tabs[0], false, false);
 
   /* ---------- Home Schooling project picker with quantities ---------- */
   var products = Array.prototype.slice.call(document.querySelectorAll('.product'));

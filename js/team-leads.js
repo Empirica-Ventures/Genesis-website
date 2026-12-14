@@ -84,7 +84,7 @@
       tr.appendChild(cell(formatDate(l.receivedAt), 'nowrap'));
       const formTd = document.createElement('td');
       const tag = document.createElement('span');
-      tag.className = 'tag tag--' + (l.form === 'contact' ? 'contact' : 'download');
+      tag.className = 'tag tag--' + (['contact', 'order', 'madaris', 'training'].includes(l.form) ? l.form : 'download');
       tag.textContent = l.form === 'contact' ? 'Walkthrough' : (l.file || 'Download');
       formTd.appendChild(tag);
       tr.appendChild(formTd);

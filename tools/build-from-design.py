@@ -687,6 +687,13 @@ def main():
     copy_runtime(design, mmap)
     for route, out, size in build(design, mmap):
         print(f'{route:18} -> {out:22} {size // 1024}K')
+    # the hand-written programmes page (products.html) borrows the freshly built SiteNav
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('products_nav', REPO / 'tools' / 'products_nav.py')
+    products_nav = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(products_nav)
+    products_nav.apply()
+    print('/products          -> products.html (site nav refreshed)')
 
 
 if __name__ == '__main__':

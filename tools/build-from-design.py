@@ -42,6 +42,8 @@ ROUTES = {
     'Contact': ('/contact', 'contact.html'),
     'Thank You': ('/thank-you', 'thank-you.html'),
     'Privacy': ('/privacy', 'privacy.html'),
+    # "PBL for Parents"; not part of the handoff: its design source is tools/pages/Home Project Series.dc.html
+    'Home Project Series': ('/home-project-series', 'home-project-series.html'),
     # not part of the handoff; the nav search still lists it -> vercel.json redirects /terms
     'Terms': ('/terms', None),
 }
@@ -88,15 +90,31 @@ def imports_of(src):
     return re.findall(r'<dc-import name="([^"]+)"', src)
 
 
-def build(design, mmap):
-    design = Path(design)
-    comp_src = {p.name[:-len('.dc.html')]: p.read_text() for p in design.glob('*.dc.html')}
-    # pages the handoff leaves out (Privacy since the October handoff) are kept in tools/pages/
+def built_components(page=REPO / 'privacy.html'):
+    """The shared components (SiteNav, SiteFooter, CtaBand, DownloadForm…) as bundled into a built page, already patched."""
+    t = page.read_text()
+    key = 'window.__resourceBlobs=(function(s){var o={};for(var k in s)o[k]=new Blob([s[k]],{type:"text/html"});return o})('
+    blobs, _ = json.JSONDecoder().raw_decode(t[t.index(key) + len(key):].replace('<\\/', '</'))
+    return {k[len('/dc/c/'):-len('.dc.html')]: v for k, v in blobs.items()}
+
+
+def build(design, mmap, only=None):
+    """Build every page in ROUTES from the handoff. With design=None (single-page mode, `--page`), build only the pages
+    named in `only` from tools/pages/, reusing the components already bundled (and patched) in the built pages."""
+    comp_src, prebuilt = {}, {}
+    if design is not None:
+        comp_src = {p.name[:-len('.dc.html')]: p.read_text() for p in Path(design).glob('*.dc.html')}
+    else:
+        for page in ('privacy.html', 'program.html', 'contact.html'):
+            for k, v in built_components(REPO / page).items():
+                prebuilt.setdefault(k, v)
+        comp_src.update(prebuilt)
+    # pages the handoff leaves out (Privacy since the October handoff, Home Project Series) are kept in tools/pages/
     for p in (REPO / 'tools' / 'pages').glob('*.dc.html'):
         comp_src.setdefault(p.name[:-len('.dc.html')], p.read_text())
     out_pages = []
     for name, (route, out) in ROUTES.items():
-        if not out:
+        if not out or (only is not None and name not in only):
             continue
         src = patch_page(name, rewrite(comp_src[name], mmap), mmap)
         # components this page mounts, recursively
@@ -108,7 +126,8 @@ def build(design, mmap):
             need.append(c)
             stack += imports_of(comp_src[c])
         head, body = dc_parts(src)
-        blobs = {f'/dc/c/{c}.dc.html': patch_component(c, rewrite(comp_src[c], mmap)) for c in need}
+        blobs = {f'/dc/c/{c}.dc.html': comp_src[c] if c in prebuilt else patch_component(c, rewrite(comp_src[c], mmap))
+                 for c in need}
         resources = {f'./{c}.dc.html': f'/dc/c/{c}.dc.html' for c in need}
         resources.update({
             'https://unpkg.com/react@18.3.1/umd/react.production.min.js': '/dc/react.production.min.js',
@@ -694,6 +713,14 @@ def copy_runtime(design, mmap):
 
 
 def main():
+    # single-page mode: python3 -I tools/build-from-design.py --page "Home Project Series"
+    # (builds that page from tools/pages/ without the handoff, using the components bundled in the built pages)
+    if '--page' in sys.argv:
+        names = sys.argv[sys.argv.index('--page') + 1:]
+        assert names and all(n in ROUTES for n in names), f'--page takes page names from ROUTES: {list(ROUTES)}'
+        for route, out, size in build(None, media_map(None), only=names):
+            print(f'{route:18} -> {out:22} {size // 1024}K')
+        return
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if len(args) != 1:
         sys.exit(__doc__)
@@ -704,7 +731,7 @@ def main():
     copy_runtime(design, mmap)
     for route, out, size in build(design, mmap):
         print(f'{route:18} -> {out:22} {size // 1024}K')
-    # the hand-written pages (products.html, home-project-series.html) borrow the freshly built SiteNav
+    # the hand-written programmes page (products.html) borrows the freshly built SiteNav
     import importlib.util
     spec = importlib.util.spec_from_file_location('products_nav', REPO / 'tools' / 'products_nav.py')
     products_nav = importlib.util.module_from_spec(spec)

@@ -70,17 +70,19 @@ to the hovered link with a soft overshoot and a gentle squash (kept small so it
 never spills over the neighbouring links), then
 shrinks away when the pointer leaves (a plain fade with reduced motion).
 
-The nav's "Program" link is a dropdown on every page (`tools/snippets/nav-dropdown.js`, added by
-`add_nav_dropdown` in `patch_page`): it gets a small chevron, and hovering it (or focusing it, or a first tap on
-a touch screen) opens a frosted-glass panel under it with the two programmes, **Genesis Program** (`/program`,
-for schools) and **Home Project Series** (`/home-project-series`, for families, with a "New" tag). Arrow keys,
-Tab and Esc work in it. In the mobile menu the two pages are listed under "Program". The design's runtime owns
-the nav, so the snippet changes nothing inside it: the chevron is a style rule, the panel is our own fixed layer
-(z-index 1005) and the mobile sub-links are inserted after the link. The nav search also lists the page
-(`NAV_SEARCH_HPS`, added to SiteNav in `patch_component`). Both were applied to the built pages directly with
-the same helpers, because the design handoff wasn't available at the time.
+The nav's "Program" link is a click-to-open dropdown on every page (`tools/snippets/nav-dropdown.js`, added by
+`add_nav_dropdown` in `patch_page`): it gets a dropdown arrow, and clicking it (or Space / Arrow Down) slides a
+frosted-glass menu down under it with two pages, **PBL for Schools** (the Genesis Program, `/program`) and
+**PBL for Parents** (the Home Project Series, `/home-project-series`, with a "New" tag). "Program" itself no
+longer navigates; clicking it again, clicking outside or Esc closes the menu. In the mobile menu, tapping
+"Program" slides the same two pages open under it (already open on either page). The design's runtime owns
+the nav, so the snippet changes nothing inside it: the arrows are style rules, the desktop menu is our own fixed
+layer (z-index 1005) and the mobile list is inserted after the link; clicks on "Program" are caught in the
+capture phase, before the page curtain. The nav search also lists the page (`NAV_SEARCH_HPS`, added to SiteNav
+in `patch_component`). Both were applied to the built pages directly with the same helpers, because the design
+handoff wasn't available at the time.
 
-Home Project Series page: `home-project-series.html` (`/home-project-series`) is hand-written like
+Home Project Series page ("PBL for Parents"): `home-project-series.html` (`/home-project-series`) is hand-written like
 `products.html` (Lato only, white background with charcoal and stormy teal text, the "Structured PBL" badge
 next to the title), with its content from the owner's parents brochure ("The Genesis BPL Program for
 Parents"): hero (Ages 4–10), "Ask a real question", why PBL, the four steps, the three age stages with their

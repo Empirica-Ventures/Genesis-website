@@ -476,7 +476,7 @@ def add_nav_dropdown(text):
 # the nav search also finds the Home Project Series page (inserted after the design's "The program" entry)
 NAV_SEARCH_PROGRAM = "['The program', 'Program', '/program', '', 'grades 4 8 teachers training year'],"
 NAV_SEARCH_HPS = ("['Home Project Series', 'Program', '/home-project-series', '', "
-                  "'home schooling homeschool parents family kids children ages 4 10 structured pbl books order'],")
+                  "'pbl for parents home schooling homeschool family kids children ages 4 10 structured pbl books order'],")
 
 
 def patch_page(name, text, mmap):

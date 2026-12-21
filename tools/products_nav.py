@@ -1,13 +1,12 @@
-"""Give the hand-written pages (products.html, home-project-series.html) the site's own navigation bar and footer.
+"""Give the hand-written Programmes page (products.html) the site's own navigation bar and footer.
 
-These pages aren't built from the design, so it borrows the SiteNav from a built page (privacy.html):
+The page isn't built from the design, so it borrows the SiteNav from a built page (privacy.html):
 the runtime, the bundled shared components and the nav's own patches (glass + liquid hover) go between
 the <!-- site-nav:head --> markers in its head, and an <x-dc> that renders only <dc-import name="SiteNav">
 and <dc-import name="SiteFooter"> goes between the <!-- site-nav:body --> markers after its <main>
 (the nav is position:fixed, so it still sits at the top). The page's own content stays
 outside <x-dc>, so the design runtime never touches it. Not copied: the intro video and the teal-grid
 motion, and on products.html the floating "Explore our programmes" button (that's the page it opens).
-home-project-series.html keeps the button and marks "Program" as the current nav link (see PAGES).
 
 tools/build-from-design.py runs this after every build, so the nav stays in step with the other pages.
 Run it by hand after changing privacy.html without a full build:  python3 -I tools/products_nav.py
@@ -40,7 +39,6 @@ def _drop_inline_script(text, guard):
 # page -> (nav link shown as current, keep the "Explore our programmes" button)
 PAGES = {
     'products.html': ('', False),
-    'home-project-series.html': ('Program', True),
 }
 
 

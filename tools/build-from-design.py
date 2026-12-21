@@ -466,8 +466,22 @@ def add_nav_liquid(text):
     return add_head_script(text, 'nav-liquid.js', 'window.__gesNavLiquid')
 
 
+def add_nav_dropdown(text):
+    """Every page: the nav's "Program" link opens a dropdown with the Genesis Program (/program) and the
+    Home Project Series (/home-project-series, the hand-written home-project-series.html); in the mobile menu
+    both are listed under "Program" (tools/snippets/nav-dropdown.js)."""
+    return add_head_script(text, 'nav-dropdown.js', 'window.__gesNavDropdown')
+
+
+# the nav search also finds the Home Project Series page (inserted after the design's "The program" entry)
+NAV_SEARCH_PROGRAM = "['The program', 'Program', '/program', '', 'grades 4 8 teachers training year'],"
+NAV_SEARCH_HPS = ("['Home Project Series', 'Program', '/home-project-series', '', "
+                  "'pbl for parents home schooling homeschool family kids children ages 4 10 structured pbl books order'],")
+
+
 def patch_page(name, text, mmap):
     text = add_nav_liquid(text)
+    text = add_nav_dropdown(text)
     # floating "Explore our programmes" button to /products (products.html), fixed near the bottom
     text = add_head_script(text, 'products-fab.js', 'window.__gesProductsFab')
     if name == 'Contact':
@@ -612,6 +626,9 @@ def patch_component(name, text):
         # the runtime calls componentDidUpdate(prevProps) without prevState, so this check threw on every
         # update in the design; guard it so it stays the same no-op without the console error.
         text = text.replace('if (ps.sOpen !== this.state.sOpen) {', 'if (ps && ps.sOpen !== this.state.sOpen) {')
+        assert text.count(NAV_SEARCH_PROGRAM) == 1, 'SiteNav search list changed; re-check the Home Project Series entry'
+        if NAV_SEARCH_HPS not in text:
+            text = text.replace(NAV_SEARCH_PROGRAM, NAV_SEARCH_PROGRAM + '\n      ' + NAV_SEARCH_HPS)
     return text
 
 
@@ -687,13 +704,13 @@ def main():
     copy_runtime(design, mmap)
     for route, out, size in build(design, mmap):
         print(f'{route:18} -> {out:22} {size // 1024}K')
-    # the hand-written programmes page (products.html) borrows the freshly built SiteNav
+    # the hand-written pages (products.html, home-project-series.html) borrow the freshly built SiteNav
     import importlib.util
     spec = importlib.util.spec_from_file_location('products_nav', REPO / 'tools' / 'products_nav.py')
     products_nav = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(products_nav)
-    products_nav.apply()
-    print('/products          -> products.html (site nav refreshed)')
+    for route, out in products_nav.apply_all():
+        print(f'{route:18} -> {out:22} (site nav refreshed)')
 
 
 if __name__ == '__main__':

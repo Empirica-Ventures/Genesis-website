@@ -85,6 +85,18 @@
     [data-flip-back] b { font-size:clamp(40px, 6.4vh, 72px); font-weight:900; line-height:1; letter-spacing:-0.02em; }
     [data-flip-k] { font-size:clamp(13px, 1.4vw, 16px); font-weight:900; letter-spacing:0.16em; opacity:0.9; }
     [data-flip-why] { font-size:clamp(19px, 2.2vw, 28px); font-weight:700; line-height:1.4; }
+    /* hero: text on the left, the session's facilitators on the right; a Pacific blue stroke arc in the top corner */
+    [data-ig-hero] { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:clamp(24px, 4vw, 56px); align-items:center; }
+    [data-ig-arc] { position:absolute; top:calc(min(30vw, 360px) / -2); right:calc(min(30vw, 360px) / -2); width:min(30vw, 360px); aspect-ratio:1; border-radius:50%; box-sizing:border-box; border:clamp(16px, 2vw, 28px) solid #3BC0D5; pointer-events:none; }
+    [data-ig-facs] { display:flex; gap:clamp(12px, 1.6vw, 20px); }
+    [data-ig-fac] { position:relative; margin:0; width:clamp(150px, min(17vw, 26vh), 250px); aspect-ratio:600 / 765; border-radius:28px; overflow:hidden; background-color:#0F6B66; background-image:linear-gradient(160deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0) 55%); box-shadow:0 30px 60px -30px rgba(15,107,102,0.75); }
+    [data-ig-fac="blue"] { background-color:#3BC0D5; box-shadow:0 30px 60px -30px rgba(59,192,213,0.9); }
+    [data-ig-fac]:nth-child(2) { margin-top:clamp(24px, 4vh, 48px); }
+    [data-ig-fac-img] { position:absolute; inset:0; background-size:cover; background-position:50% 0; background-repeat:no-repeat; }
+    [data-ig-fac] figcaption { position:absolute; left:10px; right:10px; bottom:10px; display:flex; flex-direction:column; gap:2px; padding:10px 14px; border-radius:18px; color:#0F6B66; background:rgba(255,255,255,0.94); border:1px solid #FFFFFF; box-shadow:0 10px 24px -14px rgba(0,0,0,0.5); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }
+    [data-ig-fac-n] { font-size:clamp(14px, 1.3vw, 17px); font-weight:900; line-height:1.15; color:#0F6B66; }
+    [data-ig-fac-r] { font-size:11px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#3BC0D5; }
+    @media (max-width: 760px) { [data-ig-hero] { grid-template-columns:1fr; } [data-ig-fac] { width:calc(50% - 8px); } [data-ig-fac]:nth-child(2) { margin-top:0; } }
     @media (prefers-reduced-motion: reduce) { [data-ig-pill]::before, [data-ig-orb], [data-ig-ring], [data-flip-front] b { animation:none; } [data-flip-in] { transition:none; } }
   </style>
 </helmet>
@@ -92,10 +104,10 @@
   <main data-ig-deck="" data-no-motion="">
 
   <section id="top" data-ig-tab="Start" data-ig-title="Welcome" data-screen-label="Genesis Ignite" data-parallax="" style="position:relative; overflow:hidden; background-color:#FFFFFF; margin:0 auto; padding:clamp(40px, 6vw, 96px) clamp(20px, 4vw, 40px) clamp(56px, 7vw, 112px); box-sizing:border-box; width:100%;">
-    <div aria-hidden="true" data-ig-orb="" style="width:min(46vw, 560px); aspect-ratio:1; right:-12%; top:-18%; background:radial-gradient(circle at 35% 35%, rgba(59,192,213,0.55), rgba(59,192,213,0) 65%);"></div>
-    <div aria-hidden="true" data-ig-ring="" style="width:min(60vw, 720px); aspect-ratio:1; right:-20%; top:-26%;"></div>
+    <div aria-hidden="true" data-ig-arc=""></div>
     <div data-parallax-inner="" style="position:relative; max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(28px, 4vw, 44px);">
-      <div style="display:flex; flex-direction:column; gap:22px;">
+      <div data-ig-hero="">
+      <div style="display:flex; flex-direction:column; gap:22px; min-width:0;">
         <div style="display:flex; flex-wrap:wrap; gap:12px;">
           <span data-ig-pill="teal">INTERNAL · TRAINING SESSION</span>
           <span data-ig-pill="teal">GENESIS IGNITE 2026-27</span>
@@ -107,6 +119,17 @@
           <span style="display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:999px; background:rgba(15,107,102,0.06); border:1px solid rgba(15,107,102,0.22); color:#0F6B66; font-size:16px; font-weight:700;">{{ facilitatorsLabel }}</span>
           <sc-if value="{{ whenLabel }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:999px; background:rgba(15,107,102,0.06); border:1px solid rgba(15,107,102,0.22); color:#0F6B66; font-size:16px; font-weight:700;">{{ whenLabel }}</span></sc-if>
         </div>
+      </div>
+      <sc-if value="{{ facilitatorCards.length }}" hint-placeholder-val="{{ true }}">
+        <div data-ig-facs="" data-ig-rise="">
+          <sc-for list="{{ facilitatorCards }}" as="p" hint-placeholder-count="2">
+            <figure data-ig-fac="{{ p.tone }}">
+              <div data-ig-fac-img="" role="img" aria-label="{{ p.name }}" style="background-image:url({{ p.src }});"></div>
+              <figcaption><span data-ig-fac-n="">{{ p.name }}</span><span data-ig-fac-r="">Facilitator</span></figcaption>
+            </figure>
+          </sc-for>
+        </div>
+      </sc-if>
       </div>
       <nav aria-label="Session agenda" data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap:12px;">
         <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="10">
@@ -512,6 +535,13 @@ const SESSION = {
   day: '',           // e.g. 'Saturday'
   facilitators: ['Muhammad Adil', 'Hasnain'],
 };
+// Facilitator photos (cut-outs, head and shoulders) in assets/images/genesis-ignite/, by the name used above.
+// A facilitator with no photo here is listed by name only.
+const FACILITATOR_PHOTOS = {
+  'Muhammad Adil': 'facilitator-adil.webp',
+  'Hasnain': 'facilitator-hasnain.webp',
+  'Hasnain Ali Murad': 'facilitator-hasnain.webp',
+};
 // ===================================================================================================
 
 class Component extends DCLogic {
@@ -564,8 +594,10 @@ class Component extends DCLogic {
       ['Real-World Connection', ['Strong and authentic connection to real-world issues.', 'Moderate to strong connection through questions investigated.', 'Strong connection through real-world problems and applications.', 'Limited or indirect connection to the real world.']],
       ['Example', ['Design a rainwater harvesting system for our school.', 'Why do leaves change color in autumn?', 'Build a bridge using engineering principles.', 'Solve worksheet problems on fractions.']]
     ];
+    const facilitatorCards = f.filter((n) => FACILITATOR_PHOTOS[n]).map((name, i) => ({
+      name, src: '/assets/images/genesis-ignite/' + FACILITATOR_PHOTOS[name], tone: i % 2 ? 'blue' : 'teal' }));
     return {
-      session, facilitatorsLabel, whenLabel,
+      session, facilitatorsLabel, whenLabel, facilitatorCards,
       closingLabel: ['Genesis Ignite 2026-27', session.school, whenLabel].filter(Boolean).join(' · '),
       agenda: sections.map((t, i) => ({ n: pad(i + 1), t, href: '#s' + pad(i + 1) })),
       objectives: [

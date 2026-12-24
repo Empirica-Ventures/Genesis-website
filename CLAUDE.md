@@ -104,7 +104,7 @@ tab links to it.
 
 Internal training page: `/genesis-ignite` (`genesis-ignite.html`) is the Genesis Ignite teacher training session,
 one page reused for every school, built from the session's slide deck (first given for Hira Foundation School, 28
-slides) with no photos or image slots. Design source: `tools/pages/Genesis Ignite.dc.html`. **Before each session** the
+slides) with no image slots apart from the facilitator photos and QR codes. Design source: `tools/pages/Genesis Ignite.dc.html`. **Before each session** the
 owner updates the school, date, day and facilitators in the `SESSION` block at the top of that file's
 `<script type="text/x-dc">` (date or day left as '' are hidden), then rebuilds the page alone with
 `python3 -I tools/build-from-design.py --page "Genesis Ignite"`. Keep the school name out of the URL and the page
@@ -114,7 +114,11 @@ Every section has a **white background** (the owner asked for this); the colour 
 #0F6B66, or a frosted Pacific blue #3BC0D5 tint) and the headings, pills and buttons. No on-page instructions ("click
 to open", "← →" key hints): the owner asked for none. Every arrow on the page (the boxes' round arrow buttons, the ← / →
 controls, the new-tab link) is the owner's arrow icon, `<i class="ges-arr">` (a CSS mask in `zoom-boxes.js`, in the
-text colour; it points left, `data-dir="r"` turns it right, `"ur"` up-right). The only images are the deck's two QR codes, cropped from slides 4 and 27 into `assets/images/genesis-ignite/`
+text colour; it points left, `data-dir="r"` turns it right, `"ur"` up-right). The hero shows the session's facilitators on the right (`FACILITATOR_PHOTOS` in the design source maps a
+facilitator's name, as written in `SESSION`, to a head-and-shoulders cut-out in `assets/images/genesis-ignite/`:
+`facilitator-adil.webp`, `facilitator-hasnain.webp`, both 600×765 with the same head position; a facilitator with no photo
+there is listed by name only), on teal / Pacific blue cards with a name label, and a Pacific blue stroke arc in the top right
+corner (it replaced the old glow and dashed ring). Apart from those, the only images are the deck's two QR codes, cropped from slides 4 and 27 into `assets/images/genesis-ignite/`
 (outside `assets/img/`, which the build wipes): `qr-best-experience.png` (the "Best Experience" Padlet, in Section
 01's Reflect box) and `qr-feedback.png` (the feedback form's me-qr link, in the Debrief box). Each shows small in its
 box and large beside the text when the box opens (`data-zoom-split`). If a session uses new QR codes, replace those

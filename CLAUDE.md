@@ -22,7 +22,8 @@ Home `/` index.html · About `/about` · Why PBL `/approach` · Program
 `/program` · Projects `/projects` · Sample Project `/projects/sample`
 (projects/sample.html) · Partners `/partners` · FAQ `/faq` · Contact
 `/contact` · Thank You `/thank-you` · Privacy `/privacy` · Home Project Series
-`/home-project-series` (design source in `tools/pages/`).
+`/home-project-series` and the internal Ignite Hira Foundation page `/ignite/hira-foundation` (ignite/hira-foundation.html)
+(design sources in `tools/pages/`).
 
 The handoff is sometimes split into several zips (Part 1 has the pages, later
 parts only images). Unzip every part into the same empty folder so the
@@ -101,6 +102,29 @@ change the page, edit the design source and rebuild just that page, which needs 
 shared components already bundled in the built pages):
 `python3 -I tools/build-from-design.py --page "Home Project Series"`. The Programmes page's Home Schooling
 tab links to it.
+
+Internal training page: `/ignite/hira-foundation` (`ignite/hira-foundation.html`) is the Genesis Ignite teacher
+training session for Hira Foundation School, built from the session's slide deck ("Genesis Ignite - Hira
+Foundation School", 28 slides) with no images (no photos, no QR codes). Design source:
+`tools/pages/Ignite Hira Foundation.dc.html`; rebuild it alone with
+`python3 -I tools/build-from-design.py --page "Ignite Hira Foundation"`. It is `noindex, nofollow`, not linked from
+the nav, the search or the sitemap, and in `INTERNAL_PAGES` in the build script, so it gets no "Explore our
+programmes" button. Only stormy teal (#0F6B66) and Pacific blue (#3BC0D5) sections, alternating, with the site's
+nav, footer, overlapping sections, reveals, parallax and moving teal grid. Sections follow the deck: hero with an
+agenda (links to `#s01`…`#s10`), learning objectives, 01 The Best Class I Have Taught, 02 PBL or Not? (scenario
+cards A–G; opening a card reveals its verdict, then the key takeaway), 03 the seven components, 04 Four Corners (eight
+feature slips; opening one shows PBL / IBL / STEM / ABL side by side, from the deck's "Difference Between" table),
+a tea break with a 15-minute timer, 05 Subject Mapping, 06 Grow with Genesis (prophetic pedagogy; opening one shows
+the classroom component), 07 the ten 21st-century skills, 08 Skills in Action (assessment methods and the frequency
+rubric), 09 Role-Play, 10 Debrief & Closing (feedback button to `/feedback`, Thank You).
+Every box is a frosted-glass `[data-zoom]` box (`tools/snippets/zoom-boxes.js`, added for `INTERNAL_PAGES` by
+`patch_page`): boxes rise into view one after another and tilt towards the cursor; hovering one charges a light bar
+along its bottom edge (0.44 s), then it morphs out to cover the screen as a glass teal card (`data-zoom="blue"`
+gives it a Pacific blue wash), its kicker (`[data-zk]`), title (`[data-zt]`), text (`[data-zb]`) and any hidden extra
+(`[data-zx]`, e.g. a verdict) rising in line by line over a big outlined number. A dashed frame marks the box's
+original place; moving the cursor out of it (or scrolling, or leaving the window) folds the card back into the box.
+Touch: tap to open, tap anywhere to close. Keyboard: Enter / Space opens, Esc closes. The script tracks boxes in a
+WeakSet, not an attribute, because the design runtime copies rendered nodes with their attributes.
 
 The Home page's school-logo strip gets hover cards from
 `tools/snippets/school-cards.js` (added by `patch_page('Home')` via

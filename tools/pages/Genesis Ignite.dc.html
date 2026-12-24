@@ -47,6 +47,9 @@
     [data-ig-chip]:hover { background:rgba(59,192,213,0.22); border-color:#3BC0D5; transform:translateY(-3px); }
     [data-ig-chip] b { font-size:13px; font-weight:900; color:#3BC0D5; letter-spacing:0.06em; }
     [data-ig-chip] span { font-size:15px; font-weight:700; }
+    [data-ig-qr] { flex:none; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    [data-ig-qr] img { display:block; width:clamp(116px, 12vw, 148px); height:auto; padding:10px; box-sizing:border-box; background:#FFFFFF; border-radius:18px; box-shadow:0 18px 36px -18px rgba(4,32,30,0.8); }
+    [data-ig-qr] span { display:inline-flex; align-items:center; height:30px; padding:0 16px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:13px; font-weight:900; letter-spacing:0.04em; }
     @keyframes ig-float { 0%, 100% { transform:translate3d(0, -10px, 0); } 50% { transform:translate3d(0, 10px, 0); } }
     @keyframes ig-spin { to { transform:rotate(360deg); } }
     [data-ig-orb] { position:absolute; border-radius:50%; pointer-events:none; filter:blur(2px); animation:ig-float 7s ease-in-out infinite; }
@@ -95,7 +98,7 @@
       <div style="display:flex; flex-direction:column; gap:22px;">
         <span data-ig-pill="blue">LEARNING OBJECTIVES</span>
         <h2 data-ig-head=""><span data-ig-thin="" style="color:#FFFFFF;">By the</span><span data-ig-bold="" style="color:#0F6B66;">End of Today…</span></h2>
-        <p style="margin:0; font-size:16px; line-height:1.65; color:#FFFFFF; max-width:440px;">Five things every teacher leaves with. Hover a box to open it full screen; move away to close it.</p>
+        <p style="margin:0; font-size:16px; line-height:1.65; color:#FFFFFF; max-width:440px;">Five things every teacher leaves with. Hover a box to open it full screen; press Close to fold it back.</p>
       </div>
       <div data-no-motion="" style="display:flex; flex-direction:column; gap:14px;">
         <sc-for list="{{ objectives }}" as="o" hint-placeholder-count="5">
@@ -126,11 +129,15 @@
           </div>
           <span data-ig-arrow="" aria-hidden="true" style="background:#3BC0D5; color:#0F6B66;">→</span>
         </div>
-        <div data-zoom="teal" data-glass="teal" style="display:flex; flex-direction:column; gap:10px; padding:28px 26px;">
-          <span data-zk="" style="font-size:14px; font-weight:900; color:#3BC0D5;">Reflect</span>
-          <h3 data-zt="" style="margin:0; font-size:clamp(24px, 3vw, 36px); font-weight:900; line-height:1.1; letter-spacing:-0.02em;">What makes your class a <span style="color:#3BC0D5;">Best Experience</span> for students?</h3>
-          <div data-zb="" style="display:none;">Name the moments when students were curious, talking to each other and proud of what they made. Those moments are what Structured PBL is designed to create, every week.</div>
-          <span class="zx-hint">HOVER TO EXPAND ⤢</span>
+        <div data-zoom="teal" data-glass="teal" data-zoom-split="" style="display:flex; flex-wrap:wrap; align-items:center; gap:22px 26px; padding:28px 26px;">
+          <div style="display:flex; flex-direction:column; gap:10px; flex:1 1 220px; min-width:0;">
+            <span data-zk="" style="font-size:14px; font-weight:900; color:#3BC0D5;">Reflect</span>
+            <h3 data-zt="" style="margin:0; font-size:clamp(24px, 3vw, 36px); font-weight:900; line-height:1.1; letter-spacing:-0.02em;">What makes your class a <span style="color:#3BC0D5;">Best Experience</span> for students?</h3>
+            <div data-zb="" style="display:none;">Scan the code and share your thoughts: the moments when students were curious, talking to each other and proud of what they made.</div>
+            <div data-zx="" style="margin-top:8px;"><div style="display:inline-flex; flex-direction:column; align-items:center; gap:14px;"><img src="/assets/images/genesis-ignite/qr-best-experience.png" alt="" width="800" height="800" style="display:block; width:min(52vh, 420px, 68vw); height:auto; padding:16px; box-sizing:border-box; background:#FFFFFF; border-radius:24px; box-shadow:0 30px 60px -24px rgba(4,32,30,0.9);"><span style="display:inline-flex; align-items:center; height:40px; padding:0 22px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:16px; font-weight:900; letter-spacing:0.04em;">SCAN ME</span></div></div>
+            <span class="zx-hint">HOVER TO EXPAND ⤢</span>
+          </div>
+          <div data-ig-qr=""><img src="/assets/images/genesis-ignite/qr-best-experience.png" alt="QR code: share what makes your class a best experience" width="800" height="800" loading="lazy"><span>Scan me</span></div>
         </div>
       </div>
     </div>
@@ -457,13 +464,16 @@
           <h2 data-ig-head=""><span data-ig-thin="">Debrief &amp;</span><span data-ig-bold="" style="color:#3BC0D5;">Closing</span></h2>
         </div>
         <div data-no-motion="" style="display:flex; flex-direction:column; gap:16px;">
-          <div data-zoom="teal" data-glass="teal" style="display:flex; align-items:center; gap:20px; padding:24px 26px;">
-            <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
+          <div data-zoom="teal" data-glass="teal" data-zoom-split="" style="display:flex; flex-wrap:wrap; align-items:center; gap:20px; padding:24px 26px;">
+            <div style="display:flex; flex-direction:column; gap:6px; flex:1 1 200px; min-width:0;">
               <span data-zk="" style="font-size:14px; font-weight:900; color:#3BC0D5;">Feedback Form</span>
               <h3 data-zt="" style="margin:0; font-size:clamp(22px, 2.4vw, 28px); font-weight:900; line-height:1.25;">Tell us how today went</h3>
-              <div data-zb="" style="display:none;">Scan the code on the screen, or open the feedback form from this page. Your answers shape the next Genesis Ignite session.</div>
+              <a href="/feedback" target="_blank" rel="noopener" data-cta="ignite-feedback" style="flex:none; align-self:flex-start; margin-top:10px; display:inline-flex; align-items:center; height:48px; padding:0 22px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:16px; font-weight:700; text-decoration:none;">Open form</a>
+              <div data-zb="" style="display:none;">Scan the code, or open the feedback form from this page. Your answers shape the next Genesis Ignite session.</div>
+              <div data-zx="" style="margin-top:8px;"><div style="display:inline-flex; flex-direction:column; align-items:center; gap:14px;"><img src="/assets/images/genesis-ignite/qr-feedback.png" alt="" width="800" height="800" style="display:block; width:min(52vh, 420px, 68vw); height:auto; padding:16px; box-sizing:border-box; background:#FFFFFF; border-radius:24px; box-shadow:0 30px 60px -24px rgba(4,32,30,0.9);"><span style="display:inline-flex; align-items:center; height:40px; padding:0 22px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:16px; font-weight:900; letter-spacing:0.04em;">SCAN ME</span></div></div>
             </div>
-            <a href="/feedback" target="_blank" rel="noopener" data-cta="ignite-feedback" style="flex:none; display:inline-flex; align-items:center; height:48px; padding:0 22px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:16px; font-weight:700; text-decoration:none;">Open form</a>
+            <div data-ig-qr=""><img src="/assets/images/genesis-ignite/qr-feedback.png" alt="QR code: Genesis Ignite feedback form" width="800" height="800" loading="lazy"><span>Scan me</span></div>
+
           </div>
         </div>
       </div>

@@ -2,8 +2,9 @@
 // Any [data-zoom] box: hovering it with a mouse charges a light bar along its bottom edge, then the box
 // morphs out to cover the whole screen as a frosted stormy-teal card (clip-path from the box's own rectangle),
 // its kicker, title and text rising in line by line, plus any hidden [data-zx] extra (a verdict, a comparison).
-// A dashed frame marks where the box was: move the cursor out of that frame and the card folds back into the box.
-// Touch / pen: tap to open, tap again to close. Keyboard: Enter or Space opens, Esc (or Enter) closes.
+// The card stays open until the Close button, Esc or a click outside it folds it back into the box (the page
+// doesn't scroll meanwhile), and the box under the resting cursor isn't reopened until the cursor leaves it.
+// Touch / pen: tap to open, tap anywhere to close. Keyboard: Enter or Space opens, Esc (or Enter) closes.
 // The box's parts: [data-zk] kicker, [data-zt] title, [data-zb] body, [data-zx] extra (hidden in the box).
 // The boxes also tilt towards the cursor and rise into view one after another (skipped with reduced motion).
 (function () {
@@ -69,13 +70,13 @@
     '.zx-card.zx-blue .zx-b li::before{background:#FFFFFF}',
     '.zx-x{margin-top:clamp(4px,1vh,12px)}',
     '.zx-x [data-zx]{display:block !important}',
+    // data-zoom-split: the extra (e.g. a QR code) sits beside the text instead of under it
+    '@media (min-width:760px){.zx-split .zx-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,5vw,72px);align-items:center}',
+    '  .zx-split .zx-inner>.zx-m{grid-column:1}.zx-split .zx-inner>.zx-m.zx-side{grid-column:2;grid-row:1/span 6;align-self:center}}',
     '.zx-close{position:absolute;top:clamp(16px,2.4vw,28px);right:clamp(16px,2.4vw,28px);z-index:2;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;',
     '  font:700 13px/1 var(--font-sans,Lato,sans-serif);letter-spacing:.04em;color:#FFFFFF;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.35);cursor:pointer;opacity:0}',
     '.zx-close:hover{background:rgba(255,255,255,0.24)}',
-    '.zx-frame{position:absolute;border:2px dashed rgba(255,255,255,0.45);border-radius:24px;pointer-events:none;opacity:0;box-shadow:0 0 0 9999px rgba(0,0,0,0)}',
-    '.zx-frame span{position:absolute;left:50%;top:100%;transform:translate(-50%,10px);white-space:nowrap;padding:6px 12px;border-radius:999px;font:700 12px/1 var(--font-sans,Lato,sans-serif);',
     '  letter-spacing:.04em;color:#0F6B66;background:rgba(255,255,255,0.9)}',
-    '.zx-frame.zx-up span{top:auto;bottom:100%;transform:translate(-50%,-10px)}',
     '@media (prefers-reduced-motion: reduce){.zx-card{animation:none}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
@@ -107,11 +108,13 @@
   document.addEventListener('DOMContentLoaded', scan); scan();
 
   var cur = null, layer = null, rect = null, timer = null, charging = null, closing = false, opened = 0, lastType = 'mouse';
+  var px = -1, py = -1, resting = null; // pointer position; the box the pointer rests on after a close (not reopened until left)
   document.addEventListener('pointerdown', function (e) { lastType = e.pointerType || 'mouse'; }, true);
 
   // tilt towards the cursor, and the light that follows it
   document.addEventListener('pointermove', function (e) {
-    if (cur) { followClose(e); return; }
+    px = e.clientX; py = e.clientY;
+    if (cur) return;
     var b = e.target.closest && e.target.closest('[data-zoom]');
     if (!b || e.pointerType !== 'mouse') return;
     var r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -122,7 +125,7 @@
   document.addEventListener('pointerover', function (e) {
     if (e.pointerType !== 'mouse' || cur) return;
     var b = e.target.closest && e.target.closest('[data-zoom]');
-    if (!b || b === charging) return;
+    if (!b || b === charging || b === resting) return;
     stopCharge();
     charging = b; b.classList.add('zx-charge');
     timer = setTimeout(function () { var c = charging; stopCharge(); if (c) open(c); }, 440);
@@ -130,6 +133,7 @@
   document.addEventListener('pointerout', function (e) {
     var b = e.target.closest && e.target.closest('[data-zoom]');
     if (!b || b.contains(e.relatedTarget)) return;
+    if (b === resting) resting = null;
     if (b === charging) stopCharge();
     b.style.removeProperty('--rx'); b.style.removeProperty('--ry');
   });
@@ -168,19 +172,20 @@
     if (k) { var kk = document.createElement('div'); kk.className = 'zx-k'; kk.textContent = b.getAttribute('data-zoom-k') || k.textContent.trim(); parts.push(line(kk)); }
     if (t) { var tt = document.createElement('h2'); tt.className = 'zx-t'; tt.textContent = t.textContent.trim(); tt.id = 'zx-title'; layer.setAttribute('aria-labelledby', 'zx-title'); parts.push(line(tt)); }
     if (bd) { var bb = document.createElement('div'); bb.className = 'zx-b'; bb.innerHTML = bd.innerHTML; parts.push(line(bb)); }
-    if (x) { var xx = document.createElement('div'); xx.className = 'zx-x'; xx.appendChild(x.cloneNode(true)); parts.push(line(xx)); }
+    var split = b.hasAttribute('data-zoom-split'); if (split) card.classList.add('zx-split');
+    if (x) { var xx = document.createElement('div'); xx.className = 'zx-x'; xx.appendChild(x.cloneNode(true)); var xm = line(xx); if (split) xm.classList.add('zx-side'); parts.push(xm); }
     parts.forEach(function (p) { inner.appendChild(p); });
     scroll.appendChild(inner); card.appendChild(scroll);
     var cl = document.createElement('button'); cl.type = 'button'; cl.className = 'zx-close'; cl.innerHTML = '<span aria-hidden="true">✕</span> Close';
     cl.addEventListener('click', function (e) { e.stopPropagation(); close(); });
     card.appendChild(cl);
-    var fr = document.createElement('div'); fr.className = 'zx-frame' + (rect.bottom > innerHeight - 60 ? ' zx-up' : '');
-    fr.style.cssText = 'left:' + rect.left + 'px;top:' + rect.top + 'px;width:' + rect.width + 'px;height:' + rect.height + 'px';
-    var touch = !viaKey && lastType !== 'mouse';
-    fr.innerHTML = '<span>' + (viaKey ? 'Press Esc to close' : 'Move out of this frame to close') + '</span>';
-    if (touch) { cl.innerHTML = '<span aria-hidden="true">✕</span> Tap anywhere to close'; fr.style.display = 'none'; }
-    layer.appendChild(veil); layer.appendChild(card); layer.appendChild(fr);
-    layer.addEventListener('click', function (e) { if (!e.target.closest('a') && Date.now() - opened > 350) close(); });
+    if (!viaKey && lastType !== 'mouse') cl.innerHTML = '<span aria-hidden="true">✕</span> Tap anywhere to close';
+    layer.appendChild(veil); layer.appendChild(card);
+    // closes with the Close button, Esc, a click outside the card, or (touch) a tap anywhere
+    layer.addEventListener('click', function (e) {
+      if (e.target.closest('a') || Date.now() - opened < 350) return;
+      if (lastType !== 'mouse' || !e.target.closest('.zx-card')) close();
+    });
     layer.addEventListener('pointermove', function (e) {
       var r = card.getBoundingClientRect();
       card.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
@@ -192,7 +197,7 @@
     var from = insetFor(rect, box), to = 'inset(0px 0px 0px 0px round 32px)';
     var items = layer.querySelectorAll('.zx-i');
     if (reduce) {
-      veil.style.opacity = 1; cl.style.opacity = 1; fr.style.opacity = 1;
+      veil.style.opacity = 1; cl.style.opacity = 1;
       Array.prototype.forEach.call(items, function (i) { i.style.transform = 'none'; i.style.opacity = 1; });
     } else {
       veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease', fill: 'forwards' });
@@ -204,34 +209,25 @@
       var gk = card.querySelector('.zx-ghost-k');
       if (gk) gk.animate([{ transform: 'translate3d(0,30%,0) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 1100, delay: 200, easing: OUT, fill: 'forwards' });
       cl.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 500, easing: OUT, fill: 'forwards' });
-      fr.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 600, easing: 'ease', fill: 'forwards' });
-      // the frame's label steps aside after a moment so it never sits on the text for long
-      fr.querySelector('span').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 3000, easing: 'ease', fill: 'forwards' });
     }
     if (viaKey) cl.focus({ preventScroll: true });
-    addEventListener('scroll', onScroll, { passive: true });
-    document.documentElement.addEventListener('mouseleave', close);
+    // the page stays put behind the card; the card's own content still scrolls
+    document.documentElement.style.overflow = 'hidden';
   }
-
-  // revert once the mouse leaves the box's original area (a little slack around it)
-  function followClose(e) {
-    if (e.pointerType !== 'mouse' || !rect || closing || Date.now() - opened < 250) return;
-    var pad = 10;
-    if (e.clientX < rect.left - pad || e.clientX > rect.right + pad || e.clientY < rect.top - pad || e.clientY > rect.bottom + pad) close();
-  }
-  function onScroll() { close(); }
 
   function close() {
     if (!cur || closing) return;
     closing = true;
-    removeEventListener('scroll', onScroll);
-    document.documentElement.removeEventListener('mouseleave', close);
+    document.documentElement.style.overflow = '';
     var b = cur, l = layer, card = l.querySelector('.zx-card'), veil = l.querySelector('.zx-veil');
     l.classList.remove('zx-live');
     var r = b.getBoundingClientRect(), box = card.getBoundingClientRect();
-    function done() { l.remove(); b.classList.remove('zx-src'); cur = layer = rect = null; closing = false; if (document.activeElement === document.body || !document.activeElement) b.focus({ preventScroll: true }); }
+    function done() {
+      l.remove(); b.classList.remove('zx-src'); cur = layer = rect = null; closing = false;
+      // don't spring straight back open under a resting mouse: wait until the pointer leaves that box
+      var under = px >= 0 && document.elementFromPoint(px, py); resting = under && under.closest ? under.closest('[data-zoom]') : null; if (document.activeElement === document.body || !document.activeElement) b.focus({ preventScroll: true }); }
     if (reduce) { done(); return; }
-    l.querySelectorAll('.zx-frame,.zx-close,.zx-inner,.zx-ghost-k').forEach(function (el) { el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }); });
+    l.querySelectorAll('.zx-close,.zx-inner,.zx-ghost-k').forEach(function (el) { el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }); });
     veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 480, easing: 'ease', fill: 'forwards' });
     var a = card.animate([{ clipPath: 'inset(0px 0px 0px 0px round 32px)' }, { clipPath: insetFor(r, box) }], { duration: 480, easing: E, fill: 'forwards' });
     a.onfinish = done;

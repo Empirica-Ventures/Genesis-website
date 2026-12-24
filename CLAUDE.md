@@ -104,7 +104,11 @@ tab links to it.
 
 Internal training page: `/genesis-ignite` (`genesis-ignite.html`) is the Genesis Ignite teacher training session,
 one page reused for every school, built from the session's slide deck (first given for Hira Foundation School, 28
-slides) with no images (no photos, no QR codes). Design source: `tools/pages/Genesis Ignite.dc.html`. **Before each
+slides) with no photos or image slots. The only images are the deck's two QR codes, cropped from slides 4 and 27
+into `assets/images/genesis-ignite/` (outside `assets/img/`, which the build wipes): `qr-best-experience.png`
+(the "Best Experience" Padlet, in Section 01's Reflect box) and `qr-feedback.png` (the feedback form's me-qr link,
+in the Debrief box). Each shows small in its box and large beside the text when the box opens (`data-zoom-split`).
+If a session uses new QR codes, replace those files. Design source: `tools/pages/Genesis Ignite.dc.html`. **Before each
 session** the owner updates the school, date, day and facilitators in the `SESSION` block at the top of that file's
 `<script type="text/x-dc">` (date or day left as '' are hidden), then rebuilds the page alone with
 `python3 -I tools/build-from-design.py --page "Genesis Ignite"`. Keep the school name out of the URL and the page
@@ -123,9 +127,9 @@ Every box is a frosted-glass `[data-zoom]` box (`tools/snippets/zoom-boxes.js`, 
 `patch_page`): boxes rise into view one after another and tilt towards the cursor; hovering one charges a light bar
 along its bottom edge (0.44 s), then it morphs out to cover the screen as a glass teal card (`data-zoom="blue"`
 gives it a Pacific blue wash), its kicker (`[data-zk]`), title (`[data-zt]`), text (`[data-zb]`) and any hidden extra
-(`[data-zx]`, e.g. a verdict) rising in line by line over a big outlined number. A dashed frame marks the box's
-original place; moving the cursor out of it (or scrolling, or leaving the window) folds the card back into the box.
-Touch: tap to open, tap anywhere to close. Keyboard: Enter / Space opens, Esc closes. The script tracks boxes in a
+(`[data-zx]`, e.g. a verdict) rising in line by line over a big outlined number. The card stays open (the page
+doesn't scroll behind it) until the Close button, Esc or a click outside the card folds it back into the box; the
+box under the resting cursor isn't reopened until the cursor leaves it. Touch: tap to open, tap anywhere to close. Keyboard: Enter / Space opens, Esc closes. The script tracks boxes in a
 WeakSet, not an attribute, because the design runtime copies rendered nodes with their attributes.
 
 The Home page's school-logo strip gets hover cards from

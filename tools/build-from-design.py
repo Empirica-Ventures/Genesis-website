@@ -44,9 +44,9 @@ ROUTES = {
     'Privacy': ('/privacy', 'privacy.html'),
     # "PBL for Parents"; not part of the handoff: its design source is tools/pages/Home Project Series.dc.html
     'Home Project Series': ('/home-project-series', 'home-project-series.html'),
-    # internal training page (Genesis Ignite at Hira Foundation School): noindex, not linked from the site;
-    # its design source is tools/pages/Ignite Hira Foundation.dc.html
-    'Ignite Hira Foundation': ('/ignite/hira-foundation', 'ignite/hira-foundation.html'),
+    # internal training page (Genesis Ignite, one page reused for every school): noindex, not linked from the site;
+    # its design source is tools/pages/Genesis Ignite.dc.html (school, date, day and facilitators in SESSION there)
+    'Genesis Ignite': ('/genesis-ignite', 'genesis-ignite.html'),
     # not part of the handoff; the nav search still lists it -> vercel.json redirects /terms
     'Terms': ('/terms', None),
 }
@@ -503,7 +503,7 @@ NAV_SEARCH_HPS = ("['Home Project Series', 'Program', '/home-project-series', ''
 
 # internal pages (training material for the team and partner schools): no "Explore our programmes" button,
 # and their boxes zoom to full screen on hover (tools/snippets/zoom-boxes.js)
-INTERNAL_PAGES = {'Ignite Hira Foundation'}
+INTERNAL_PAGES = {'Genesis Ignite'}
 
 
 def patch_page(name, text, mmap):

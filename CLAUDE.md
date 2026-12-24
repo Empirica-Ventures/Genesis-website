@@ -22,8 +22,7 @@ Home `/` index.html · About `/about` · Why PBL `/approach` · Program
 `/program` · Projects `/projects` · Sample Project `/projects/sample`
 (projects/sample.html) · Partners `/partners` · FAQ `/faq` · Contact
 `/contact` · Thank You `/thank-you` · Privacy `/privacy` · Home Project Series
-`/home-project-series` and the internal Ignite Hira Foundation page `/ignite/hira-foundation` (ignite/hira-foundation.html)
-(design sources in `tools/pages/`).
+`/home-project-series` and the internal Genesis Ignite page `/genesis-ignite` (design sources in `tools/pages/`).
 
 The handoff is sometimes split into several zips (Part 1 has the pages, later
 parts only images). Unzip every part into the same empty folder so the
@@ -103,14 +102,17 @@ shared components already bundled in the built pages):
 `python3 -I tools/build-from-design.py --page "Home Project Series"`. The Programmes page's Home Schooling
 tab links to it.
 
-Internal training page: `/ignite/hira-foundation` (`ignite/hira-foundation.html`) is the Genesis Ignite teacher
-training session for Hira Foundation School, built from the session's slide deck ("Genesis Ignite - Hira
-Foundation School", 28 slides) with no images (no photos, no QR codes). Design source:
-`tools/pages/Ignite Hira Foundation.dc.html`; rebuild it alone with
-`python3 -I tools/build-from-design.py --page "Ignite Hira Foundation"`. It is `noindex, nofollow`, not linked from
-the nav, the search or the sitemap, and in `INTERNAL_PAGES` in the build script, so it gets no "Explore our
+Internal training page: `/genesis-ignite` (`genesis-ignite.html`) is the Genesis Ignite teacher training session,
+one page reused for every school, built from the session's slide deck (first given for Hira Foundation School, 28
+slides) with no images (no photos, no QR codes). Design source: `tools/pages/Genesis Ignite.dc.html`. **Before each
+session** the owner updates the school, date, day and facilitators in the `SESSION` block at the top of that file's
+`<script type="text/x-dc">` (date or day left as '' are hidden), then rebuilds the page alone with
+`python3 -I tools/build-from-design.py --page "Genesis Ignite"`. Keep the school name out of the URL and the page
+title. It is `noindex, nofollow`, not linked from
+the nav or the search, and in `INTERNAL_PAGES` in the build script, so it gets no "Explore our
 programmes" button. Only stormy teal (#0F6B66) and Pacific blue (#3BC0D5) sections, alternating, with the site's
-nav, footer, overlapping sections, reveals, parallax and moving teal grid. Sections follow the deck: hero with an
+nav, footer, overlapping sections, reveals, parallax and moving teal grid. Sections follow the deck: hero (school,
+facilitators, day · date) with an
 agenda (links to `#s01`…`#s10`), learning objectives, 01 The Best Class I Have Taught, 02 PBL or Not? (scenario
 cards A–G; opening a card reveals its verdict, then the key takeaway), 03 the seven components, 04 Four Corners (eight
 feature slips; opening one shows PBL / IBL / STEM / ABL side by side, from the deck's "Difference Between" table),

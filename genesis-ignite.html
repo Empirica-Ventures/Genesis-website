@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Genesis Ignite · Hira Foundation School | Genesis Education Solutions</title>
+<title>Genesis Ignite | Genesis Education Solutions</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Internal: the Genesis Ignite teacher training session for Hira Foundation School, Structured Project Based Learning, 2026-27.">
+<meta name="description" content="Internal: the Genesis Ignite teacher training session, Structured Project Based Learning, 2026-27.">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-v2-32.81a655a8.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon-v2.5885f85a.png">
 <script>// Nav bar look, added to every page by tools/build-from-design.py:
@@ -572,7 +572,7 @@
 <body>
 <x-dc>
 <helmet>
-  <title>Genesis Ignite · Hira Foundation School | Genesis Education Solutions</title>
+  <title>Genesis Ignite | Genesis Education Solutions</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/png" href="/assets/img/favicon-v2-32.81a655a8.png">
   <link rel="stylesheet" href="/dc/ds/tokens/colors.css">
@@ -634,10 +634,11 @@
           <span data-ig-pill="teal">GENESIS IGNITE 2026-27</span>
         </div>
         <h1 style="margin:0; font-size:clamp(56px, 11vw, 160px); font-weight:900; line-height:0.92; letter-spacing:-0.04em; color:#FFFFFF;">Genesis Ignite</h1>
-        <p style="margin:0; font-size:clamp(26px, 4vw, 48px); font-weight:300; line-height:1.1; letter-spacing:-0.02em; color:#3BC0D5;">Hira Foundation School</p>
+        <p style="margin:0; font-size:clamp(26px, 4vw, 48px); font-weight:300; line-height:1.1; letter-spacing:-0.02em; color:#3BC0D5;">{{ session.school }}</p>
         <div style="display:flex; flex-wrap:wrap; gap:12px;">
           <span style="display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:16px; font-weight:900; box-shadow:0 14px 30px -14px rgba(59,192,213,0.9);">Structured Project Based Learning</span>
-          <span style="display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:999px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.32); color:#FFFFFF; font-size:16px; font-weight:700; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);">Facilitators: Muhammad Adil &amp; Hasnain</span>
+          <span style="display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:999px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.32); color:#FFFFFF; font-size:16px; font-weight:700; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);">{{ facilitatorsLabel }}</span>
+          <sc-if value="{{ whenLabel }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:999px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.32); color:#FFFFFF; font-size:16px; font-weight:700; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);">{{ whenLabel }}</span></sc-if>
         </div>
       </div>
       <nav aria-label="Session agenda" data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap:12px;">
@@ -1029,6 +1030,7 @@
         <h2 style="margin:0; font-size:clamp(72px, 14vw, 200px); font-weight:900; line-height:0.88; letter-spacing:-0.05em; color:#3BC0D5;">Thank You</h2>
         <span style="display:inline-flex; align-items:center; height:52px; padding:0 30px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:clamp(18px, 2vw, 22px); font-weight:900; box-shadow:0 14px 30px -14px rgba(59,192,213,0.9);">Genesis Ignite</span>
         <span style="display:inline-flex; align-items:center; height:44px; padding:0 24px; border-radius:999px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.32); font-size:16px; font-weight:700; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);">Support Contact: Team Genesis Evaluation</span>
+        <span style="font-size:15px; font-weight:700; color:rgba(255,255,255,0.8);">{{ closingLabel }}</span>
       </div>
     </div>
   </section>
@@ -1066,9 +1068,24 @@
 </helmet>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{}">
+// ===== Session details: update these before each Genesis Ignite session, then rebuild the page =====
+// python3 -I tools/build-from-design.py --page "Genesis Ignite"
+// Leave date or day as '' to hide them.
+const SESSION = {
+  school: 'Hira Foundation School',
+  date: '',          // e.g. '27 December 2026'
+  day: '',           // e.g. 'Saturday'
+  facilitators: ['Muhammad Adil', 'Hasnain'],
+};
+// ===================================================================================================
+
 class Component extends DCLogic {
   state = { left: 900, running: false };
   renderVals() {
+    const session = SESSION;
+    const f = session.facilitators.filter(Boolean);
+    const facilitatorsLabel = (f.length > 1 ? 'Facilitators: ' : 'Facilitator: ') + (f.length > 1 ? f.slice(0, -1).join(', ') + ' & ' + f[f.length - 1] : (f[0] || 'Team Genesis'));
+    const whenLabel = [session.day, session.date].filter(Boolean).join(' · ');
     const T = '#0F6B66', B = '#3BC0D5';
     const pad = (n) => String(n).padStart(2, '0');
     const left = this.state.left;
@@ -1125,6 +1142,8 @@ class Component extends DCLogic {
       ['Example', ['Design a rainwater harvesting system for our school.', 'Why do leaves change color in autumn?', 'Build a bridge using engineering principles.', 'Solve worksheet problems on fractions.']]
     ];
     return {
+      session, facilitatorsLabel, whenLabel,
+      closingLabel: ['Genesis Ignite 2026-27', session.school, whenLabel].filter(Boolean).join(' · '),
       clock: pad(Math.floor(left / 60)) + ':' + pad(left % 60),
       timerPct: (left / 900 * 100).toFixed(2) + '%',
       timerBtn: this.state.running ? 'Pause' : (left < 900 && left > 0 ? 'Resume' : 'Start 15-minute timer'),

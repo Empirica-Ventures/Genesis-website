@@ -1,6 +1,6 @@
 // Genesis Ignite deck (window.__gesIgniteDeck): turns the page's `main[data-ig-deck] > section`s into full-screen
-// tabs, one on screen at a time, with no page scrolling. A frosted tab bar at the top (sliding highlight) and
-// ← / → buttons with a counter at the bottom; Arrow Left / Right (and Page Up / Down, Home / End) move between
+// tabs, one on screen at a time, with no page scrolling, on white backgrounds. No bar at the top (the owner asked
+// for none): ← / → buttons with a counter at the bottom right; Arrow Left / Right (and Page Up / Down, Home / End) move between
 // tabs with a slide, a finger swipe too. Each tab's contents are zoomed down to fit the screen (phones narrower
 // than 760px scroll inside the tab instead when that would make the text too small). The tab's heading and its
 // boxes rise in one after another on every visit. Two soft glows wander round each tab at random, in a loop.
@@ -12,10 +12,9 @@
   window.__gesIgniteDeck = 1;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
-  var TOP = 'clamp(72px, 10vh, 92px)', BOTTOM = 'clamp(64px, 9vh, 84px)';
+  var TOP = 'clamp(48px, 7vh, 72px)', BOTTOM = 'clamp(64px, 9vh, 84px)';
   var GRID = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M72 0H0v72' fill='none' stroke='white' stroke-opacity='0.09'/%3E%3C/svg%3E\")";
-  var GLASS = 'background:rgba(8,48,46,0.42);border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 18px 40px -20px rgba(0,0,0,0.55);' +
-    '-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);';
+  var GLASS = 'background:#0F6B66;border:1px solid rgba(255,255,255,0.28);box-shadow:0 18px 40px -20px rgba(15,107,102,0.7);';
   var css = [
     'html.ig-deck,html.ig-deck body{height:100%;overflow:hidden !important;overscroll-behavior:none}',
     'html.ig-deck #ges-progress{display:none !important}',
@@ -31,18 +30,8 @@
     '.ig-glow{position:absolute;left:50%;top:50%;width:62vmax;height:62vmax;margin:-31vmax 0 0 -31vmax;border-radius:50%;pointer-events:none;z-index:-1;',
     '  background:radial-gradient(closest-side,var(--igc,rgba(59,192,213,0.42)),transparent 72%);transition:transform 7s ease-in-out;will-change:transform}',
     '.ig-glow+.ig-glow{width:44vmax;height:44vmax;margin:-22vmax 0 0 -22vmax;--igc:rgba(255,255,255,0.14)}',
-    // tab bar
-    '.ig-tabs{position:fixed;top:clamp(12px,2vh,20px);left:50%;transform:translateX(-50%);z-index:2000;display:flex;align-items:center;gap:2px;padding:5px;border-radius:999px;',
-    '  max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;' + GLASS + 'font-family:var(--font-sans,Lato,sans-serif)}',
-    '.ig-tabs::-webkit-scrollbar{display:none}',
-    '.ig-tabs button{all:unset;position:relative;z-index:1;flex:none;cursor:pointer;padding:9px 13px;border-radius:999px;font-size:13px;font-weight:900;letter-spacing:.04em;color:#FFFFFF;white-space:nowrap;transition:color 300ms ease}',
-    '.ig-tabs button:hover{color:#BFF0F7}',
-    '.ig-tabs button.ig-cur{color:#0F6B66}',
-    '.ig-tabs button:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}',
-    '.ig-ind{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:#FFFFFF;box-shadow:0 6px 18px -6px rgba(59,192,213,0.9);',
-    '  transition:transform 520ms ' + OUT + ',width 520ms ' + OUT + '}',
     // bottom controls
-    '.ig-ctl{position:fixed;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vh,20px);z-index:2000;display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;' + GLASS + 'font-family:var(--font-sans,Lato,sans-serif);color:#FFFFFF}',
+    '.ig-ctl{position:fixed;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vh,20px);z-index:2000;display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:#0F6B66;box-shadow:0 18px 40px -20px rgba(15,107,102,0.7);font-family:var(--font-sans,Lato,sans-serif);color:#FFFFFF}',
     '.ig-ctl button{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;background:rgba(255,255,255,0.14);transition:background-color 200ms ease,transform 200ms ease}',
     '.ig-ctl button:hover{background:#3BC0D5;transform:translateY(-2px)}',
     '.ig-ctl button:disabled{opacity:.35;cursor:default;transform:none;background:rgba(255,255,255,0.14)}',
@@ -50,10 +39,7 @@
     '.ig-ctl .ig-count{display:flex;flex-direction:column;align-items:center;min-width:120px;padding:0 6px;line-height:1.15}',
     '.ig-ctl .ig-count b{font-size:14px;font-weight:900;letter-spacing:.08em;font-variant-numeric:tabular-nums}',
     '.ig-ctl .ig-count span{font-size:11px;font-weight:700;opacity:.8;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
-    '.ig-hint{position:fixed;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vh,20px);z-index:2000;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;' + GLASS,
-    '  font:700 12px/1 var(--font-sans,Lato,sans-serif);letter-spacing:.04em;color:#FFFFFF}',
-    '.ig-hint kbd{display:inline-block;min-width:22px;padding:4px 6px;border-radius:6px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);font:inherit;text-align:center}',
-    '@media (max-width:760px){.ig-hint{display:none}.ig-ctl .ig-count{min-width:70px}.ig-ctl .ig-count span{display:none}}',
+    '@media (max-width:760px){.ig-ctl .ig-count{min-width:70px}.ig-ctl .ig-count span{display:none}}',
     // break timer
     '.ig-timer{position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#FFFFFF;font-family:var(--font-sans,Lato,sans-serif);',
     '  background-color:#0F6B66;background-image:' + GRID + ',radial-gradient(circle at 50% 45%,#16867F 0%,#0F6B66 45%,#0A4A47 100%);background-size:72px 72px,auto;animation:ig-grid 9s linear infinite}',
@@ -100,13 +86,8 @@
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
-  var main = null, panels = [], cur = -1, tabs = null, ctl = null, glowT = null, busy = [];
+  var main = null, panels = [], cur = -1, ctl = null, glowT = null, busy = [];
 
-  function label(sec, i) {
-    var id = sec.id || '';
-    if (/^s\d\d$/.test(id)) return id.slice(1);
-    return sec.getAttribute('data-ig-tab') || sec.getAttribute('data-screen-label') || String(i + 1);
-  }
   function title(sec) { return sec.getAttribute('data-ig-title') || sec.getAttribute('data-screen-label') || ''; }
 
   function init() {
@@ -118,10 +99,9 @@
     document.documentElement.classList.add('ig-deck');
     panels.forEach(function (sec) {
       if (sec.querySelector(':scope > .ig-glow')) return;
-      var dark = sec.style.backgroundColor === 'rgb(15, 107, 102)' || /#0F6B66/i.test(sec.getAttribute('style') || '');
       for (var g = 0; g < 2; g++) {
         var d = document.createElement('div'); d.className = 'ig-glow'; d.setAttribute('aria-hidden', 'true');
-        if (!dark) d.style.setProperty('--igc', g ? 'rgba(15,107,102,0.28)' : 'rgba(255,255,255,0.38)');
+        d.style.setProperty('--igc', g ? 'rgba(15,107,102,0.10)' : 'rgba(59,192,213,0.20)');
         sec.insertBefore(d, sec.firstChild);
       }
     });
@@ -135,22 +115,12 @@
   }
 
   function buildChrome() {
-    if (tabs) { tabs.remove(); ctl.remove(); var oh = document.querySelector('.ig-hint'); if (oh) oh.remove(); }
-    tabs = document.createElement('nav'); tabs.className = 'ig-tabs'; tabs.setAttribute('aria-label', 'Sections');
-    tabs.innerHTML = '<span class="ig-ind" aria-hidden="true"></span>';
-    panels.forEach(function (p, i) {
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = label(p, i); b.title = title(p);
-      b.setAttribute('aria-label', title(p) || label(p, i));
-      b.addEventListener('click', function () { go(i, i > cur ? 1 : -1); });
-      tabs.appendChild(b);
-    });
+    if (ctl) ctl.remove();
     ctl = document.createElement('div'); ctl.className = 'ig-ctl';
     ctl.innerHTML = '<button type="button" aria-label="Previous section">←</button><div class="ig-count"><b></b><span></span></div><button type="button" aria-label="Next section">→</button>';
     ctl.querySelectorAll('button')[0].addEventListener('click', function () { go(cur - 1, -1); });
     ctl.querySelectorAll('button')[1].addEventListener('click', function () { go(cur + 1, 1); });
-    var hint = document.createElement('div'); hint.className = 'ig-hint';
-    hint.innerHTML = '<kbd>←</kbd><kbd>→</kbd> sections · click a box to open it';
-    document.body.appendChild(tabs); document.body.appendChild(ctl); document.body.appendChild(hint);
+    document.body.appendChild(ctl);
   }
 
   // zoom a tab's contents down to fit the screen
@@ -168,17 +138,8 @@
       if (f === 0.45) break;
     }
   }
-  function fitAll() { panels.forEach(fit); placeInd(); }
+  function fitAll() { panels.forEach(fit); }
   var rz; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(fitAll, 120); });
-
-  function placeInd() {
-    if (!tabs || cur < 0) return;
-    var b = tabs.querySelectorAll('button')[cur], ind = tabs.querySelector('.ig-ind');
-    if (!b) return;
-    ind.style.width = b.offsetWidth + 'px'; ind.style.transform = 'translateX(' + b.offsetLeft + 'px)';
-    var l = b.offsetLeft - tabs.clientWidth / 2 + b.offsetWidth / 2;
-    tabs.scrollTo({ left: l, behavior: reduce ? 'auto' : 'smooth' });
-  }
 
   function entrance(sec) {
     if (window.__gesZoomReveal) window.__gesZoomReveal(sec);
@@ -208,9 +169,6 @@
     } else if (prev) prev.classList.remove('ig-off');
     entrance(next);
     // chrome
-    var bs = tabs.querySelectorAll('button');
-    Array.prototype.forEach.call(bs, function (b, n) { b.classList.toggle('ig-cur', n === i); if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-    placeInd();
     ctl.querySelector('b').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(panels.length).padStart(2, '0');
     ctl.querySelector('.ig-count span').textContent = title(next);
     ctl.querySelectorAll('button')[0].disabled = i === 0;

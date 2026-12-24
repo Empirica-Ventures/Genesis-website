@@ -110,23 +110,24 @@ owner updates the school, date, day and facilitators in the `SESSION` block at t
 `python3 -I tools/build-from-design.py --page "Genesis Ignite"`. Keep the school name out of the URL and the page
 title. It is `noindex, nofollow`, not linked from the nav or the search, and in `INTERNAL_PAGES` in the build script,
 so it gets no "Explore our programmes" button. It has **no nav bar and no footer** (the owner asked for no nav).
-Only stormy teal (#0F6B66) and Pacific blue (#3BC0D5) sections, alternating, with the site's reveals and moving teal
-grid. The only images are the deck's two QR codes, cropped from slides 4 and 27 into `assets/images/genesis-ignite/`
+Every section has a **white background** (the owner asked for this); the colour is in the boxes (solid stormy teal
+#0F6B66, or a frosted Pacific blue #3BC0D5 tint) and the headings, pills and buttons. No on-page instructions ("click
+to open", "← →" key hints): the owner asked for none. The only images are the deck's two QR codes, cropped from slides 4 and 27 into `assets/images/genesis-ignite/`
 (outside `assets/img/`, which the build wipes): `qr-best-experience.png` (the "Best Experience" Padlet, in Section
 01's Reflect box) and `qr-feedback.png` (the feedback form's me-qr link, in the Debrief box). Each shows small in its
 box and large beside the text when the box opens (`data-zoom-split`). If a session uses new QR codes, replace those
 files (and the Padlet link below).
 
 It is a **tab deck** (`tools/snippets/ignite-deck.js`, added by `patch_page('Genesis Ignite')`): each `<section>` of
-`main[data-ig-deck]` is one full screen, with a frosted tab bar at the top (Start, Goals, 01–04, Break, 05–10, from
-`data-ig-tab` or the section number; `data-ig-title` is the full name) and ← / → buttons with a counter at the
-bottom right. Arrow Left / Right (also Page Up / Down, Home / End, a finger swipe, the agenda links) move between tabs
+`main[data-ig-deck]` is one full screen, with **no bar at the top** (the owner asked for it to be removed), only ← / →
+buttons with a counter and the section's name (`data-ig-title`) at the bottom right. Arrow Left / Right (also Page Up / Down, Home / End, a finger swipe, the agenda links) move between tabs
 with a slide in the direction of travel; the heading and boxes rise in each time. The URL hash follows the tab
 (`/genesis-ignite#s04` opens Section 04). Each tab is zoomed down to fit the screen, so nothing scrolls on a laptop or
 projector; phones narrower than 760px scroll inside a long tab instead. Two soft glows wander round each tab at random
 in a loop (they don't follow the cursor). Sections follow the deck: hero (school, facilitators, day · date) with an
-agenda, learning objectives, 01 The Best Class I Have Taught, 02 PBL or Not? (scenario cards A–G; opening a card
-reveals its verdict, then the key takeaway), 03 the seven components, 04 Four Corners (eight feature slips; opening one
+agenda, learning objectives, 01 The Best Class I Have Taught, 02 PBL or Not? (scenario cards A–G, then the key takeaway; an opened
+card shows the verdict face down, a `[data-flip]` card with a "?", and clicking it flips it over: coral #F16356 for
+Not PBL, Pacific blue for PBL; clicking again turns it back), 03 the seven components, 04 Four Corners (eight feature slips; opening one
 shows PBL / IBL / STEM / ABL side by side), Tea Break, 05 Subject Mapping, 06 Grow with Genesis (prophetic pedagogy;
 opening one shows the classroom component), 07 the ten 21st-century skills, 08 Skills in Action (assessment methods
 and the frequency rubric), 09 Role-Play, 10 Debrief & Closing (feedback button to `/feedback`, Thank You).

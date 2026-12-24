@@ -22,15 +22,16 @@
     'html.zx-ready [data-zoom].zx-in.zx-settled{transition:opacity 300ms ease,transform 450ms ' + OUT + ',box-shadow 400ms ease,background-color 400ms ease,border-color 400ms ease}',
     '[data-zoom]{position:relative;isolation:isolate;overflow:hidden;cursor:pointer;border-radius:24px;box-sizing:border-box;min-width:0;outline-offset:4px;',
     '  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}',
-    '[data-glass="teal"]{background-color:rgba(255,255,255,0.07);background-image:linear-gradient(150deg,rgba(255,255,255,0.16) 0%,rgba(255,255,255,0.02) 55%,rgba(59,192,213,0.10) 100%);',
-    '  border:1px solid rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 24px 48px -28px rgba(0,0,0,0.55);color:#FFFFFF}',
-    '[data-glass="blue"]{background-color:rgba(255,255,255,0.30);background-image:linear-gradient(150deg,rgba(255,255,255,0.55) 0%,rgba(255,255,255,0.18) 60%,rgba(15,107,102,0.06) 100%);',
-    '  border:1px solid rgba(255,255,255,0.65);box-shadow:inset 0 1px 0 rgba(255,255,255,0.8),0 24px 48px -28px rgba(15,107,102,0.6);color:#0F6B66}',
+    // on the page's white sections: teal boxes are solid stormy teal, blue ones a frosted Pacific blue tint
+    '[data-glass="teal"]{background-color:#0F6B66;background-image:linear-gradient(150deg,rgba(255,255,255,0.16) 0%,rgba(255,255,255,0) 55%,rgba(59,192,213,0.16) 100%);',
+    '  border:1px solid rgba(15,107,102,0.4);box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 24px 48px -26px rgba(15,107,102,0.7);color:#FFFFFF}',
+    '[data-glass="blue"]{background-color:rgba(59,192,213,0.12);background-image:linear-gradient(150deg,rgba(255,255,255,0.7) 0%,rgba(255,255,255,0.2) 60%,rgba(59,192,213,0.12) 100%);',
+    '  border:1px solid rgba(59,192,213,0.5);box-shadow:inset 0 1px 0 rgba(255,255,255,0.9),0 24px 48px -28px rgba(59,192,213,0.7);color:#0F6B66}',
     '[data-glass="solid"]{background-color:#0F6B66;background-image:linear-gradient(150deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0) 55%);border:1px solid rgba(255,255,255,0.3);',
     '  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 24px 48px -26px rgba(15,107,102,0.75);color:#FFFFFF}',
     '[data-zoom]:hover{--ty:-6px}',
-    '[data-glass="teal"]:hover{background-color:rgba(255,255,255,0.12);border-color:rgba(59,192,213,0.75)}',
-    '[data-glass="blue"]:hover{background-color:rgba(255,255,255,0.45);border-color:#FFFFFF}',
+    '[data-glass="teal"]:hover{background-color:#117570;border-color:#3BC0D5}',
+    '[data-glass="blue"]:hover{background-color:rgba(59,192,213,0.2);border-color:#3BC0D5}',
     // a soft glow wandering across the glass on its own (each box on its own pace and phase), and a light bar on hover
     '@keyframes zx-wander{0%{transform:translate(-30%,-25%)}20%{transform:translate(35%,-10%)}40%{transform:translate(10%,30%)}60%{transform:translate(-35%,15%)}80%{transform:translate(25%,25%)}100%{transform:translate(-30%,-25%)}}',
     '[data-zoom]::before{content:"";position:absolute;left:-40%;top:-60%;width:180%;height:220%;z-index:-1;pointer-events:none;',
@@ -41,7 +42,6 @@
     '[data-zoom]:hover::after,[data-zoom]:focus-visible::after{transform:scaleX(1)}',
     '[data-zoom].zx-src{opacity:0 !important;transition:opacity 160ms ease !important}',
     '[data-zx]{display:none !important}',
-    '.zx-hint{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:0.06em;opacity:.75}',
     // the full-screen layer
     '.zx-layer{position:fixed;inset:0;z-index:3000;pointer-events:none}',
     '.zx-layer.zx-live{pointer-events:auto}',
@@ -98,9 +98,6 @@
     '.zx-nav button:hover{background:rgba(255,255,255,0.26);transform:translateY(-2px)}',
     '.zx-nav button:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}',
     '.zx-nav span{min-width:64px;text-align:center;font:900 14px/1 var(--font-sans,Lato,sans-serif);letter-spacing:.08em;font-variant-numeric:tabular-nums}',
-    '.zx-keys{position:absolute;left:clamp(20px,3vw,36px);bottom:clamp(22px,2.6vw,34px);z-index:3;font:700 12px/1 var(--font-sans,Lato,sans-serif);letter-spacing:.06em;opacity:0}',
-    '.zx-keys kbd{display:inline-block;min-width:22px;padding:4px 6px;margin:0 2px;border-radius:6px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);font:inherit;text-align:center}',
-    '@media (max-width:700px){.zx-keys{display:none}}',
     '@media (prefers-reduced-motion: reduce){.zx-card{animation:none}[data-zoom]::before{animation:none}.zx-glow{transition:none}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
@@ -154,6 +151,13 @@
     var ctl = e.target.closest('a,button,input');
     if (ctl && b.contains(ctl) && ctl !== b) return;
     e.preventDefault(); open(b);
+  });
+  // a [data-flip] card inside an open card (the PBL or Not? verdicts) turns over on a click, and back on another
+  document.addEventListener('click', function (e) {
+    var f = e.target.closest && e.target.closest('.zx-layer [data-flip]');
+    if (!f) return;
+    var on = f.classList.toggle('zx-flipped');
+    f.setAttribute('aria-label', on ? 'Hide the verdict' : 'Reveal the verdict');
   });
   // capture phase, so the deck's own arrow keys don't also move the tab while a card is open
   document.addEventListener('keydown', function (e) {
@@ -256,7 +260,6 @@
     var list = siblings(b), i = list.indexOf(b), nav = l.querySelector('.zx-nav');
     var hide = b.hasAttribute('data-zoom-frame') || list.length < 2;
     nav.style.display = hide ? 'none' : '';
-    l.querySelector('.zx-keys').innerHTML = hide ? '<kbd>Esc</kbd> close' : '<kbd>←</kbd><kbd>→</kbd> next box · <kbd>Esc</kbd> close';
     nav.querySelector('span').textContent = (i + 1) + ' / ' + list.length;
   }
 
@@ -280,8 +283,7 @@
     nav.innerHTML = '<button type="button" aria-label="Previous box">←</button><span></span><button type="button" aria-label="Next box">→</button>';
     nav.querySelectorAll('button')[0].addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
     nav.querySelectorAll('button')[1].addEventListener('click', function (e) { e.stopPropagation(); step(1); });
-    var keys = document.createElement('div'); keys.className = 'zx-keys';
-    card.appendChild(cl); card.appendChild(nav); card.appendChild(keys);
+    card.appendChild(cl); card.appendChild(nav);
     layer.appendChild(veil); layer.appendChild(card);
     // closes with the Close button, Esc, a click outside the card, or a tap outside the text
     layer.addEventListener('click', function (e) {
@@ -295,12 +297,12 @@
     var box = card.getBoundingClientRect();
     var from = insetFor(rect, box), to = 'inset(0px 0px 0px 0px round 32px)';
     if (reduce) {
-      veil.style.opacity = 1; cl.style.opacity = 1; nav.style.opacity = 1; keys.style.opacity = 1; animateIn(card, 0);
+      veil.style.opacity = 1; cl.style.opacity = 1; nav.style.opacity = 1; animateIn(card, 0);
     } else {
       veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease', fill: 'forwards' });
       card.animate([{ clipPath: from }, { clipPath: to }], { duration: 680, easing: E, fill: 'forwards' });
       animateIn(card, 0);
-      [cl, nav, keys].forEach(function (el, n) { el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 500 + n * 80, easing: OUT, fill: 'forwards' }); });
+      [cl, nav].forEach(function (el, n) { el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 500 + n * 80, easing: OUT, fill: 'forwards' }); });
     }
     wander(card);
     if (viaKey) cl.focus({ preventScroll: true });
@@ -345,7 +347,7 @@
     var r = b.getBoundingClientRect(), box = card.getBoundingClientRect();
     function done() { l.remove(); b.classList.remove('zx-src'); cur = layer = null; closing = false; switching = false; if (document.activeElement === document.body || !document.activeElement) b.focus({ preventScroll: true }); }
     if (reduce) { done(); return; }
-    l.querySelectorAll('.zx-close,.zx-nav,.zx-keys,.zx-stage,.zx-ghost-k').forEach(function (el) { el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }); });
+    l.querySelectorAll('.zx-close,.zx-nav,.zx-stage,.zx-ghost-k').forEach(function (el) { el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }); });
     veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 480, easing: 'ease', fill: 'forwards' });
     var a = card.animate([{ clipPath: 'inset(0px 0px 0px 0px round 32px)' }, { clipPath: insetFor(r, box) }], { duration: 480, easing: E, fill: 'forwards' });
     a.onfinish = done;

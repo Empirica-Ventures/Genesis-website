@@ -502,7 +502,7 @@ NAV_SEARCH_HPS = ("['Home Project Series', 'Program', '/home-project-series', ''
 
 
 # internal pages (training material for the team and partner schools): no "Explore our programmes" button,
-# and their boxes zoom to full screen on hover (tools/snippets/zoom-boxes.js)
+# and their boxes zoom to full screen on click (tools/snippets/zoom-boxes.js)
 INTERNAL_PAGES = {'Genesis Ignite'}
 
 
@@ -514,8 +514,11 @@ def patch_page(name, text, mmap):
     if name not in INTERNAL_PAGES:
         text = add_head_script(text, 'products-fab.js', 'window.__gesProductsFab')
     if name in INTERNAL_PAGES:
-        # glass boxes that zoom to cover the screen on hover and fold back when the cursor leaves
+        # glass boxes that zoom to cover the screen on click (arrow keys step through a section's boxes)
         text = add_head_script(text, 'zoom-boxes.js', 'window.__gesZoomBoxes')
+    if name == 'Genesis Ignite':
+        # every section is a full-screen tab (arrow keys / tab bar), plus the full-screen break timer
+        text = add_head_script(text, 'ignite-deck.js', 'window.__gesIgniteDeck')
     if name == 'Contact':
         assert FORM_OK_OLD in text, 'Contact form handler changed; re-check the FormSubmit success patch'
         text = text.replace(FORM_OK_OLD, FORM_OK_NEW)

@@ -42,6 +42,9 @@
     '[data-zoom]:hover::after,[data-zoom]:focus-visible::after{transform:scaleX(1)}',
     '[data-zoom].zx-src{opacity:0 !important;transition:opacity 160ms ease !important}',
     '[data-zx]{display:none !important}',
+    // the site's arrow icon (left-pointing; data-dir="r" turns it right, "ur" up-right), in the text colour
+    '.ges-arr{display:inline-block;flex:none;width:1.3em;height:1.3em;vertical-align:-0.28em;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1024 1024%27%3E%3Cpath d=%27M490.7008 255.2832c-29.4912-0.4096-64.512 27.648-134.144 83.7632l-64.3072 51.6096c-65.7408 52.8384-98.6112 79.2576-101.6832 113.9712a82.2272 82.2272 0 0 0 0 14.6432c3.072 34.7136 35.9424 61.1328 101.6832 113.9712l64.2048 51.712c69.8368 56.1152 104.7552 84.1728 134.144 83.7632a81.92 81.92 0 0 0 62.1568-29.696 67.1744 67.1744 0 0 0 12.6976-28.9792c8.4992-38.4 12.8-57.6512 22.528-66.3552a35.4304 35.4304 0 0 1 3.7888-3.072c10.6496-7.5776 26.0096-7.5776 56.7296-7.5776h103.424a81.92 81.92 0 0 0 81.92-81.92v-81.92a81.92 81.92 0 0 0-81.92-81.92H648.192c-30.0032 0-45.056 0-55.5008-7.168a34.7136 34.7136 0 0 1-3.7888-3.072c-9.6256-8.3968-14.5408-27.7504-24.3712-66.56a63.8976 63.8976 0 0 0-11.8784-25.6 81.92 81.92 0 0 0-62.0544-29.696z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 1024 1024%27%3E%3Cpath d=%27M490.7008 255.2832c-29.4912-0.4096-64.512 27.648-134.144 83.7632l-64.3072 51.6096c-65.7408 52.8384-98.6112 79.2576-101.6832 113.9712a82.2272 82.2272 0 0 0 0 14.6432c3.072 34.7136 35.9424 61.1328 101.6832 113.9712l64.2048 51.712c69.8368 56.1152 104.7552 84.1728 134.144 83.7632a81.92 81.92 0 0 0 62.1568-29.696 67.1744 67.1744 0 0 0 12.6976-28.9792c8.4992-38.4 12.8-57.6512 22.528-66.3552a35.4304 35.4304 0 0 1 3.7888-3.072c10.6496-7.5776 26.0096-7.5776 56.7296-7.5776h103.424a81.92 81.92 0 0 0 81.92-81.92v-81.92a81.92 81.92 0 0 0-81.92-81.92H648.192c-30.0032 0-45.056 0-55.5008-7.168a34.7136 34.7136 0 0 1-3.7888-3.072c-9.6256-8.3968-14.5408-27.7504-24.3712-66.56a63.8976 63.8976 0 0 0-11.8784-25.6 81.92 81.92 0 0 0-62.0544-29.696z%27/%3E%3C/svg%3E") center/contain no-repeat}',
+    '.ges-arr[data-dir="r"]{transform:rotate(180deg)}.ges-arr[data-dir="ur"]{transform:rotate(135deg)}',
     // the full-screen layer
     '.zx-layer{position:fixed;inset:0;z-index:3000;pointer-events:none}',
     '.zx-layer.zx-live{pointer-events:auto}',
@@ -194,7 +197,7 @@
       var fi = document.createElement('div'); fi.className = 'zx-frame-inner';
       var head = document.createElement('div'); head.className = 'zx-frame-head';
       var tt = document.createElement('h2'); tt.className = 'zx-t'; tt.id = 'zx-title'; tt.textContent = t ? t.textContent.trim() : '';
-      var nt = document.createElement('a'); nt.className = 'zx-newtab'; nt.href = url; nt.target = '_blank'; nt.rel = 'noopener'; nt.textContent = 'Open in a new tab ↗';
+      var nt = document.createElement('a'); nt.className = 'zx-newtab'; nt.href = url; nt.target = '_blank'; nt.rel = 'noopener'; nt.innerHTML = 'Open in a new tab <i class="ges-arr" data-dir="ur" aria-hidden="true"></i>';
       head.appendChild(line(tt)); head.appendChild(line(nt));
       var win = document.createElement('div'); win.className = 'zx-frame-win';
       win.innerHTML = '<div class="zx-loading">Loading…</div>';
@@ -280,7 +283,7 @@
     var cl = document.createElement('button'); cl.type = 'button'; cl.className = 'zx-close'; cl.innerHTML = '<span aria-hidden="true">✕</span> Close';
     cl.addEventListener('click', function (e) { e.stopPropagation(); close(); });
     var nav = document.createElement('div'); nav.className = 'zx-nav';
-    nav.innerHTML = '<button type="button" aria-label="Previous box">←</button><span></span><button type="button" aria-label="Next box">→</button>';
+    nav.innerHTML = '<button type="button" aria-label="Previous box"><i class="ges-arr" aria-hidden="true"></i></button><span></span><button type="button" aria-label="Next box"><i class="ges-arr" data-dir="r" aria-hidden="true"></i></button>';
     nav.querySelectorAll('button')[0].addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
     nav.querySelectorAll('button')[1].addEventListener('click', function (e) { e.stopPropagation(); step(1); });
     card.appendChild(cl); card.appendChild(nav);

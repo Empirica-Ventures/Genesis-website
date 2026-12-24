@@ -117,7 +117,7 @@
   function buildChrome() {
     if (ctl) ctl.remove();
     ctl = document.createElement('div'); ctl.className = 'ig-ctl';
-    ctl.innerHTML = '<button type="button" aria-label="Previous section">←</button><div class="ig-count"><b></b><span></span></div><button type="button" aria-label="Next section">→</button>';
+    ctl.innerHTML = '<button type="button" aria-label="Previous section"><i class="ges-arr" aria-hidden="true"></i></button><div class="ig-count"><b></b><span></span></div><button type="button" aria-label="Next section"><i class="ges-arr" data-dir="r" aria-hidden="true"></i></button>';
     ctl.querySelectorAll('button')[0].addEventListener('click', function () { go(cur - 1, -1); });
     ctl.querySelectorAll('button')[1].addEventListener('click', function () { go(cur + 1, 1); });
     document.body.appendChild(ctl);

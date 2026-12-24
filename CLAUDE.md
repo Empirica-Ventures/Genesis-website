@@ -112,7 +112,9 @@ title. It is `noindex, nofollow`, not linked from the nav or the search, and in 
 so it gets no "Explore our programmes" button. It has **no nav bar and no footer** (the owner asked for no nav).
 Every section has a **white background** (the owner asked for this); the colour is in the boxes (solid stormy teal
 #0F6B66, or a frosted Pacific blue #3BC0D5 tint) and the headings, pills and buttons. No on-page instructions ("click
-to open", "← →" key hints): the owner asked for none. The only images are the deck's two QR codes, cropped from slides 4 and 27 into `assets/images/genesis-ignite/`
+to open", "← →" key hints): the owner asked for none. Every arrow on the page (the boxes' round arrow buttons, the ← / →
+controls, the new-tab link) is the owner's arrow icon, `<i class="ges-arr">` (a CSS mask in `zoom-boxes.js`, in the
+text colour; it points left, `data-dir="r"` turns it right, `"ur"` up-right). The only images are the deck's two QR codes, cropped from slides 4 and 27 into `assets/images/genesis-ignite/`
 (outside `assets/img/`, which the build wipes): `qr-best-experience.png` (the "Best Experience" Padlet, in Section
 01's Reflect box) and `qr-feedback.png` (the feedback form's me-qr link, in the Debrief box). Each shows small in its
 box and large beside the text when the box opens (`data-zoom-split`). If a session uses new QR codes, replace those

@@ -44,6 +44,9 @@ ROUTES = {
     'Privacy': ('/privacy', 'privacy.html'),
     # "PBL for Parents"; not part of the handoff: its design source is tools/pages/Home Project Series.dc.html
     'Home Project Series': ('/home-project-series', 'home-project-series.html'),
+    # internal training page (Genesis Ignite, one page reused for every school): noindex, not linked from the site;
+    # its design source is tools/pages/Genesis Ignite.dc.html (school, date, day and facilitators in SESSION there)
+    'Genesis Ignite': ('/genesis-ignite', 'genesis-ignite.html'),
     # not part of the handoff; the nav search still lists it -> vercel.json redirects /terms
     'Terms': ('/terms', None),
 }
@@ -498,11 +501,21 @@ NAV_SEARCH_HPS = ("['Home Project Series', 'Program', '/home-project-series', ''
                   "'pbl for parents home schooling homeschool family kids children ages 4 10 structured pbl books order'],")
 
 
+# internal pages (training material for the team and partner schools): no "Explore our programmes" button,
+# and their boxes zoom to full screen on hover (tools/snippets/zoom-boxes.js)
+INTERNAL_PAGES = {'Genesis Ignite'}
+
+
 def patch_page(name, text, mmap):
     text = add_nav_liquid(text)
     text = add_nav_dropdown(text)
     # floating "Explore our programmes" button to /products (products.html), fixed near the bottom
-    text = add_head_script(text, 'products-fab.js', 'window.__gesProductsFab')
+    # (not on the internal pages, which aren't for visitors)
+    if name not in INTERNAL_PAGES:
+        text = add_head_script(text, 'products-fab.js', 'window.__gesProductsFab')
+    if name in INTERNAL_PAGES:
+        # glass boxes that zoom to cover the screen on hover and fold back when the cursor leaves
+        text = add_head_script(text, 'zoom-boxes.js', 'window.__gesZoomBoxes')
     if name == 'Contact':
         assert FORM_OK_OLD in text, 'Contact form handler changed; re-check the FormSubmit success patch'
         text = text.replace(FORM_OK_OLD, FORM_OK_NEW)

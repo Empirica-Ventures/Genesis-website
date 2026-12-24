@@ -27,7 +27,6 @@
     a { color:inherit; }
     :focus-visible { outline:2px solid #3BC0D5; outline-offset:3px; }
   </style>
-  <script src="/dc/site-intro.js"></script>
   <script src="/dc/page-curtain.js"></script>
   <script src="/dc/site-motion.js"></script>
   <style>
@@ -61,14 +60,22 @@
     [data-ig-btn] { all:unset; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; height:48px; padding:0 24px; border-radius:999px; font-size:16px; font-weight:700; transition:transform 160ms ease, background-color 160ms ease; }
     [data-ig-btn]:hover { transform:translateY(-3px); }
     [data-ig-btn]:focus-visible { outline:2px solid #FFFFFF; outline-offset:3px; }
+    /* the deck: one section per screen. Box text shows when a box is opened, so the tabs stay uncluttered */
+    [data-ig-deck] [data-zoom] [data-zb]:not([data-keep]) { display:none !important; }
+    [data-ig-deck] [data-zoom] { min-height:0 !important; }
+    [data-ig-deck] [data-ig-thin] { font-size:clamp(28px, min(4.6vw, 6.6vh), 68px); }
+    [data-ig-deck] [data-ig-bold] { font-size:clamp(44px, min(8.4vw, 11.5vh), 128px) !important; }
+    [data-ig-deck] [data-ig-head] { line-height:0.98; }
+    [data-ig-deck] [data-parallax-inner] { gap:clamp(18px, 3.2vh, 40px) !important; }
+    [data-ig-exp] { display:inline-flex !important; align-items:center; gap:10px; padding:11px 18px !important; border-radius:999px !important; font:900 14px/1.1 var(--font-sans, Lato, sans-serif); letter-spacing:0.02em; color:#FFFFFF !important; white-space:nowrap; background:#3BC0D5 !important; background-image:none !important; border:1px solid rgba(255,255,255,0.6) !important; box-shadow:0 12px 26px -12px rgba(59,192,213,0.95) !important; }
+    [data-ig-exp]:hover { background:#4FCDE0 !important; }
     @media (prefers-reduced-motion: reduce) { [data-ig-pill]::before, [data-ig-orb], [data-ig-ring] { animation:none; } }
   </style>
 </helmet>
 <div style="font-family:var(--font-sans); color:#FFFFFF; background:#0F6B66; overflow-x:hidden;">
-  <dc-import name="SiteNav" hint-size="100%,0px"></dc-import>
-  <main>
+  <main data-ig-deck="" data-no-motion="">
 
-  <section id="top" data-screen-label="Genesis Ignite" data-parallax="" style="position:relative; overflow:hidden; background-color:#0F6B66; margin:0 auto; padding:clamp(40px, 6vw, 96px) clamp(20px, 4vw, 40px) clamp(56px, 7vw, 112px); box-sizing:border-box; width:100%;">
+  <section id="top" data-ig-tab="Start" data-ig-title="Welcome" data-screen-label="Genesis Ignite" data-parallax="" style="position:relative; overflow:hidden; background-color:#0F6B66; margin:0 auto; padding:clamp(40px, 6vw, 96px) clamp(20px, 4vw, 40px) clamp(56px, 7vw, 112px); box-sizing:border-box; width:100%;">
     <div aria-hidden="true" data-ig-orb="" style="width:min(46vw, 560px); aspect-ratio:1; right:-12%; top:-18%; background:radial-gradient(circle at 35% 35%, rgba(59,192,213,0.55), rgba(59,192,213,0) 65%);"></div>
     <div aria-hidden="true" data-ig-ring="" style="width:min(60vw, 720px); aspect-ratio:1; right:-20%; top:-26%;"></div>
     <div data-parallax-inner="" style="position:relative; max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(28px, 4vw, 44px);">
@@ -77,7 +84,7 @@
           <span data-ig-pill="teal">INTERNAL · TRAINING SESSION</span>
           <span data-ig-pill="teal">GENESIS IGNITE 2026-27</span>
         </div>
-        <h1 style="margin:0; font-size:clamp(56px, 11vw, 160px); font-weight:900; line-height:0.92; letter-spacing:-0.04em; color:#FFFFFF;">Genesis Ignite</h1>
+        <h1 style="margin:0; font-size:clamp(56px, min(11vw, 17vh), 160px); font-weight:900; line-height:0.92; letter-spacing:-0.04em; color:#FFFFFF;">Genesis Ignite</h1>
         <p style="margin:0; font-size:clamp(26px, 4vw, 48px); font-weight:300; line-height:1.1; letter-spacing:-0.02em; color:#3BC0D5;">{{ session.school }}</p>
         <div style="display:flex; flex-wrap:wrap; gap:12px;">
           <span style="display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:16px; font-weight:900; box-shadow:0 14px 30px -14px rgba(59,192,213,0.9);">Structured Project Based Learning</span>
@@ -93,12 +100,12 @@
     </div>
   </section>
 
-  <section id="objectives" data-screen-label="Learning Objectives" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="objectives" data-ig-tab="Goals" data-ig-title="Learning Objectives" data-screen-label="Learning Objectives" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:40px clamp(40px, 6vw, 88px); align-items:center;">
       <div style="display:flex; flex-direction:column; gap:22px;">
         <span data-ig-pill="blue">LEARNING OBJECTIVES</span>
         <h2 data-ig-head=""><span data-ig-thin="" style="color:#FFFFFF;">By the</span><span data-ig-bold="" style="color:#0F6B66;">End of Today…</span></h2>
-        <p style="margin:0; font-size:16px; line-height:1.65; color:#FFFFFF; max-width:440px;">Five things every teacher leaves with. Hover a box to open it full screen; press Close to fold it back.</p>
+        <p style="margin:0; font-size:16px; line-height:1.65; color:#FFFFFF; max-width:440px;">Five things every teacher leaves with. Click a box to open it full screen. Inside, use ← → to move through the boxes.</p>
       </div>
       <div data-no-motion="" style="display:flex; flex-direction:column; gap:14px;">
         <sc-for list="{{ objectives }}" as="o" hint-placeholder-count="5">
@@ -114,7 +121,7 @@
     </div>
   </section>
 
-  <section id="s01" data-screen-label="Section 01" data-parallax="" style="background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="s01" data-ig-title="The Best Class I Have Taught" data-screen-label="Section 01" data-parallax="" style="background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:40px clamp(40px, 6vw, 88px); align-items:end;">
       <div style="display:flex; flex-direction:column; gap:22px;">
         <span data-ig-pill="teal">SECTION 01</span>
@@ -135,15 +142,15 @@
             <h3 data-zt="" style="margin:0; font-size:clamp(24px, 3vw, 36px); font-weight:900; line-height:1.1; letter-spacing:-0.02em;">What makes your class a <span style="color:#3BC0D5;">Best Experience</span> for students?</h3>
             <div data-zb="" style="display:none;">Scan the code and share your thoughts: the moments when students were curious, talking to each other and proud of what they made.</div>
             <div data-zx="" style="margin-top:8px;"><div style="display:inline-flex; flex-direction:column; align-items:center; gap:14px;"><img src="/assets/images/genesis-ignite/qr-best-experience.png" alt="" width="800" height="800" style="display:block; width:min(52vh, 420px, 68vw); height:auto; padding:16px; box-sizing:border-box; background:#FFFFFF; border-radius:24px; box-shadow:0 30px 60px -24px rgba(4,32,30,0.9);"><span style="display:inline-flex; align-items:center; height:40px; padding:0 22px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:16px; font-weight:900; letter-spacing:0.04em;">SCAN ME</span></div></div>
-            <span class="zx-hint">HOVER TO EXPAND ⤢</span>
+            <span class="zx-hint">CLICK TO OPEN ⤢</span>
           </div>
-          <div data-ig-qr=""><img src="/assets/images/genesis-ignite/qr-best-experience.png" alt="QR code: share what makes your class a best experience" width="800" height="800" loading="lazy"><span>Scan me</span></div>
+          <div data-ig-qr=""><img src="/assets/images/genesis-ignite/qr-best-experience.png" alt="QR code: share what makes your class a best experience" width="800" height="800" loading="lazy"><button type="button" data-zoom="teal" data-glass="solid" data-zoom-frame="https://padlet.app/qr-code/s024w0ml1u3nvkcts58w?source=image" data-ig-exp="" aria-label="Let’s see your experiences"><span data-zt="">Let’s see your experiences</span><span aria-hidden="true">→</span></button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="s02" data-screen-label="Section 02" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="s02" data-ig-title="PBL or Not?" data-screen-label="Section 02" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px, 4vw, 48px);">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
@@ -163,9 +170,9 @@
       </div>
       <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px 24px;">
         <h3 style="margin:0; font-size:clamp(24px, 3.4vw, 32px); font-weight:900; letter-spacing:-0.02em; color:#FFFFFF;">Scenario Cards · A–G</h3>
-        <span style="font-size:14px; font-weight:700; color:#0F6B66;">Hover a card to reveal its verdict</span>
+        <span style="font-size:14px; font-weight:700; color:#0F6B66;">Click a card to reveal its verdict</span>
       </div>
-      <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap:18px;">
+      <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:16px;">
         <sc-for list="{{ scenarios }}" as="s" hint-placeholder-count="7">
           <div data-zoom="blue" data-glass="blue" data-zoom-k="{{ s.zk }}" style="display:flex; flex-direction:column; gap:14px; padding:24px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
@@ -174,7 +181,7 @@
             </div>
             <h3 data-zt="" style="margin:0; font-size:clamp(20px, 2.2vw, 24px); font-weight:900; line-height:1.2; color:#0F6B66;">{{ s.t }}</h3>
             <p data-zb="" style="margin:0; font-size:15px; line-height:1.6; color:#0F6B66;">{{ s.d }}</p>
-            <span class="zx-hint" style="margin-top:auto; color:#0F6B66;">VERDICT HIDDEN · HOVER ⤢</span>
+            <span class="zx-hint" style="margin-top:auto; color:#0F6B66;">VERDICT HIDDEN · CLICK ⤢</span>
             <div data-zx="">
               <div style="display:flex; flex-direction:column; gap:14px; padding:clamp(18px, 2.4vw, 28px); border-radius:24px; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.3);">
                 <span style="align-self:flex-start; padding:10px 22px; border-radius:999px; font-size:clamp(16px, 1.8vw, 22px); font-weight:900; letter-spacing:0.12em; background:{{ s.vbg }}; color:#FFFFFF; border:2px solid {{ s.vbd }};">THE VERDICT: {{ s.v }}</span>
@@ -192,7 +199,7 @@
     </div>
   </section>
 
-  <section id="s03" data-screen-label="Section 03" data-parallax="" style="background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="s03" data-ig-title="Components of Structured PBL" data-screen-label="Section 03" data-parallax="" style="background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px, 4vw, 48px);">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
@@ -222,7 +229,7 @@
     </div>
   </section>
 
-  <section id="s04" data-screen-label="Section 04" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="s04" data-ig-title="Four Corners" data-screen-label="Section 04" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px, 4vw, 48px);">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
@@ -242,7 +249,7 @@
       </div>
       <div style="display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:8px 24px;">
         <h3 style="margin:0; font-size:clamp(24px, 3.4vw, 32px); font-weight:900; letter-spacing:-0.02em; color:#FFFFFF;">Feature-Slips · PBL, IBL, STEM, ABL</h3>
-        <span style="font-size:14px; font-weight:700; color:#0F6B66;">Hover a slip to see all four corners side by side</span>
+        <span style="font-size:14px; font-weight:700; color:#0F6B66;">Click a slip to see all four corners side by side</span>
       </div>
       <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:18px;">
         <sc-for list="{{ slips }}" as="f" hint-placeholder-count="8">
@@ -264,7 +271,7 @@
     </div>
   </section>
 
-  <section id="break" data-screen-label="Tea Break" data-parallax="" style="position:relative; overflow:hidden; background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="break" data-ig-tab="Break" data-ig-title="Tea Break" data-screen-label="Tea Break" data-parallax="" style="position:relative; overflow:hidden; background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div aria-hidden="true" data-ig-orb="" style="width:min(40vw, 480px); aspect-ratio:1; left:-10%; bottom:-30%; background:radial-gradient(circle at 50% 50%, rgba(59,192,213,0.45), rgba(59,192,213,0) 65%); animation-delay:-3s;"></div>
     <div data-parallax-inner="" style="position:relative; max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:40px clamp(40px, 6vw, 88px); align-items:center;">
       <div style="display:flex; flex-direction:column; gap:22px;">
@@ -272,19 +279,18 @@
         <h2 data-ig-head=""><span data-ig-thin="">Tea</span><span data-ig-bold="">Break</span></h2>
         <p style="margin:0; font-size:clamp(20px, 2.4vw, 28px); font-weight:300; line-height:1.3;">Please be back in <strong style="font-weight:900; color:#3BC0D5;">15 minutes</strong></p>
       </div>
-      <div data-no-motion="" style="display:flex; flex-direction:column; align-items:center; gap:22px; padding:clamp(28px, 4vw, 48px); border-radius:32px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.25); box-shadow:inset 0 1px 0 rgba(255,255,255,0.3), 0 30px 60px -34px rgba(0,0,0,0.6); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);">
+      <div data-no-motion="" data-ig-rise="" style="display:flex; flex-direction:column; align-items:center; gap:22px; padding:clamp(28px, 4vw, 48px); border-radius:32px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.25); box-shadow:inset 0 1px 0 rgba(255,255,255,0.3), 0 30px 60px -34px rgba(0,0,0,0.6); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); text-align:center;">
         <span style="font-size:14px; font-weight:900; letter-spacing:0.12em; color:#3BC0D5;">BREAK TIMER</span>
-        <span data-ig-timer="" role="timer" aria-live="off" style="font-size:clamp(72px, 12vw, 150px); font-weight:900; line-height:1; letter-spacing:-0.04em;">{{ clock }}</span>
-        <div style="width:100%; height:8px; border-radius:999px; background:rgba(255,255,255,0.15); overflow:hidden;"><div style="height:100%; width:{{ timerPct }}; background:linear-gradient(90deg, #3BC0D5, #FFFFFF); border-radius:999px; transition:width 1s linear;"></div></div>
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
-          <button type="button" data-ig-btn="" onClick="{{ toggleTimer }}" style="background:#3BC0D5; color:#FFFFFF;">{{ timerBtn }}</button>
-          <button type="button" data-ig-btn="" onClick="{{ resetTimer }}" style="background:rgba(255,255,255,0.12); color:#FFFFFF; border:1px solid rgba(255,255,255,0.35);">Reset</button>
+        <div data-ig-ringmini="" aria-hidden="true" style="position:relative; width:clamp(150px, 22vh, 220px); aspect-ratio:1; border-radius:50%; display:flex; align-items:center; justify-content:center; background:conic-gradient(#3BC0D5 0 100%); padding:8px; box-sizing:border-box;">
+          <div style="width:100%; height:100%; border-radius:50%; background:#0F6B66; display:flex; align-items:center; justify-content:center; font-size:clamp(40px, 6vh, 60px); font-weight:900; letter-spacing:-0.03em; font-variant-numeric:tabular-nums;">15:00</div>
         </div>
+        <button type="button" data-ig-btn="" data-ig-break-start="" style="background:#3BC0D5; color:#FFFFFF; height:56px; padding:0 30px; font-size:18px; font-weight:900;">Start 15-minute timer</button>
+        <span style="font-size:14px; font-weight:700; opacity:0.8;">The timer opens full screen.</span>
       </div>
     </div>
   </section>
 
-  <section id="s05" data-screen-label="Section 05" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="s05" data-ig-title="Subject Mapping" data-screen-label="Section 05" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:40px clamp(40px, 6vw, 88px); align-items:end;">
       <div style="display:flex; flex-direction:column; gap:22px;">
         <span data-ig-pill="blue">SECTION 05</span>
@@ -303,7 +309,7 @@
     </div>
   </section>
 
-  <section id="s06" data-screen-label="Section 06" data-parallax="" style="background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="s06" data-ig-title="Grow with Genesis" data-screen-label="Section 06" data-parallax="" style="background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px, 4vw, 48px);">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
@@ -340,7 +346,7 @@
     </div>
   </section>
 
-  <section id="s07" data-screen-label="Section 07" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="s07" data-ig-title="21st-Century Skills" data-screen-label="Section 07" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px, 4vw, 48px);">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
@@ -376,7 +382,7 @@
     </div>
   </section>
 
-  <section id="s08" data-screen-label="Section 08" data-parallax="" style="background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="s08" data-ig-title="Skills in Action" data-screen-label="Section 08" data-parallax="" style="background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px, 4vw, 48px);">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
@@ -394,12 +400,12 @@
           </div>
         </div>
       </div>
-      <div data-no-motion="" style="display:flex; flex-direction:column; gap:14px;">
+      <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:14px;">
         <sc-for list="{{ methods }}" as="m" hint-placeholder-count="5">
           <div data-zoom="teal" data-glass="teal" data-zoom-k="{{ m.zk }}" style="display:grid; grid-template-columns:auto minmax(0, 1fr); gap:6px 24px; align-items:center; padding:22px 26px;">
             <span data-zk="" style="grid-row:span 2; font-size:clamp(30px, 3.4vw, 40px); font-weight:900; line-height:1; color:#3BC0D5;">{{ m.n }}</span>
             <h3 data-zt="" style="margin:0; font-size:clamp(18px, 2vw, 22px); font-weight:900; line-height:1.25;">{{ m.t }}</h3>
-            <p data-zb="" style="margin:0; font-size:15px; line-height:1.55; opacity:0.9;">{{ m.d }}</p>
+            <p data-zb="" data-keep="" style="margin:0; font-size:15px; line-height:1.55; opacity:0.9;">{{ m.d }}</p>
           </div>
         </sc-for>
       </div>
@@ -408,9 +414,9 @@
           <span data-zk="" style="font-size:14px; font-weight:900; letter-spacing:0.08em; color:#3BC0D5;">SAMPLE OBSERVATION CHECKLIST</span>
           <h3 data-zt="" style="margin:0; font-size:clamp(22px, 2.8vw, 32px); font-weight:900; line-height:1.15; letter-spacing:-0.02em;">Student Competency Assessment Frequency Rubric</h3>
           <p data-zb="" style="margin:0; font-size:16px; line-height:1.6; max-width:760px;">An Excel file shared with the teachers for registered students. For each student, mark 1 to 8: the number of times the student showed each skill. Five students per sheet.</p>
-          <span class="zx-hint">HOVER TO SEE THE RUBRIC ⤢</span>
+          <span class="zx-hint">CLICK TO SEE THE RUBRIC ⤢</span>
           <div data-zx="">
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:10px 24px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap:10px 24px;">
               <sc-for list="{{ skills }}" as="k" hint-placeholder-count="10">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 16px; border-radius:14px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.22);">
                   <span style="font-size:clamp(15px, 1.5vw, 18px); font-weight:700;">{{ k.short }}</span>
@@ -424,7 +430,7 @@
     </div>
   </section>
 
-  <section id="s09" data-screen-label="Section 09" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="s09" data-ig-title="Role-Play Walkthrough" data-screen-label="Section 09" data-parallax="" style="background:var(--color-teal-50); margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(32px, 4vw, 48px);">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
@@ -446,7 +452,7 @@
       <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:18px;">
         <sc-for list="{{ roleplay }}" as="r" hint-placeholder-count="3">
           <div data-zoom="{{ r.z }}" data-glass="{{ r.glass }}" data-zoom-k="{{ r.zk }}" style="display:flex; flex-direction:column; gap:16px; padding:clamp(24px, 3vw, 34px); min-height:320px;">
-            <span data-zk="" style="font-size:clamp(72px, 8vw, 112px); font-weight:900; line-height:0.9; letter-spacing:-0.04em; color:{{ r.nc }};">{{ r.n }}</span>
+            <span data-zk="" style="font-size:clamp(56px, min(8vw, 11vh), 112px); font-weight:900; line-height:0.9; letter-spacing:-0.04em; color:{{ r.nc }};">{{ r.n }}</span>
             <h3 data-zt="" style="margin:0; font-size:clamp(24px, 2.6vw, 30px); font-weight:900; line-height:1.15; color:{{ r.tc }};">{{ r.t }}</h3>
             <p data-zb="" style="margin:0; font-size:16px; line-height:1.6; color:{{ r.tc }};">{{ r.d }}</p>
           </div>
@@ -455,7 +461,7 @@
     </div>
   </section>
 
-  <section id="s10" data-screen-label="Section 10" data-parallax="" style="position:relative; overflow:hidden; background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
+  <section id="s10" data-ig-title="Debrief &amp; Closing" data-screen-label="Section 10" data-parallax="" style="position:relative; overflow:hidden; background-color:#0F6B66; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
     <div aria-hidden="true" data-ig-ring="" style="width:min(70vw, 820px); aspect-ratio:1; left:50%; top:50%; margin:calc(min(70vw, 820px) / -2) 0 0 calc(min(70vw, 820px) / -2);"></div>
     <div data-parallax-inner="" style="position:relative; max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(40px, 5vw, 64px);">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
@@ -478,7 +484,7 @@
         </div>
       </div>
       <div style="display:flex; flex-direction:column; align-items:center; gap:22px; text-align:center;">
-        <h2 style="margin:0; font-size:clamp(72px, 14vw, 200px); font-weight:900; line-height:0.88; letter-spacing:-0.05em; color:#3BC0D5;">Thank You</h2>
+        <h2 style="margin:0; font-size:clamp(64px, min(13vw, 17vh), 200px); font-weight:900; line-height:0.88; letter-spacing:-0.05em; color:#3BC0D5;">Thank You</h2>
         <span style="display:inline-flex; align-items:center; height:52px; padding:0 30px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:clamp(18px, 2vw, 22px); font-weight:900; box-shadow:0 14px 30px -14px rgba(59,192,213,0.9);">Genesis Ignite</span>
         <span style="display:inline-flex; align-items:center; height:44px; padding:0 24px; border-radius:999px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.32); font-size:16px; font-weight:700; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);">Support Contact: Team Genesis Evaluation</span>
         <span style="font-size:15px; font-weight:700; color:rgba(255,255,255,0.8);">{{ closingLabel }}</span>
@@ -486,37 +492,7 @@
     </div>
   </section>
   </main>
-  <dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
 </div>
-<helmet>
-  <!-- the Program page's section parallax -->
-  <script>
-  (function () {
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    var items = [];
-    function collect() {
-      items = Array.prototype.map.call(document.querySelectorAll('[data-parallax]'), function (sec) {
-        return { sec: sec, inner: sec.querySelector('[data-parallax-inner]') || sec };
-      });
-    }
-    function tick() {
-      var vh = window.innerHeight;
-      items.forEach(function (it) {
-        var r = it.sec.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        var offset = (r.top + r.height / 2 - vh / 2) / vh;
-        var shift = Math.max(-1, Math.min(1, offset)) * -26;
-        it.inner.style.transform = 'translateY(' + shift.toFixed(1) + 'px)';
-      });
-      requestAnimationFrame(tick);
-    }
-    if (document.readyState === 'complete') { collect(); requestAnimationFrame(tick); }
-    else addEventListener('load', function () { collect(); requestAnimationFrame(tick); });
-    new MutationObserver(collect).observe(document.body, { childList: true, subtree: true });
-  })();
-  </script>
-</helmet>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{}">
 // ===== Session details: update these before each Genesis Ignite session, then rebuild the page =====
@@ -531,7 +507,6 @@ const SESSION = {
 // ===================================================================================================
 
 class Component extends DCLogic {
-  state = { left: 900, running: false };
   renderVals() {
     const session = SESSION;
     const f = session.facilitators.filter(Boolean);
@@ -539,17 +514,6 @@ class Component extends DCLogic {
     const whenLabel = [session.day, session.date].filter(Boolean).join(' · ');
     const T = '#0F6B66', B = '#3BC0D5';
     const pad = (n) => String(n).padStart(2, '0');
-    const left = this.state.left;
-    const toggleTimer = () => {
-      if (this.state.running) { clearInterval(this._t); this.setState({ running: false }); return; }
-      if (this.state.left <= 0) this.setState({ left: 900 });
-      this.setState({ running: true });
-      clearInterval(this._t);
-      this._t = setInterval(() => {
-        this.setState((s) => { const l = Math.max(0, s.left - 1); if (!l) clearInterval(this._t); return { left: l, running: l > 0 }; });
-      }, 1000);
-    };
-    const resetTimer = () => { clearInterval(this._t); this.setState({ left: 900, running: false }); };
 
     const comps = [
       ['A Driving Question', 'An open, authentic question anchors the whole project — not a topic, a task list.'],
@@ -595,10 +559,6 @@ class Component extends DCLogic {
     return {
       session, facilitatorsLabel, whenLabel,
       closingLabel: ['Genesis Ignite 2026-27', session.school, whenLabel].filter(Boolean).join(' · '),
-      clock: pad(Math.floor(left / 60)) + ':' + pad(left % 60),
-      timerPct: (left / 900 * 100).toFixed(2) + '%',
-      timerBtn: this.state.running ? 'Pause' : (left < 900 && left > 0 ? 'Resume' : 'Start 15-minute timer'),
-      toggleTimer, resetTimer,
       agenda: sections.map((t, i) => ({ n: pad(i + 1), t, href: '#s' + pad(i + 1) })),
       objectives: [
         ['Identify the essential components that make a project real PBL', 'Section 03 · Components of Structured PBL'],

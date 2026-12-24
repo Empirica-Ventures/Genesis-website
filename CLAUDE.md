@@ -104,33 +104,52 @@ tab links to it.
 
 Internal training page: `/genesis-ignite` (`genesis-ignite.html`) is the Genesis Ignite teacher training session,
 one page reused for every school, built from the session's slide deck (first given for Hira Foundation School, 28
-slides) with no photos or image slots. The only images are the deck's two QR codes, cropped from slides 4 and 27
-into `assets/images/genesis-ignite/` (outside `assets/img/`, which the build wipes): `qr-best-experience.png`
-(the "Best Experience" Padlet, in Section 01's Reflect box) and `qr-feedback.png` (the feedback form's me-qr link,
-in the Debrief box). Each shows small in its box and large beside the text when the box opens (`data-zoom-split`).
-If a session uses new QR codes, replace those files. Design source: `tools/pages/Genesis Ignite.dc.html`. **Before each
-session** the owner updates the school, date, day and facilitators in the `SESSION` block at the top of that file's
+slides) with no photos or image slots. Design source: `tools/pages/Genesis Ignite.dc.html`. **Before each session** the
+owner updates the school, date, day and facilitators in the `SESSION` block at the top of that file's
 `<script type="text/x-dc">` (date or day left as '' are hidden), then rebuilds the page alone with
 `python3 -I tools/build-from-design.py --page "Genesis Ignite"`. Keep the school name out of the URL and the page
-title. It is `noindex, nofollow`, not linked from
-the nav or the search, and in `INTERNAL_PAGES` in the build script, so it gets no "Explore our
-programmes" button. Only stormy teal (#0F6B66) and Pacific blue (#3BC0D5) sections, alternating, with the site's
-nav, footer, overlapping sections, reveals, parallax and moving teal grid. Sections follow the deck: hero (school,
-facilitators, day · date) with an
-agenda (links to `#s01`…`#s10`), learning objectives, 01 The Best Class I Have Taught, 02 PBL or Not? (scenario
-cards A–G; opening a card reveals its verdict, then the key takeaway), 03 the seven components, 04 Four Corners (eight
-feature slips; opening one shows PBL / IBL / STEM / ABL side by side, from the deck's "Difference Between" table),
-a tea break with a 15-minute timer, 05 Subject Mapping, 06 Grow with Genesis (prophetic pedagogy; opening one shows
-the classroom component), 07 the ten 21st-century skills, 08 Skills in Action (assessment methods and the frequency
-rubric), 09 Role-Play, 10 Debrief & Closing (feedback button to `/feedback`, Thank You).
+title. It is `noindex, nofollow`, not linked from the nav or the search, and in `INTERNAL_PAGES` in the build script,
+so it gets no "Explore our programmes" button. It has **no nav bar and no footer** (the owner asked for no nav).
+Only stormy teal (#0F6B66) and Pacific blue (#3BC0D5) sections, alternating, with the site's reveals and moving teal
+grid. The only images are the deck's two QR codes, cropped from slides 4 and 27 into `assets/images/genesis-ignite/`
+(outside `assets/img/`, which the build wipes): `qr-best-experience.png` (the "Best Experience" Padlet, in Section
+01's Reflect box) and `qr-feedback.png` (the feedback form's me-qr link, in the Debrief box). Each shows small in its
+box and large beside the text when the box opens (`data-zoom-split`). If a session uses new QR codes, replace those
+files (and the Padlet link below).
+
+It is a **tab deck** (`tools/snippets/ignite-deck.js`, added by `patch_page('Genesis Ignite')`): each `<section>` of
+`main[data-ig-deck]` is one full screen, with a frosted tab bar at the top (Start, Goals, 01–04, Break, 05–10, from
+`data-ig-tab` or the section number; `data-ig-title` is the full name) and ← / → buttons with a counter at the
+bottom right. Arrow Left / Right (also Page Up / Down, Home / End, a finger swipe, the agenda links) move between tabs
+with a slide in the direction of travel; the heading and boxes rise in each time. The URL hash follows the tab
+(`/genesis-ignite#s04` opens Section 04). Each tab is zoomed down to fit the screen, so nothing scrolls on a laptop or
+projector; phones narrower than 760px scroll inside a long tab instead. Two soft glows wander round each tab at random
+in a loop (they don't follow the cursor). Sections follow the deck: hero (school, facilitators, day · date) with an
+agenda, learning objectives, 01 The Best Class I Have Taught, 02 PBL or Not? (scenario cards A–G; opening a card
+reveals its verdict, then the key takeaway), 03 the seven components, 04 Four Corners (eight feature slips; opening one
+shows PBL / IBL / STEM / ABL side by side), Tea Break, 05 Subject Mapping, 06 Grow with Genesis (prophetic pedagogy;
+opening one shows the classroom component), 07 the ten 21st-century skills, 08 Skills in Action (assessment methods
+and the frequency rubric), 09 Role-Play, 10 Debrief & Closing (feedback button to `/feedback`, Thank You).
+
 Every box is a frosted-glass `[data-zoom]` box (`tools/snippets/zoom-boxes.js`, added for `INTERNAL_PAGES` by
-`patch_page`): boxes rise into view one after another and tilt towards the cursor; hovering one charges a light bar
-along its bottom edge (0.44 s), then it morphs out to cover the screen as a glass teal card (`data-zoom="blue"`
-gives it a Pacific blue wash), its kicker (`[data-zk]`), title (`[data-zt]`), text (`[data-zb]`) and any hidden extra
-(`[data-zx]`, e.g. a verdict) rising in line by line over a big outlined number. The card stays open (the page
-doesn't scroll behind it) until the Close button, Esc or a click outside the card folds it back into the box; the
-box under the resting cursor isn't reopened until the cursor leaves it. Touch: tap to open, tap anywhere to close. Keyboard: Enter / Space opens, Esc closes. The script tracks boxes in a
-WeakSet, not an attribute, because the design runtime copies rendered nodes with their attributes.
+`patch_page`). A box's description (`[data-zb]`) is hidden on the tab (unless it has `data-keep`) and shown when it
+opens. **Boxes open on click** (or Enter / Space), not hover: hovering only lifts the box and charges a light bar
+along its bottom. The box morphs out into a full-screen glass card (`data-zoom="blue"` gives a Pacific blue wash),
+its kicker (`[data-zk]`), title (`[data-zt]`), text (`[data-zb]`) and any hidden extra (`[data-zx]`, e.g. a verdict)
+rising in line by line over a big outlined number, zoomed to fit with no scrolling. While a card is open, Arrow Right /
+Left switch to the next / previous box of the same section (with an "n / total" counter and ← → buttons); Arrow Right
+on the last box (or Left on the first) closes the card. Close button, Esc or a click outside the card also close it.
+A box with `data-zoom-frame="<url>"` opens a window with that page in an iframe and an "Open in a new tab" link: the
+"Let's see your experiences" button under the Best Experience QR opens the Padlet
+(`https://padlet.app/qr-code/s024w0ml1u3nvkcts58w?source=image`) this way. Padlet may refuse to be shown inside
+another site; the new-tab link is the fallback. The script tracks boxes in a WeakSet, not an attribute, because the
+design runtime copies rendered nodes with their attributes.
+
+Tea break: the Break tab's "Start 15-minute timer" button (`[data-ig-break-start]`) opens the timer full screen: the
+time in the centre inside an animated ring that runs down, with Pause / Resume (also Space), Restart and Minimise
+(also Esc; it becomes a floating "Break mm:ss" pill that reopens it). At zero a warning screen takes over
+(vibrant coral red, hazard stripes, a bobbing warning sign, "Teachers, you're being late!", "Please join us back.",
+and a "Late by +mm:ss" count); "We're back" closes it and moves on to Section 05, "Another 15 minutes" restarts.
 
 The Home page's school-logo strip gets hover cards from
 `tools/snippets/school-cards.js` (added by `patch_page('Home')` via

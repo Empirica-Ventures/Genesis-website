@@ -24,6 +24,10 @@
     '  padding:' + TOP + ' clamp(20px,4vw,48px) ' + BOTTOM + ' !important;visibility:hidden;z-index:1 !important}',
     'html.ig-deck main[data-ig-deck]>section.ig-on{visibility:visible;z-index:3 !important}',
     'html.ig-deck main[data-ig-deck]>section.ig-off{visibility:visible;z-index:2 !important;pointer-events:none}',
+    // tabs that aren't on screen pause their looping animations (box glows, pulsing dots, bobbing marks)
+    'html.ig-deck main[data-ig-deck]>section:not(.ig-on):not(.ig-off) *,html.ig-deck main[data-ig-deck]>section:not(.ig-on):not(.ig-off) *::before,html.ig-deck main[data-ig-deck]>section:not(.ig-on):not(.ig-off) *::after{animation-play-state:paused !important}',
+    // while a tab slides, its boxes' wandering glows stop, so only the tab itself moves
+    'html.ig-deck main[data-ig-deck]>section.ig-moving [data-zoom]::before{animation-play-state:paused !important}',
     'html.ig-deck main[data-ig-deck]>section.ig-scroll{overflow-y:auto !important;justify-content:flex-start}',
     'html.ig-deck main[data-ig-deck]>section>[data-parallax-inner]{width:100%;flex:none}',
     // wandering glows
@@ -162,10 +166,14 @@
     if (prev) { prev.classList.remove('ig-on'); prev.classList.add('ig-off'); }
     if (!instant && !reduce && prev) {
       var d = dir || 1;
-      busy.push(next.animate([{ transform: 'translate3d(' + (d * 38) + '%,0,0) scale(.94)', opacity: 0, filter: 'blur(6px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], { duration: 760, easing: OUT }));
-      var a = prev.animate([{ transform: 'none', opacity: 1, filter: 'blur(0)' }, { transform: 'translate3d(' + (-d * 28) + '%,0,0) scale(.92)', opacity: 0, filter: 'blur(6px)' }], { duration: 620, easing: 'cubic-bezier(0.4,0,0.2,1)' });
-      busy.push(a);
-      a.onfinish = function () { prev.classList.remove('ig-off'); };
+      // transform and opacity only (no blur filter), so the slide stays on the GPU and doesn't stutter
+      next.classList.add('ig-moving'); prev.classList.add('ig-moving');
+      next.style.willChange = prev.style.willChange = 'transform, opacity';
+      var b = next.animate([{ transform: 'translate3d(' + (d * 30) + '%,0,0) scale(.96)', opacity: 0 }, { transform: 'translate3d(0,0,0)', opacity: 1 }], { duration: 620, easing: OUT });
+      var a = prev.animate([{ transform: 'translate3d(0,0,0)', opacity: 1 }, { transform: 'translate3d(' + (-d * 22) + '%,0,0) scale(.95)', opacity: 0 }], { duration: 520, easing: 'cubic-bezier(0.4,0,0.2,1)' });
+      busy.push(b, a);
+      b.onfinish = b.oncancel = function () { next.classList.remove('ig-moving'); next.style.willChange = ''; };
+      a.onfinish = a.oncancel = function () { prev.classList.remove('ig-off', 'ig-moving'); prev.style.willChange = ''; };
     } else if (prev) prev.classList.remove('ig-off');
     entrance(next);
     // chrome

@@ -152,6 +152,12 @@ A box with `data-zoom-frame="<url>"` opens a window with that page in an iframe 
 another site; the new-tab link is the fallback. The script tracks boxes in a WeakSet, not an attribute, because the
 design runtime copies rendered nodes with their attributes.
 
+Keep the page light, so switching tabs and opening boxes stays smooth on school laptops and projectors: the tab
+slide and the card animate only transform, opacity and clip-path (no `filter: blur`); the boxes, pills and name labels
+have no `backdrop-filter` (they sit on white, so it showed nothing and cost every frame); the open card's grid drifts
+as its own transformed layer (not `background-position`); and tabs that aren't on screen pause their looping
+animations. Don't add blur filters or backdrop blurs back to anything on the tabs.
+
 Tea break: the Break tab's "Start 15-minute timer" button (`[data-ig-break-start]`) opens the timer full screen: the
 time in the centre inside an animated ring that runs down, with Pause / Resume (also Space), Restart and Minimise
 (also Esc; it becomes a floating "Break mm:ss" pill that reopens it). At zero a warning screen takes over

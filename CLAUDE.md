@@ -114,11 +114,13 @@ Every section has a **white background** (the owner asked for this); the colour 
 #0F6B66, or a frosted Pacific blue #3BC0D5 tint) and the headings, pills and buttons. No on-page instructions ("click
 to open", "← →" key hints): the owner asked for none. Every arrow on the page (the boxes' round arrow buttons, the ← / →
 controls, the new-tab link) is the owner's arrow icon, `<i class="ges-arr">` (a CSS mask in `zoom-boxes.js`, in the
-text colour; it points left, `data-dir="r"` turns it right, `"ur"` up-right). The hero shows the session's facilitators on the right (`FACILITATOR_PHOTOS` in the design source maps a
-facilitator's name, as written in `SESSION`, to a head-and-shoulders cut-out in `assets/images/genesis-ignite/`:
-`facilitator-adil.webp`, `facilitator-hasnain.webp`, both 600×765 with the same head position; a facilitator with no photo
-there is listed by name only), on teal / Pacific blue cards with a name label, and a Pacific blue stroke arc in the top right
-corner (it replaced the old glow and dashed ring). Apart from those, the only images are the deck's two QR codes, cropped from slides 4 and 27 into `assets/images/genesis-ignite/`
+text colour; it points left, `data-dir="r"` turns it right, `"ur"` up-right). The hero shows the session's facilitators in the background on the right, with no box or label (the owner asked
+for this): one transparent cut-out, `assets/images/genesis-ignite/facilitators.webp` (`SESSION.photo`; '' shows none),
+with Muhammad Adil in front and Hasnain behind, both faces fully visible, the lower part fading out so the photos' cut
+edges never show. It was composed from the owner's two transparent PNGs (heads scaled to match, Hasnain slightly smaller
+as he stands behind); for other facilitators, compose a new one the same way. The text's right edge stops where the photo
+starts (`--facw`); on phones the photo sits under the agenda. A Pacific blue stroke arc sits in the top right corner (it
+replaced the old glow and dashed ring). Apart from those, the only images are the deck's two QR codes, cropped from slides 4 and 27 into `assets/images/genesis-ignite/`
 (outside `assets/img/`, which the build wipes): `qr-best-experience.png` (the "Best Experience" Padlet, in Section
 01's Reflect box) and `qr-feedback.png` (the feedback form's me-qr link, in the Debrief box). Each shows small in its
 box and large beside the text when the box opens (`data-zoom-split`). If a session uses new QR codes, replace those
@@ -143,9 +145,14 @@ Every box is a frosted-glass `[data-zoom]` box (`tools/snippets/zoom-boxes.js`, 
 opens. **Boxes open on click** (or Enter / Space), not hover: hovering only lifts the box and charges a light bar
 along its bottom. The box morphs out into a full-screen glass card (`data-zoom="blue"` gives a Pacific blue wash),
 its kicker (`[data-zk]`), title (`[data-zt]`), text (`[data-zb]`) and any hidden extra (`[data-zx]`, e.g. a verdict)
-rising in line by line over a big outlined number, zoomed to fit with no scrolling. While a card is open, Arrow Right /
+rising in line by line over a big outlined number, zoomed to fit with no scrolling. The card is **dark teal glass**
+(#0E4F4C → #062C2A, the owner asked for dark teal instead of stormy teal; blue boxes get a deep Pacific blue wash). It
+grows out of the box with a transform only; its tint is solid while it moves, then the frosted blur (`.zx-glass`) switches
+on and the tint thins to 88%, so the blur never slows the animation. On browsers that draw in software (no graphics chip,
+detected from the WebGL renderer) the blur stays off and the card keeps its solid tint. While a card is open, Arrow Right /
 Left switch to the next / previous box of the same section (with an "n / total" counter and ← → buttons); Arrow Right
-on the last box (or Left on the first) closes the card. Close button, Esc or a click outside the card also close it.
+on the last box (or Left on the first) closes the card. **No Close button** (the owner asked for it to be removed): Esc
+or a click outside the card also close it.
 A box with `data-zoom-frame="<url>"` opens a window with that page in an iframe and an "Open in a new tab" link: the
 "Let's see your experiences" button under the Best Experience QR opens the Padlet
 (`https://padlet.app/qr-code/s024w0ml1u3nvkcts58w?source=image`) this way. Padlet may refuse to be shown inside

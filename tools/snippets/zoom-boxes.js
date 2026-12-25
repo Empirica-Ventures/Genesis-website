@@ -1,9 +1,9 @@
 // Click-to-zoom glass boxes (window.__gesZoomBoxes), used by the internal training pages (Genesis Ignite).
-// Any [data-zoom] box: clicking it morphs it out to cover the whole screen as a frosted stormy-teal card
-// (clip-path from the box's own rectangle), its kicker, title and text rising in line by line, plus any hidden
+// Any [data-zoom] box: clicking it grows it out to cover the whole screen as a dark teal glass card (a transform
+// from the box's own rectangle; the frosted blur switches on once it has opened), its kicker, title and text rising in line by line, plus any hidden
 // [data-zx] extra (a verdict, a comparison, a QR code). Its contents are fitted to the card, so nothing scrolls.
 // While a card is open, Arrow Right / Left switch it to the next / previous box of the same section; past the
-// last (or before the first) box the card folds back. Close button, Esc or a click outside the card close it too.
+// last (or before the first) box the card folds back. Esc or a click outside the card close it too (no Close button).
 // A box with data-zoom-frame="<url>" opens that page in a window inside the same card (with a new-tab link).
 // Touch / pen: tap to open, tap outside the text to close. Keyboard: Enter or Space opens a focused box.
 // The box's parts: [data-zk] kicker, [data-zt] title, [data-zb] body, [data-zx] extra (hidden in the box).
@@ -48,21 +48,25 @@
     // the full-screen layer
     '.zx-layer{position:fixed;inset:0;z-index:3000;pointer-events:none}',
     '.zx-layer.zx-live{pointer-events:auto}',
-    '.zx-veil{position:absolute;inset:0;background:rgba(10,54,52,0.55);opacity:0}',
-    '.zx-card{position:absolute;inset:clamp(8px,1.6vw,20px);overflow:hidden;border-radius:32px;color:#FFFFFF;font-family:var(--font-sans,Lato,sans-serif);',
-    '  background-color:#0F6B66;background-image:linear-gradient(140deg,#13807A 0%,#0F6B66 45%,#0B5652 100%);',
-    '  border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 40px 120px -30px rgba(0,0,0,0.6);will-change:clip-path}',
-    // blue tone: Pacific blue washing in from the right over stormy teal, so white text keeps its contrast
-    '.zx-card.zx-blue{background-image:linear-gradient(115deg,#0F6B66 0%,#117379 45%,#2A9FB0 100%)}',
+    '.zx-veil{position:absolute;inset:0;background:rgba(3,26,25,0.66);opacity:0}',
+    // the card: dark teal glass. It grows out of the box with a transform (GPU only); its tint is opaque while it moves,
+    // then the frosted blur (.zx-glass) switches on and the tint thins out, so the blur never slows the animation
+    '.zx-card{position:absolute;inset:clamp(8px,1.6vw,20px);overflow:hidden;isolation:isolate;border-radius:32px;color:#FFFFFF;font-family:var(--font-sans,Lato,sans-serif);',
+    '  border:1px solid rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 40px 120px -30px rgba(0,0,0,0.7);transform-origin:0 0;will-change:transform}',
+    '.zx-card.zx-glass{-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);will-change:auto}',
+    '.zx-tint{position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(140deg,#0E4F4C 0%,#0A3F3D 50%,#062C2A 100%)}',
+    '.zx-card.zx-glass .zx-tint{opacity:.88}',
+    // blue tone: deep Pacific blue washing in from the right over the dark teal, so white text keeps its contrast
+    '.zx-card.zx-blue .zx-tint{background-image:linear-gradient(115deg,#093A38 0%,#0B4A4F 55%,#0F5F69 100%)}',
     // the drifting grid is its own layer moved with a transform, so the card isn't repainted every frame
     '.zx-card::before{content:"";position:absolute;left:-72px;top:-72px;right:0;bottom:0;z-index:-1;pointer-events:none;background-image:' + GRID + ';background-size:72px 72px;animation:zx-drift 9s linear infinite;will-change:transform}',
     '@keyframes zx-drift{to{transform:translate3d(72px,72px,0)}}',
     // two glows that wander round the card at random (moved by script)
     '.zx-glow{position:absolute;width:70vmax;height:70vmax;left:50%;top:50%;margin:-35vmax 0 0 -35vmax;border-radius:50%;pointer-events:none;',
-    '  background:radial-gradient(closest-side,rgba(59,192,213,0.55),rgba(59,192,213,0) 72%);transition:transform 5s ease-in-out;will-change:transform}',
-    '.zx-glow.zx-g2{width:50vmax;height:50vmax;margin:-25vmax 0 0 -25vmax;background:radial-gradient(closest-side,rgba(255,255,255,0.16),rgba(255,255,255,0) 72%)}',
-    '.zx-card.zx-blue .zx-glow{background:radial-gradient(closest-side,rgba(59,192,213,0.8),rgba(59,192,213,0) 72%)}',
-    '.zx-card.zx-blue .zx-glow.zx-g2{background:radial-gradient(closest-side,rgba(255,255,255,0.2),rgba(255,255,255,0) 72%)}',
+    '  background:radial-gradient(closest-side,rgba(59,192,213,0.26),rgba(59,192,213,0) 72%);transition:transform 5s ease-in-out;will-change:transform}',
+    '.zx-glow.zx-g2{width:50vmax;height:50vmax;margin:-25vmax 0 0 -25vmax;background:radial-gradient(closest-side,rgba(255,255,255,0.08),rgba(255,255,255,0) 72%)}',
+    '.zx-card.zx-blue .zx-glow{background:radial-gradient(closest-side,rgba(59,192,213,0.3),rgba(59,192,213,0) 72%)}',
+    '.zx-card.zx-blue .zx-glow.zx-g2{background:radial-gradient(closest-side,rgba(255,255,255,0.1),rgba(255,255,255,0) 72%)}',
     '.zx-stage{position:absolute;inset:0;display:flex;overflow:hidden}',
     '.zx-inner{position:relative;margin:auto;width:min(1180px,100%);box-sizing:border-box;padding:clamp(64px,9vh,96px) clamp(24px,6vw,88px) clamp(72px,10vh,104px);display:flex;flex-direction:column;gap:clamp(14px,2.4vh,26px)}',
     '.zx-ghost-k{position:absolute;right:clamp(-20px,2vw,40px);bottom:-0.18em;font-size:clamp(160px,38vh,420px);font-weight:900;line-height:1;letter-spacing:-0.04em;',
@@ -85,17 +89,14 @@
     '  .zx-split .zx-inner>.zx-m{grid-column:1}.zx-split .zx-inner>.zx-m.zx-side{grid-column:2;grid-row:1/span 6;align-self:center}}',
     // a page in a window (data-zoom-frame)
     '.zx-frame-inner{position:absolute;inset:0;display:flex;flex-direction:column;gap:16px;padding:clamp(20px,3vh,32px) clamp(16px,3vw,40px) clamp(20px,3vh,32px)}',
-    '.zx-frame-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-right:120px}',
+    '.zx-frame-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}',
     '.zx-frame-head .zx-t{font-size:clamp(24px,min(3.4vw,5vh),44px)}',
     '.zx-frame-win{flex:1;min-height:0;border-radius:22px;overflow:hidden;background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.35);',
-    '  box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 30px 60px -30px rgba(0,0,0,0.6);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);position:relative}',
+    '  box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 30px 60px -30px rgba(0,0,0,0.6);position:relative}',
     '.zx-frame-win iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}',
     '.zx-frame-win .zx-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;opacity:.8}',
     '.zx-newtab{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:#3BC0D5;color:#FFFFFF;font-weight:700;font-size:14px;text-decoration:none}',
     // controls
-    '.zx-close{position:absolute;top:clamp(16px,2.4vw,28px);right:clamp(16px,2.4vw,28px);z-index:3;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;',
-    '  font:700 13px/1 var(--font-sans,Lato,sans-serif);letter-spacing:.04em;color:#FFFFFF;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.35);cursor:pointer;opacity:0}',
-    '.zx-close:hover{background:rgba(255,255,255,0.24)}',
     '.zx-nav{position:absolute;right:clamp(16px,2.4vw,28px);bottom:clamp(14px,2.2vw,26px);z-index:3;display:flex;align-items:center;gap:10px;opacity:0}',
     '.zx-nav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;',
     '  color:#FFFFFF;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.35);transition:background-color 200ms ease,transform 200ms ease}',
@@ -182,8 +183,34 @@
   }
 
   function line(el, cls) { var m = document.createElement('div'); m.className = 'zx-m'; var i = document.createElement('div'); i.className = 'zx-i'; if (cls) el.classList.add(cls); i.appendChild(el); m.appendChild(i); return m; }
-  function insetFor(r, box) {
-    return 'inset(' + Math.max(0, r.top - box.top) + 'px ' + Math.max(0, box.right - r.right) + 'px ' + Math.max(0, box.bottom - r.bottom) + 'px ' + Math.max(0, r.left - box.left) + 'px round 24px)';
+  // a transform that puts the card exactly over the box (it then animates to none)
+  function flipFrom(r, box) {
+    return 'translate3d(' + (r.left - box.left) + 'px,' + (r.top - box.top) + 'px,0) scale(' + (r.width / box.width) + ',' + (r.height / box.height) + ')';
+  }
+  // A live blur is cheap on a graphics chip but very slow when the browser draws in software (no GPU, or a blocked
+  // driver), so there the card keeps its solid dark teal tint instead of the frosted glass.
+  var softGPU = null;
+  function noGlass() {
+    if (softGPU !== null) return softGPU;
+    softGPU = false;
+    try {
+      var c = document.createElement('canvas'), g = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (!g) softGPU = true;
+      else {
+        var e = g.getExtension('WEBGL_debug_renderer_info');
+        var r = e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : '';
+        softGPU = /swiftshader|llvmpipe|softpipe|software|basic render/i.test(r);
+        var lc = g.getExtension('WEBGL_lose_context'); if (lc) lc.loseContext();
+      }
+    } catch (err) { softGPU = true; }
+    return softGPU;
+  }
+  // frosted glass on, tint thinned out (its opacity fades on the compositor)
+  function glass(card) {
+    if (noGlass()) return;
+    card.classList.add('zx-glass');
+    var t = card.querySelector('.zx-tint');
+    if (t && !reduce) t.animate([{ opacity: 1 }, { opacity: 0.88 }], { duration: 380, easing: 'ease' });
   }
   function kickerOf(b) { var k = b.querySelector('[data-zk]'); return b.getAttribute('data-zoom-k') || (k ? k.textContent.trim() : ''); }
 
@@ -275,21 +302,20 @@
     layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-modal', 'true'); layer.setAttribute('aria-labelledby', 'zx-title');
     var veil = document.createElement('div'); veil.className = 'zx-veil';
     var card = document.createElement('div'); card.className = 'zx-card';
-    card.innerHTML = '<div class="zx-glow"></div><div class="zx-glow zx-g2"></div>';
+    card.innerHTML = '<div class="zx-tint"></div><div class="zx-glow"></div><div class="zx-glow zx-g2"></div>';
     var built = build(b);
     if (built.ghost) card.appendChild(built.ghost);
     card.appendChild(built.stage);
     if (built.split) card.classList.add('zx-split');
     if (b.getAttribute('data-zoom') === 'blue') card.classList.add('zx-blue');
-    var cl = document.createElement('button'); cl.type = 'button'; cl.className = 'zx-close'; cl.innerHTML = '<span aria-hidden="true">✕</span> Close';
-    cl.addEventListener('click', function (e) { e.stopPropagation(); close(); });
     var nav = document.createElement('div'); nav.className = 'zx-nav';
     nav.innerHTML = '<button type="button" aria-label="Previous box"><i class="ges-arr" aria-hidden="true"></i></button><span></span><button type="button" aria-label="Next box"><i class="ges-arr" data-dir="r" aria-hidden="true"></i></button>';
     nav.querySelectorAll('button')[0].addEventListener('click', function (e) { e.stopPropagation(); step(-1); });
     nav.querySelectorAll('button')[1].addEventListener('click', function (e) { e.stopPropagation(); step(1); });
-    card.appendChild(cl); card.appendChild(nav);
+    card.appendChild(nav);
     layer.appendChild(veil); layer.appendChild(card);
-    // closes with the Close button, Esc, a click outside the card, or a tap outside the text
+    // no Close button (the owner asked for none): it closes with Esc, the arrow keys past either end, a click outside
+    // the card, or a tap outside the text
     layer.addEventListener('click', function (e) {
       if (e.target.closest('a,button,iframe') || Date.now() - opened < 350) return;
       if (!e.target.closest('.zx-card') || (lastType !== 'mouse' && !e.target.closest('.zx-inner,.zx-frame-inner'))) close();
@@ -299,17 +325,17 @@
     b.classList.add('zx-src');
     fit(built.inner, built.stage);
     var box = card.getBoundingClientRect();
-    var from = insetFor(rect, box), to = 'inset(0px 0px 0px 0px round 32px)';
     if (reduce) {
-      veil.style.opacity = 1; cl.style.opacity = 1; nav.style.opacity = 1; animateIn(card, 0);
+      veil.style.opacity = 1; nav.style.opacity = 1; glass(card); animateIn(card, 0);
     } else {
       veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease', fill: 'forwards' });
-      card.animate([{ clipPath: from }, { clipPath: to }], { duration: 680, easing: E, fill: 'forwards' });
+      var g = card.animate([{ transform: flipFrom(rect, box) }, { transform: 'translate3d(0,0,0)' }], { duration: 620, easing: E });
+      g.onfinish = function () { if (layer && layer.contains(card)) glass(card); };
       animateIn(card, 0);
-      [cl, nav].forEach(function (el, n) { el.animate([{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 500 + n * 80, easing: OUT, fill: 'forwards' }); });
+      nav.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 500, easing: OUT, fill: 'forwards' });
     }
     wander(card);
-    if (viaKey) cl.focus({ preventScroll: true });
+    if (viaKey) { var nb = nav.querySelectorAll('button')[1]; if (nav.style.display !== 'none' && nb) nb.focus({ preventScroll: true }); else { card.tabIndex = -1; card.focus({ preventScroll: true }); } }
     document.documentElement.style.overflow = 'hidden';
   }
 
@@ -326,9 +352,9 @@
       var built = build(nb);
       card.classList.toggle('zx-blue', nb.getAttribute('data-zoom') === 'blue');
       card.classList.toggle('zx-split', !!built.split);
-      var cl = card.querySelector('.zx-close');
-      if (built.ghost) card.insertBefore(built.ghost, cl);
-      card.insertBefore(built.stage, cl);
+      var nv = card.querySelector('.zx-nav');
+      if (built.ghost) card.insertBefore(built.ghost, nv);
+      card.insertBefore(built.stage, nv);
       fit(built.inner, built.stage);
       setNav(layer, nb);
       animateIn(card, dir);
@@ -351,11 +377,18 @@
     var r = b.getBoundingClientRect(), box = card.getBoundingClientRect();
     function done() { l.remove(); b.classList.remove('zx-src'); cur = layer = null; closing = false; switching = false; if (document.activeElement === document.body || !document.activeElement) b.focus({ preventScroll: true }); }
     if (reduce) { done(); return; }
-    l.querySelectorAll('.zx-close,.zx-nav,.zx-stage,.zx-ghost-k').forEach(function (el) { el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: 200, easing: 'ease', fill: 'forwards' }); });
-    veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 480, easing: 'ease', fill: 'forwards' });
-    var a = card.animate([{ clipPath: 'inset(0px 0px 0px 0px round 32px)' }, { clipPath: insetFor(r, box) }], { duration: 480, easing: E, fill: 'forwards' });
-    a.onfinish = done;
-    setTimeout(function () { if (closing && layer === l) done(); }, 900);
+    l.querySelectorAll('.zx-nav,.zx-stage,.zx-ghost-k').forEach(function (el) { el.animate([{ opacity: getComputedStyle(el).opacity }, { opacity: 0 }], { duration: 180, easing: 'ease', fill: 'forwards' }); });
+    // the tint turns solid first, then the blur goes off (unseen behind it) and the card folds back into its box
+    var t = card.querySelector('.zx-tint');
+    var solid = t ? t.animate([{ opacity: 0.88 }, { opacity: 1 }], { duration: 160, easing: 'ease', fill: 'forwards' }) : null;
+    function shrink() {
+      card.classList.remove('zx-glass'); card.style.willChange = 'transform';
+      veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease', fill: 'forwards' });
+      var a = card.animate([{ transform: 'translate3d(0,0,0)' }, { transform: flipFrom(r, box), offset: 0.85 }, { transform: flipFrom(r, box), opacity: 0 }], { duration: 460, easing: E, fill: 'forwards' });
+      a.onfinish = done;
+    }
+    if (solid && card.classList.contains('zx-glass')) solid.onfinish = shrink; else shrink();
+    setTimeout(function () { if (closing && layer === l) done(); }, 1100);
   }
   window.__gesZoomOpen = function () { return !!cur; };
 })();

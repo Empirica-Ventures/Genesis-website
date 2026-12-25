@@ -20,8 +20,8 @@
     'html.zx-ready [data-zoom].zx-in{opacity:1;transform:translate3d(0,var(--ty,0px),0);',
     '  transition:opacity 700ms ' + OUT + ' var(--zd,0ms),transform 900ms ' + OUT + ' var(--zd,0ms),box-shadow 400ms ease,background-color 400ms ease,border-color 400ms ease}',
     'html.zx-ready [data-zoom].zx-in.zx-settled{transition:opacity 300ms ease,transform 450ms ' + OUT + ',box-shadow 400ms ease,background-color 400ms ease,border-color 400ms ease}',
-    '[data-zoom]{position:relative;isolation:isolate;overflow:hidden;cursor:pointer;border-radius:24px;box-sizing:border-box;min-width:0;outline-offset:4px;',
-    '  -webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}',
+    '[data-zoom]{position:relative;isolation:isolate;overflow:hidden;cursor:pointer;border-radius:24px;box-sizing:border-box;min-width:0;outline-offset:4px}',
+    // no backdrop blur on the boxes: they sit on white, so it showed nothing and made every frame expensive
     // on the page's white sections: teal boxes are solid stormy teal, blue ones a frosted Pacific blue tint
     '[data-glass="teal"]{background-color:#0F6B66;background-image:linear-gradient(150deg,rgba(255,255,255,0.16) 0%,rgba(255,255,255,0) 55%,rgba(59,192,213,0.16) 100%);',
     '  border:1px solid rgba(15,107,102,0.4);box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 24px 48px -26px rgba(15,107,102,0.7);color:#FFFFFF}',
@@ -48,14 +48,15 @@
     // the full-screen layer
     '.zx-layer{position:fixed;inset:0;z-index:3000;pointer-events:none}',
     '.zx-layer.zx-live{pointer-events:auto}',
-    '.zx-veil{position:absolute;inset:0;background:rgba(10,54,52,0.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0}',
+    '.zx-veil{position:absolute;inset:0;background:rgba(10,54,52,0.55);opacity:0}',
     '.zx-card{position:absolute;inset:clamp(8px,1.6vw,20px);overflow:hidden;border-radius:32px;color:#FFFFFF;font-family:var(--font-sans,Lato,sans-serif);',
-    '  background-color:#0F6B66;background-image:' + GRID + ',linear-gradient(140deg,#13807A 0%,#0F6B66 45%,#0B5652 100%);background-size:72px 72px,auto;',
+    '  background-color:#0F6B66;background-image:linear-gradient(140deg,#13807A 0%,#0F6B66 45%,#0B5652 100%);',
     '  border:1px solid rgba(255,255,255,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 40px 120px -30px rgba(0,0,0,0.6);will-change:clip-path}',
     // blue tone: Pacific blue washing in from the right over stormy teal, so white text keeps its contrast
-    '.zx-card.zx-blue{background-image:' + GRID + ',linear-gradient(115deg,#0F6B66 0%,#117379 45%,#2A9FB0 100%)}',
-    '@keyframes zx-drift{to{background-position:72px 72px,0 0}}',
-    '.zx-card{animation:zx-drift 9s linear infinite}',
+    '.zx-card.zx-blue{background-image:linear-gradient(115deg,#0F6B66 0%,#117379 45%,#2A9FB0 100%)}',
+    // the drifting grid is its own layer moved with a transform, so the card isn't repainted every frame
+    '.zx-card::before{content:"";position:absolute;left:-72px;top:-72px;right:0;bottom:0;z-index:-1;pointer-events:none;background-image:' + GRID + ';background-size:72px 72px;animation:zx-drift 9s linear infinite;will-change:transform}',
+    '@keyframes zx-drift{to{transform:translate3d(72px,72px,0)}}',
     // two glows that wander round the card at random (moved by script)
     '.zx-glow{position:absolute;width:70vmax;height:70vmax;left:50%;top:50%;margin:-35vmax 0 0 -35vmax;border-radius:50%;pointer-events:none;',
     '  background:radial-gradient(closest-side,rgba(59,192,213,0.55),rgba(59,192,213,0) 72%);transition:transform 5s ease-in-out;will-change:transform}',
@@ -101,7 +102,7 @@
     '.zx-nav button:hover{background:rgba(255,255,255,0.26);transform:translateY(-2px)}',
     '.zx-nav button:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}',
     '.zx-nav span{min-width:64px;text-align:center;font:900 14px/1 var(--font-sans,Lato,sans-serif);letter-spacing:.08em;font-variant-numeric:tabular-nums}',
-    '@media (prefers-reduced-motion: reduce){.zx-card{animation:none}[data-zoom]::before{animation:none}.zx-glow{transition:none}}'
+    '@media (prefers-reduced-motion: reduce){.zx-card,.zx-card::before{animation:none}[data-zoom]::before{animation:none}.zx-glow{transition:none}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
   if (!reduce) document.documentElement.classList.add('zx-ready');

@@ -117,7 +117,11 @@ parallax and moving teal grid match the rest of the site: Pacific blue hero with
 (phase cards: Habitat Hero 4–6, Seed Keeper 6–8, Orbi and the Signals 8–10), "Everything you need is in the
 book" (floating glass cards), family / Read. Guide. Cheer. / Tarbiyah, the six skills (Privacy-style cards with
 pulsing dots), an order section and a parents' next-step band (not CtaBand, which is for schools). Content is
-from the owner's parents brochure ("The Genesis BPL Program for Parents"). The order form (DownloadForm
+from the owner's parents brochure ("The Genesis BPL Program for Parents"). Each project is for one age group
+and costs **Rs 1,000** (the owner's price): both order forms (this page's and the Programmes page's Home Schooling
+tab) show each project's age group as a "For ages …" tag and its price, say so above the list, and show the running
+total next to the picked projects; the total also goes into the order email (`Total`) and the lead's notes. To change
+the price, edit `PRICE` (and the "Rs 1,000" text) in both pages. The order form (DownloadForm
 styling, logic in the page's DCLogic) posts to `api/lead.js` as `form: 'order'` (file "Home Project Series
 order"; phone also sent as `whatsapp`) and emails `hello@` through FormSubmit; either one getting through
 counts as sent. Its photos are crops from the brochure in `assets/images/home-project-series/` (outside

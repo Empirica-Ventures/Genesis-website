@@ -56,8 +56,8 @@ also follows its longest word, so a long name shrinks instead of breaking. The
 photos are `assets/images/team-cards/team-card-<id>.webp` (outside `assets/img/`,
 which the build wipes): 720×960 transparent cut-outs, head about 30% of the width,
 head top at 11% of the height, face slightly right of centre (57%), reaching the
-bottom edge. On Home the cards animate (the owner asked for a creative, modern
-animation): as each row scrolls into view its cards are unveiled from the bottom in
+bottom edge. On both About and Home the cards animate (the owner asked for a creative, modern
+animation, first on Home, then on About too; the script marks each card `data-tc-anim`): as each row scrolls into view its cards are unveiled from the bottom in
 turn, a Pacific blue glow blooms, the person rises into the frame, a light sweep
 crosses the card and the pill, name and credentials rise in; on a mouse the card
 tilts in 3D towards the pointer with a glare that follows it. The reveal checks

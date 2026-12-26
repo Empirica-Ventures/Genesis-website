@@ -885,7 +885,7 @@
 // width (container query units), and the name's size also follows its longest word (--lw, set here), so a long name
 // shrinks to fit instead of breaking mid-word.
 //
-// Home only ([data-team-mini] cards), the cards animate: as each row scrolls into view its cards are unveiled from
+// On both pages the cards animate: as each row scrolls into view its cards are unveiled from
 // the bottom one after another, a Pacific blue glow blooms from the shoulder, the person rises into the frame, a light
 // sweep crosses the card, and the pill, name and credentials rise in turn. On a mouse the card tilts in 3D towards the
 // pointer, with a soft glare following it and the person shifting slightly for depth. Only transform, opacity and
@@ -919,28 +919,28 @@
     '[data-ges-tc]:hover [data-tc-cred],[data-ges-tc]:focus-visible [data-tc-cred],[data-ges-tc]:focus-within [data-tc-cred]{-webkit-line-clamp:6}',
     // ---- Home: entrance and 3D tilt ----
     '@media (prefers-reduced-motion: no-preference){',
-    '  [data-ges-tc][data-team-mini]{opacity:1;transform:none}',
-    '  [data-ges-tc][data-ges-tc][data-team-mini][data-tc-in]{clip-path:inset(100% 0 0 0 round 22px);transition:clip-path 1000ms cubic-bezier(0.76,0,0.24,1) var(--tcd,0ms),transform 500ms ' + EASE + ',box-shadow 450ms ease !important}',
-    '  [data-ges-tc][data-ges-tc][data-team-mini][data-tc-in="1"]{clip-path:inset(0 0 0 0 round 22px)}',
-    '  [data-team-mini][data-tc-in] [data-tc-photo]{transform:translate3d(0,16%,0) scale(1.18);opacity:0;transition:transform 1300ms ' + EASE + ' calc(var(--tcd,0ms) + 250ms),opacity 700ms ease calc(var(--tcd,0ms) + 250ms)}',
-    '  [data-team-mini][data-tc-in="1"] [data-tc-photo]{transform:translate3d(calc(var(--px,0) * -10px),calc(var(--py,0) * -8px),0) scale(var(--ps,1));opacity:1}',
-    '  [data-team-mini][data-tc-done] [data-tc-photo]{transition:transform 600ms ' + EASE + '}',
-    '  [data-team-mini]:hover{--ps:1.05}',
-    '  [data-team-mini] [data-tc-bloom]{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 46% at 88% 74%,rgba(59,192,213,0.9) 0%,rgba(59,192,213,0) 70%);transform-origin:88% 74%;transform:scale(0.2);opacity:0;transition:transform 1400ms ' + EASE + ' calc(var(--tcd,0ms) + 150ms),opacity 900ms ease calc(var(--tcd,0ms) + 150ms)}',
-    '  [data-team-mini][data-tc-in="1"] [data-tc-bloom]{transform:scale(1);opacity:0.55}',
-    '  [data-team-mini] [data-tc-sweep]{position:absolute;inset:-10% -60%;z-index:4;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.26) 50%,transparent 60%);transform:translate3d(-70%,0,0);opacity:0}',
-    '  [data-team-mini][data-tc-in="1"] [data-tc-sweep]{animation:ges-tc-sweep 1200ms ease calc(var(--tcd,0ms) + 900ms) 1 both}',
+    '  [data-ges-tc][data-tc-anim]{opacity:1;transform:none}',
+    '  [data-ges-tc][data-ges-tc][data-tc-anim][data-tc-in]{clip-path:inset(100% 0 0 0 round 22px);transition:clip-path 1000ms cubic-bezier(0.76,0,0.24,1) var(--tcd,0ms),transform 500ms ' + EASE + ',box-shadow 450ms ease !important}',
+    '  [data-ges-tc][data-ges-tc][data-tc-anim][data-tc-in="1"]{clip-path:inset(0 0 0 0 round 22px)}',
+    '  [data-tc-anim][data-tc-in] [data-tc-photo]{transform:translate3d(0,16%,0) scale(1.18);opacity:0;transition:transform 1300ms ' + EASE + ' calc(var(--tcd,0ms) + 250ms),opacity 700ms ease calc(var(--tcd,0ms) + 250ms)}',
+    '  [data-tc-anim][data-tc-in="1"] [data-tc-photo]{transform:translate3d(calc(var(--px,0) * -10px),calc(var(--py,0) * -8px),0) scale(var(--ps,1));opacity:1}',
+    '  [data-tc-anim][data-tc-done] [data-tc-photo]{transition:transform 600ms ' + EASE + '}',
+    '  [data-tc-anim]:hover{--ps:1.05}',
+    '  [data-tc-anim] [data-tc-bloom]{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 46% at 88% 74%,rgba(59,192,213,0.9) 0%,rgba(59,192,213,0) 70%);transform-origin:88% 74%;transform:scale(0.2);opacity:0;transition:transform 1400ms ' + EASE + ' calc(var(--tcd,0ms) + 150ms),opacity 900ms ease calc(var(--tcd,0ms) + 150ms)}',
+    '  [data-tc-anim][data-tc-in="1"] [data-tc-bloom]{transform:scale(1);opacity:0.55}',
+    '  [data-tc-anim] [data-tc-sweep]{position:absolute;inset:-10% -60%;z-index:4;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,0.26) 50%,transparent 60%);transform:translate3d(-70%,0,0);opacity:0}',
+    '  [data-tc-anim][data-tc-in="1"] [data-tc-sweep]{animation:ges-tc-sweep 1200ms ease calc(var(--tcd,0ms) + 900ms) 1 both}',
     '  @keyframes ges-tc-sweep{0%{transform:translate3d(-70%,0,0);opacity:1}100%{transform:translate3d(70%,0,0);opacity:1}}',
-    '  [data-team-mini][data-tc-in] [data-tc-text]>*{opacity:0;transform:translate3d(0,22px,0);transition:opacity 600ms ease,transform 800ms ' + EASE + '}',
-    '  [data-team-mini][data-tc-in] [data-tc-pill]{transform:translate3d(0,14px,0) scale(0.7);transform-origin:left center}',
-    '  [data-team-mini][data-tc-in="1"] [data-tc-text]>*{opacity:1;transform:none}',
-    '  [data-team-mini][data-tc-in="1"] [data-tc-text]>:nth-child(1){transition-delay:calc(var(--tcd,0ms) + 650ms)}',
-    '  [data-team-mini][data-tc-in="1"] [data-tc-text]>:nth-child(2){transition-delay:calc(var(--tcd,0ms) + 760ms)}',
-    '  [data-team-mini][data-tc-in="1"] [data-tc-text]>:nth-child(3){transition-delay:calc(var(--tcd,0ms) + 870ms)}',
-    '  [data-team-mini][data-tc-done] [data-tc-text]>*{transition-delay:0ms !important}',
-    '  [data-ges-tc][data-ges-tc][data-team-mini][data-tc-tilt]{transform:perspective(900px) rotateX(calc(var(--py,0) * -7deg)) rotateY(calc(var(--px,0) * 9deg)) translate3d(0,-6px,0) !important;transition:transform 120ms linear,box-shadow 450ms ease !important}',
-    '  [data-team-mini] [data-tc-glare]{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 400ms ease;background:radial-gradient(circle at calc(50% + var(--px,0) * 50%) calc(50% + var(--py,0) * 50%),rgba(255,255,255,0.22) 0%,rgba(255,255,255,0) 55%)}',
-    '  [data-team-mini][data-tc-tilt] [data-tc-glare]{opacity:1}',
+    '  [data-tc-anim][data-tc-in] [data-tc-text]>*{opacity:0;transform:translate3d(0,22px,0);transition:opacity 600ms ease,transform 800ms ' + EASE + '}',
+    '  [data-tc-anim][data-tc-in] [data-tc-pill]{transform:translate3d(0,14px,0) scale(0.7);transform-origin:left center}',
+    '  [data-tc-anim][data-tc-in="1"] [data-tc-text]>*{opacity:1;transform:none}',
+    '  [data-tc-anim][data-tc-in="1"] [data-tc-text]>:nth-child(1){transition-delay:calc(var(--tcd,0ms) + 650ms)}',
+    '  [data-tc-anim][data-tc-in="1"] [data-tc-text]>:nth-child(2){transition-delay:calc(var(--tcd,0ms) + 760ms)}',
+    '  [data-tc-anim][data-tc-in="1"] [data-tc-text]>:nth-child(3){transition-delay:calc(var(--tcd,0ms) + 870ms)}',
+    '  [data-tc-anim][data-tc-done] [data-tc-text]>*{transition-delay:0ms !important}',
+    '  [data-ges-tc][data-ges-tc][data-tc-anim][data-tc-tilt]{transform:perspective(900px) rotateX(calc(var(--py,0) * -7deg)) rotateY(calc(var(--px,0) * 9deg)) translate3d(0,-6px,0) !important;transition:transform 120ms linear,box-shadow 450ms ease !important}',
+    '  [data-tc-anim] [data-tc-glare]{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 400ms ease;background:radial-gradient(circle at calc(50% + var(--px,0) * 50%) calc(50% + var(--py,0) * 50%),rgba(255,255,255,0.22) 0%,rgba(255,255,255,0) 55%)}',
+    '  [data-tc-anim][data-tc-tilt] [data-tc-glare]{opacity:1}',
     '}',
     '@media (prefers-reduced-motion: reduce){[data-ges-tc],[data-tc-photo]{transition:none !important}[data-ges-tc]:hover{transform:none !important}[data-ges-tc]:hover [data-tc-photo]{transform:none}[data-ges-tc]::before{animation:none}[data-tc-bloom],[data-tc-sweep],[data-tc-glare]{display:none}}'
   ].join('\n');
@@ -1004,10 +1004,10 @@
     });
   }
 
-  // Home cards: entrance staggered along each row, then the tilt
+  // every team card: entrance staggered along each row, then the tilt
   function home() {
     var fresh = [];
-    Array.prototype.forEach.call(document.querySelectorAll('[data-team-mini][data-ges-tc]'), function (c) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ges-tc]'), function (c) {
       if (!seen.has(c)) { seen.add(c); fresh.push(c); }
     });
     var top0 = null, col = 0;
@@ -1016,7 +1016,7 @@
       if (top0 === null || t !== top0) { top0 = t; col = 0; }
       c.style.setProperty('--tcd', (col * 140) + 'ms'); col++;
       layer(c, 'data-tc-bloom'); layer(c, 'data-tc-sweep'); layer(c, 'data-tc-glare');
-      c.setAttribute('data-tc-in', '0');
+      c.setAttribute('data-tc-anim', ''); c.setAttribute('data-tc-in', '0');
       requestAnimationFrame(function () { requestAnimationFrame(function () { io.observe(c); }); });
       if (fine) tilt(c);
     });

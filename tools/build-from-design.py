@@ -322,7 +322,7 @@ CMP_HTML = (
     '    </div>')
 
 
-# Team cards (About and Home): poster-style portrait cards in the style the owner chose (tools/snippets/team-cards.js).
+# Team cards (About and Home): poster-style portrait cards on the Genesis teal theme, with no logo (tools/snippets/team-cards.js).
 # Each shown member needs a framed cut-out in assets/images/team-cards/team-card-<id>.webp (outside assets/img/, which
 # the build wipes): the photo cut out of its black background, 720x960, head about 30% of the width, head top at 11%,
 # face a little right of centre (57%), reaching the bottom edge.
@@ -330,14 +330,14 @@ TEAM_CARD_IMG = "'/assets/images/team-cards/team-card-' + id + '.webp'"
 TEAM_CARD_ABOUT = (
     '<article data-team-card="" data-ges-tc="" data-in="0" tabindex="0" style="--d:{{ m.d }};">'
     '<img data-tc-photo="" src="{{ m.card }}" alt="{{ m.name }}" loading="lazy" width="720" height="960">'
-    '<span data-tc-shade="" aria-hidden="true"></span><span data-tc-logo="" aria-hidden="true"></span>'
-    '<div data-tc-text=""><span data-tc-pill=""><i aria-hidden="true"></i><span>{{ m.title }}</span></span>'
+    '<span data-tc-shade="" aria-hidden="true"></span>'
+    '<div data-tc-text=""><span data-tc-pill=""><span>{{ m.title }}</span></span>'
     '<h3 data-tc-name="">{{ m.name }}</h3><p data-tc-cred="">{{ m.cred }}</p></div></article>')
 TEAM_CARD_HOME = (
     '<figure data-team-mini="" data-ges-tc="" data-in="0" tabindex="0" style="--d:{{ m.d }};">'
     '<img data-tc-photo="" src="{{ m.card }}" alt="{{ m.name }}" loading="lazy" width="720" height="960">'
-    '<span data-tc-shade="" aria-hidden="true"></span><span data-tc-logo="" aria-hidden="true"></span>'
-    '<figcaption data-tc-text=""><span data-tc-pill=""><i aria-hidden="true"></i><span>{{ m.role }}</span></span>'
+    '<span data-tc-shade="" aria-hidden="true"></span>'
+    '<figcaption data-tc-text=""><span data-tc-pill=""><span>{{ m.role }}</span></span>'
     '<h3 data-tc-name="">{{ m.name }}</h3><p data-tc-cred="">{{ m.cred }}</p></figcaption></figure>')
 
 

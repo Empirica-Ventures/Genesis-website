@@ -204,14 +204,11 @@ EXTRA_TEAM = [
     ('hassan', 'Muhammad Hassan', 'Partnership Associate',
      "9+ years in sales and marketing; Bachelor's in Accounts and Finance. Connects institutions, schools and "
      'organizations with the Genesis Program.'),
-    ('saqib', 'Muhammad Saqib', 'Academic Associate',
-     'Shahadat-ul-Alamiyah (Dars-e-Nizami); Principal/Nazim at Baitussalam Masjid School. Academic experience at '
-     'The Intellect Cambridge School, DHACSS Phase VII and SKBZ.'),
 ]
 
 # Which team members the About and Home pages show, in this order (the owner's choice; overrides the design's list).
 # Ids must exist in the design's team data or in EXTRA_TEAM.
-TEAM_SHOWN = ['adil', 'hasnain', 'ibrahim', 'saqib', 'jawad', 'wasi', 'muzzammil', 'rizwan', 'hassan']
+TEAM_SHOWN = ['adil', 'hasnain', 'ibrahim', 'jawad', 'wasi', 'muzzammil', 'rizwan', 'hassan']
 
 # Partners "Show all photos": extra training photos the owner sent (tools/extra-media/training-NN.*), shown after
 # the design's own list
@@ -323,6 +320,49 @@ CMP_HTML = (
     '        <div data-cmp-foot=""><a data-cmp-btn="" href="/projects/sample">See a sample project →</a></div>\n'
     '      </div>\n'
     '    </div>')
+
+
+# Team cards (About and Home): poster-style portrait cards in the style the owner chose (tools/snippets/team-cards.js).
+# Each shown member needs a framed cut-out in assets/images/team-cards/team-card-<id>.webp (outside assets/img/, which
+# the build wipes): the photo cut out of its black background, 720x960, head about 30% of the width, head top at 11%,
+# face a little right of centre (57%), reaching the bottom edge.
+TEAM_CARD_IMG = "'/assets/images/team-cards/team-card-' + id + '.webp'"
+TEAM_CARD_ABOUT = (
+    '<article data-team-card="" data-ges-tc="" data-in="0" tabindex="0" style="--d:{{ m.d }};">'
+    '<img data-tc-photo="" src="{{ m.card }}" alt="{{ m.name }}" loading="lazy" width="720" height="960">'
+    '<span data-tc-shade="" aria-hidden="true"></span><span data-tc-logo="" aria-hidden="true"></span>'
+    '<div data-tc-text=""><span data-tc-pill=""><i aria-hidden="true"></i><span>{{ m.title }}</span></span>'
+    '<h3 data-tc-name="">{{ m.name }}</h3><p data-tc-cred="">{{ m.cred }}</p></div></article>')
+TEAM_CARD_HOME = (
+    '<figure data-team-mini="" data-ges-tc="" data-in="0" tabindex="0" style="--d:{{ m.d }};">'
+    '<img data-tc-photo="" src="{{ m.card }}" alt="{{ m.name }}" loading="lazy" width="720" height="960">'
+    '<span data-tc-shade="" aria-hidden="true"></span><span data-tc-logo="" aria-hidden="true"></span>'
+    '<figcaption data-tc-text=""><span data-tc-pill=""><i aria-hidden="true"></i><span>{{ m.role }}</span></span>'
+    '<h3 data-tc-name="">{{ m.name }}</h3><p data-tc-cred="">{{ m.cred }}</p></figcaption></figure>')
+
+
+def patch_team_cards(text, name):
+    """About / Home: the design's team cards become the poster-style cards (TEAM_CARD_*, team-cards.js)."""
+    text = add_head_script(text, 'team-cards.js', 'window.__gesTeamCards')
+    if name == 'About':
+        old = "const p = (id, name, title, cred) => ({ img: __gesImg('team-' + id), name, title, cred });"
+        if old in text:
+            text = text.replace(old, "const p = (id, name, title, cred) => ({ img: __gesImg('team-' + id), card: "
+                                + TEAM_CARD_IMG + ", name, title, cred });")
+        assert 'card: ' + TEAM_CARD_IMG in text, 'About team data changed; re-check the team cards patch'
+        cards = re.findall(r'<article data-team-card=""[\s\S]*?</article>', text)
+        assert len(cards) == 1, 'About team card markup changed; re-check the team cards patch'
+        text = text.replace(cards[0], TEAM_CARD_ABOUT)
+    else:
+        old = ".map(([id, name, role, cred]) => ({ id, img: __gesImg('team-' + id), name, role, cred }));"
+        if old in text:
+            text = text.replace(old, ".map(([id, name, role, cred]) => ({ id, img: __gesImg('team-' + id), card: "
+                                + TEAM_CARD_IMG + ", name, role, cred }));")
+        assert 'card: ' + TEAM_CARD_IMG in text, 'Home team data changed; re-check the team cards patch'
+        cards = re.findall(r'<figure data-team-mini=""[\s\S]*?</figure>', text)
+        assert len(cards) == 1, 'Home team card markup changed; re-check the team cards patch'
+        text = text.replace(cards[0], TEAM_CARD_HOME)
+    return text
 
 
 def patch_approach_compare(text):
@@ -551,6 +591,7 @@ def patch_page(name, text, mmap):
         missing = [i for i in TEAM_SHOWN if f"{i}: p(" not in text]
         assert not missing, f'TEAM_SHOWN ids with no About team data: {missing}'
         text = text.replace(grp.group(0), "grp('', [" + ', '.join(map(repr, TEAM_SHOWN)) + "], light)")
+        text = patch_team_cards(text, 'About')
     if name == 'Home':
         # school logo strip: hovering a logo pops it up in a card with the school's name and city
         text = add_head_script(text, 'school-cards.js', 'window.__gesSchoolCards')
@@ -569,6 +610,7 @@ def patch_page(name, text, mmap):
         missing = [i for i in TEAM_SHOWN if f"['{i}', " not in text]
         assert not missing, f'TEAM_SHOWN ids with no Home team data: {missing}'
         text = text.replace(grp.group(0), "const teamGroups = [\n      ['', [" + ', '.join(map(repr, TEAM_SHOWN)) + "]]")
+        text = patch_team_cards(text, 'Home')
     if name == 'Partners':
         # "Show all photos": the design lists training photos that neither the handoff nor tools/extra-media
         # has yet; leave those out (the owner's call) instead of showing broken images.

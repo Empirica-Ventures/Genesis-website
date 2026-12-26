@@ -40,8 +40,25 @@ Team members the owner added live in `EXTRA_TEAM` (id, name, title,
 credentials), with the photo in `tools/extra-media/team-<id>.<ext>` (the
 optimiser picks it up). `TEAM_SHOWN` sets who the About and Home team sections
 show, and in what order; both pages use the same list so they always match.
-Muhammad Hassan and Muhammad Saqib were added this way, and Wasi Imran (in the
-design's data but hidden) was brought back. These were applied to the built
+Muhammad Hassan was added this way, and Wasi Imran (in the design's data but
+hidden) was brought back. Muhammad Saqib was removed from the team (the owner
+asked for it): he is out of `EXTRA_TEAM` and `TEAM_SHOWN`, and his photo is deleted.
+
+The team cards on About and Home are poster-style portrait cards, in the style the
+owner chose (`patch_team_cards` in the build script, styles and name sizing in
+`tools/snippets/team-cards.js`): a 3:4 card on dark navy with a Pacific blue glow
+behind the shoulder, the person cut out of their photo's black background, the
+white Genesis logo top left, and at the bottom left a white pill with the role,
+the name large and bold, and two lines of credentials (all of them on hover). The
+text sizes follow the card's width (container query units), and the name's size
+also follows its longest word, so a long name shrinks instead of breaking. The
+photos are `assets/images/team-cards/team-card-<id>.webp` (outside `assets/img/`,
+which the build wipes): 720×960 transparent cut-outs, head about 30% of the width,
+head top at 11% of the height, face slightly right of centre (57%), reaching the
+bottom edge. For a new team member, cut their photo out (e.g. rembg
+`isnet-general-use`) and frame it the same way. The cards were applied to the
+built pages directly with the same patch, because the design handoff wasn't
+available at the time. These were applied to the built
 pages directly with the same patches and optimiser code, because the design
 handoff wasn't available at the time; the next full rebuild produces the same
 result.

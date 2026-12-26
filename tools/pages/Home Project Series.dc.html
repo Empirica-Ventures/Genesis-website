@@ -272,14 +272,14 @@
         <div style="display:flex; flex-direction:column; gap:8px;">
           <span style="font-size: 13px; font-weight: 700; letter-spacing: 0em; color: #0F6B66">ORDER A PROJECT</span>
           <h3 style="margin:0; font-size: clamp(20px, 2.5vw, 24px); font-weight: 900; line-height:1.2; letter-spacing:-0.01em; color:var(--color-charcoal-800);">The Home Project Series</h3>
-          <p style="margin:0; font-size: 16px; line-height:1.6; color:var(--fg-2);">Choose one or more projects and how many of each.</p>
+          <p style="margin:0; font-size: 16px; line-height:1.6; color:var(--fg-2);">Each project is made for one age group and costs <strong style="color:#0F6B66;">Rs 1,000</strong>. Choose one or more projects and how many of each.</p>
         </div>
         <sc-if value="{{ showForm }}" hint-placeholder-val="{{ true }}">
           <form onSubmit="{{ submit }}" novalidate="novalidate" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap:16px;">
             <div role="group" aria-label="Projects" style="grid-column:1 / -1; display:flex; flex-direction:column; gap:10px;">
               <sc-for list="{{ products }}" as="p" hint-placeholder-count="3">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 14px; border-radius:4px; border:1px solid {{ p.edge }}; background:{{ p.bg }}; transition:background-color 200ms ease, border-color 200ms ease;">
-                  <span style="display:flex; flex-direction:column; gap:2px; min-width:0;"><span style="font-size:16px; font-weight:900; color:#000000;">{{ p.name }}</span><span style="font-size:13px; font-weight:700; color:#0F6B66;">{{ p.age }}</span></span>
+                  <span style="display:flex; flex-direction:column; gap:6px; min-width:0;"><span style="font-size:16px; font-weight:900; color:#000000;">{{ p.name }}</span><span style="display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px;"><span style="display:inline-flex; align-items:center; padding:3px 10px; border-radius:999px; background:rgba(59,192,213,0.16); font-size:13px; font-weight:700; color:#0F6B66;">{{ p.ageTag }}</span><span style="font-size:14px; font-weight:900; color:#000000;">Rs 1,000</span></span></span>
                   <span data-hps-step=""><button type="button" onClick="{{ p.less }}" aria-label="{{ p.lessLabel }}">−</button><span aria-live="polite" style="min-width:28px; text-align:center; font-size:16px; font-weight:900; color:#000000;">{{ p.qty }}</span><button type="button" onClick="{{ p.more }}" aria-label="{{ p.moreLabel }}">+</button></span>
                 </div>
               </sc-for>
@@ -397,6 +397,8 @@ class Component extends DCLogic {
   renderVals() {
     const C = ['#3BC0D5', '#0F6B66', '#F16356'];
     const PRODUCTS = [['Habitat Hero', 'Ages 4–6'], ['Seed Keeper', 'Ages 6–8'], ['Orbi and the Signals', 'Ages 8–10']];
+    const PRICE = 1000; // Pakistani rupees, per project
+    const rs = (n) => 'Rs ' + n.toLocaleString('en-US');
     const f = this.state.f, err = this.state.err, qty = this.state.qty;
     const set = {};
     ['name', 'phone', 'email', 'address', 'city', 'notes', 'hp'].forEach((k) => { set[k] = (e) => { const v = e.target.value; this.setState((s) => ({ f: { ...s.f, [k]: v }, err: { ...s.err, [k]: false } })); }; });
@@ -404,7 +406,7 @@ class Component extends DCLogic {
     const bd = {}; Object.keys(inv).forEach((k) => { bd[k] = inv[k] ? 'var(--color-coral-600)' : 'var(--border-strong)'; });
     const bump = (i, d) => () => this.setState((s) => { const q = s.qty.slice(); q[i] = Math.max(0, Math.min(99, q[i] + d)); return { qty: q, noPick: false }; });
     const products = PRODUCTS.map(([name, age], i) => ({
-      name, age, qty: qty[i], less: bump(i, -1), more: bump(i, 1),
+      name, age, ageTag: 'For ' + age.toLowerCase(), qty: qty[i], less: bump(i, -1), more: bump(i, 1),
       lessLabel: 'Fewer ' + name, moreLabel: 'More ' + name,
       edge: qty[i] ? '#0F6B66' : 'var(--border-strong)', bg: qty[i] ? 'rgba(15,107,102,0.06)' : '#FFFFFF'
     }));
@@ -424,13 +426,13 @@ class Component extends DCLogic {
         return;
       }
       if (f.hp) { this.setState({ done: true }); return; }
-      const list = picked.map((p) => p.name + ' (' + p.age + ') × ' + p.q).join('; ');
+      const list = picked.map((p) => p.name + ' (' + p.age + ') × ' + p.q).join('; ') + ' | Total ' + rs(total * PRICE);
       this.setState({ sending: true, failed: false });
       const lead = { form: 'order', file: 'Home Project Series order', page: document.title, source: document.referrer || 'direct',
         name: f.name, phone: f.phone, whatsapp: f.phone, email: f.email, area: f.address + ', ' + f.city,
         grades: picked.map((p) => p.age).join(', '), notes: 'Order: ' + list + (f.notes ? ' | Notes: ' + f.notes : '') };
       const mail = { _subject: 'Home Project Series order: ' + f.name, _template: 'table', Name: f.name, Phone: f.phone, Email: f.email,
-        Address: f.address, City: f.city, Projects: list, Notes: f.notes || '-' };
+        Address: f.address, City: f.city, Projects: list, Total: rs(total * PRICE), Notes: f.notes || '-' };
       // saved for the leads portal (and WhatsApp) by /api/lead, and emailed through FormSubmit; either one getting through counts as sent
       const toPortal = fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) })
         .then((r) => { if (!r.ok) throw new Error(); });
@@ -497,7 +499,7 @@ class Component extends DCLogic {
       products, f, set, inv, bd, submit, noPick: this.state.noPick,
       sending: this.state.sending, failed: this.state.failed,
       btn: this.state.sending ? 'Sending…' : 'Place order',
-      summary: total ? picked.map((p) => p.name + ' × ' + p.q).join(' · ') : '',
+      summary: total ? picked.map((p) => p.name + ' × ' + p.q).join(' · ') + ' · Total ' + rs(total * PRICE) : '',
       showForm: !this.state.done, done: this.state.done,
       doneMsg: 'Thank you, ' + (f.name.trim() || 'we have your order') + '. We’ve received your order and will contact you on ' + (f.phone || 'your number') + ' to confirm it.'
     };

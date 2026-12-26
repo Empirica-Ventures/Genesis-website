@@ -108,7 +108,9 @@
   .product .pick { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
   .product .pick input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--teal); flex: 0 0 auto; cursor: pointer; }
   .product .pname { font-weight: 700; font-size: 1.05rem; color: var(--teal-dark); line-height: 1.25; display: block; }
-  .product .age { display: inline-block; margin-top: 6px; font-size: .8rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: var(--tint-coral); color: #b4382c; }
+  .product .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 6px; }
+  .product .price { font-size: .9rem; font-weight: 900; color: var(--ink, #111); }
+  .product .age { display: inline-block; font-size: .8rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: var(--tint-coral); color: #b4382c; }
   .qty { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
   .qty .label { margin: 0; font-size: .85rem; color: var(--muted); font-weight: 700; }
   .stepper { display: inline-flex; align-items: center; border: 1.5px solid #d5dbda; border-radius: 999px; background: var(--white); overflow: hidden; }
@@ -534,21 +536,21 @@
 
     <form class="form-card" id="order-form" data-form="order" novalidate>
       <h3>Order a Home Schooling project</h3>
-      <p>Choose one or more projects and how many of each, then tell us where to deliver. We'll contact you to confirm your order.</p>
+      <p>Each project is made for one age group and costs <strong>Rs 1,000</strong>. Choose one or more projects and how many of each, then tell us where to deliver. We'll contact you to confirm your order.</p>
 
       <div class="field full" role="group" aria-labelledby="pick-label">
         <span class="label" id="pick-label">Projects</span>
         <div class="products">
           <div class="product" data-product="Habitat Hero" data-age="Ages 4–6">
-            <label class="pick"><input type="checkbox"><span><span class="pname">Habitat Hero</span><span class="age">Ages 4–6</span></span></label>
+            <label class="pick"><input type="checkbox"><span><span class="pname">Habitat Hero</span><span class="meta"><span class="age">For ages 4–6</span><span class="price">Rs 1,000</span></span></span></label>
             <div class="qty"><span class="label">Quantity</span><div class="stepper"><button type="button" data-step="-1" aria-label="Fewer Habitat Hero">−</button><input type="number" inputmode="numeric" min="0" max="99" value="0" aria-label="Habitat Hero quantity"><button type="button" data-step="1" aria-label="More Habitat Hero">+</button></div></div>
           </div>
           <div class="product" data-product="Seed Keeper" data-age="Ages 6–8">
-            <label class="pick"><input type="checkbox"><span><span class="pname">Seed Keeper</span><span class="age">Ages 6–8</span></span></label>
+            <label class="pick"><input type="checkbox"><span><span class="pname">Seed Keeper</span><span class="meta"><span class="age">For ages 6–8</span><span class="price">Rs 1,000</span></span></span></label>
             <div class="qty"><span class="label">Quantity</span><div class="stepper"><button type="button" data-step="-1" aria-label="Fewer Seed Keeper">−</button><input type="number" inputmode="numeric" min="0" max="99" value="0" aria-label="Seed Keeper quantity"><button type="button" data-step="1" aria-label="More Seed Keeper">+</button></div></div>
           </div>
           <div class="product" data-product="Orbi and the Signals" data-age="Ages 8–10">
-            <label class="pick"><input type="checkbox"><span><span class="pname">Orbi and the Signals</span><span class="age">Ages 8–10</span></span></label>
+            <label class="pick"><input type="checkbox"><span><span class="pname">Orbi and the Signals</span><span class="meta"><span class="age">For ages 8–10</span><span class="price">Rs 1,000</span></span></span></label>
             <div class="qty"><span class="label">Quantity</span><div class="stepper"><button type="button" data-step="-1" aria-label="Fewer Orbi and the Signals">−</button><input type="number" inputmode="numeric" min="0" max="99" value="0" aria-label="Orbi and the Signals quantity"><button type="button" data-step="1" aria-label="More Orbi and the Signals">+</button></div></div>
           </div>
         </div>
@@ -772,6 +774,8 @@
   if (!current) select(tabs[0], false, false);
   /* ---------- Home Schooling project picker with quantities ---------- */
   var products = Array.prototype.slice.call(document.querySelectorAll('.product'));
+  var PRICE = 1000; // Pakistani rupees, per project
+  function rs(n) { return 'Rs ' + n.toLocaleString('en-US'); }
   var summary = document.querySelector('#order-form .summary');
   var groupErr = document.querySelector('#order-form .group-err');
   function qtyOf(p) { var n = parseInt(p.querySelector('.stepper input').value, 10); return isNaN(n) ? 0 : n; }
@@ -784,7 +788,7 @@
     p.querySelector('[data-step="-1"]').disabled = n <= 0;
     var items = chosen();
     var total = items.reduce(function (s, x) { return s + x.qty; }, 0);
-    summary.textContent = total ? items.map(function (x) { return x.name + ' × ' + x.qty; }).join(' · ') + '  (' + total + (total === 1 ? ' project)' : ' projects)') : '';
+    summary.textContent = total ? items.map(function (x) { return x.name + ' × ' + x.qty; }).join(' · ') + '  (' + total + (total === 1 ? ' project' : ' projects') + ') · Total ' + rs(total * PRICE) : '';
     if (total) groupErr.classList.remove('show');
   }
   function chosen() {
@@ -849,12 +853,13 @@
       var name = val(form, 'name'), phone = val(form, 'phone'), email = val(form, 'email'), city = val(form, 'city'), notes = val(form, 'notes');
       var lead, mail;
       if (kind === 'order') {
-        var list = items.map(function (x) { return x.name + ' (' + x.age + ') × ' + x.qty; }).join('; ');
+        var count = items.reduce(function (s, x) { return s + x.qty; }, 0);
+        var list = items.map(function (x) { return x.name + ' (' + x.age + ') × ' + x.qty; }).join('; ') + ' | Total ' + rs(count * PRICE);
         var address = val(form, 'address');
         lead = { form: 'order', file: LABEL.order, name: name, phone: phone, email: email, area: address + ', ' + city,
           grades: items.map(function (x) { return x.age; }).join(', '),
           notes: 'Order: ' + list + (notes ? ' | Notes: ' + notes : '') };
-        mail = { _subject: 'Home Schooling order: ' + name, Name: name, Phone: phone, Email: email, Address: address, City: city, Projects: list, Notes: notes || '-' };
+        mail = { _subject: 'Home Schooling order: ' + name, Name: name, Phone: phone, Email: email, Address: address, City: city, Projects: list, Total: rs(count * PRICE), Notes: notes || '-' };
       } else {
         var org = val(form, 'org'), meeting = val(form, 'meeting');
         lead = { form: kind, file: LABEL[kind], name: name, phone: phone, email: email, school: org, area: city,

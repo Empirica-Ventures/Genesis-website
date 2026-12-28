@@ -1,14 +1,23 @@
-// Genesis Ignite, Section 09 (window.__gesIgniteWalkthrough): the program document, redesigned as native content
-// ([data-ig-wt]) under the role-play steps. The section scrolls (data-ig-scroll, see ignite-deck.js); a sticky
-// chapter bar jumps to each part and marks the one on screen. Styles for the whole block live here.
+// Genesis Ignite, Section 09 (window.__gesIgniteWalkthrough): the program document, redesigned as native content,
+// opening in a window from the section's [data-wt-open] button. The content ([data-ig-wt]) sits hidden in the section;
+// opening copies it into the window, which scrolls and has a sticky chapter bar that marks the part on screen. No close
+// button on a mouse, like the page's other windows: Esc or a click outside closes it, Arrow Left / Right step through
+// the chapters and close it past either end. Touch screens get a back arrow. Styles for the whole block live here.
 (function () {
   if (window.__gesIgniteWalkthrough) return;
   window.__gesIgniteWalkthrough = 1;
   var T = '#0F6B66', B = '#3BC0D5', C = '#F16356';
   var css = [
+    'section>[data-parallax-inner] [data-ig-wt]{display:none !important}',
+    '.wt-win{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vh,32px) clamp(10px,3vw,40px);background:rgba(3,26,25,.66);font-family:var(--font-sans,Lato,sans-serif)}',
+    '.wt-card-win{display:flex;flex-direction:column;width:min(1180px,100%);height:100%;border-radius:28px;overflow:hidden;background:linear-gradient(140deg,#0E4F4C,#062C2A);border:1px solid rgba(255,255,255,.22);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}',
+    '.wt-bar{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,2.4vw,28px);color:#FFFFFF}.wt-bar h2{margin:0;font-size:clamp(20px,2.6vw,32px);font-weight:900;letter-spacing:-.02em;line-height:1.15;color:#FFFFFF}',
+    '.wt-back{all:unset;display:none;flex:none;cursor:pointer;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:rgba(255,255,255,.16);font-size:18px}',
+    '@media (hover:none){.wt-back{display:flex}}',
+    '.wt-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 clamp(8px,1vw,14px) clamp(8px,1vw,14px);padding:0 clamp(10px,2vw,28px) 28px;border-radius:20px;background:#FFFFFF;outline:none}',
     '.wt{display:flex;flex-direction:column;gap:clamp(20px,3vw,32px);color:#1C2B2A;font-size:17px;line-height:1.65;text-align:left}',
     '.wt p{margin:0 0 12px}.wt p:last-child{margin-bottom:0}.wt ul,.wt ol{margin:0;padding:0;list-style:none}',
-    '.wt-nav{position:sticky;top:calc(-1 * clamp(48px,7vh,72px));z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;background:#FFFFFF;border-bottom:1px solid rgba(15,107,102,.14);scrollbar-width:none}',
+    '.wt-nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;background:#FFFFFF;border-bottom:1px solid rgba(15,107,102,.14);scrollbar-width:none}',
     '.wt-nav button{all:unset;flex:none;cursor:pointer;padding:9px 15px;border-radius:999px;font:900 13px/1.1 var(--font-sans,Lato,sans-serif);color:' + T + ';background:rgba(59,192,213,.14);transition:background-color 200ms ease,color 200ms ease}',
     '.wt-nav button:hover{background:rgba(59,192,213,.3)}.wt-nav button[aria-current="true"]{background:' + T + ';color:#FFFFFF}',
     '.wt-nav button:focus-visible{outline:2px solid ' + B + ';outline-offset:2px}',
@@ -84,37 +93,88 @@
     '.wt-mcq{max-width:320px;text-align:center}.wt-mcq td{height:22px}.wt-shade{background:#000000}',
     '@media (max-width:900px){.wt-person,.wt-person.wt-lead{grid-column:span 6}}',
     '@media (min-width:901px){.wt-qs.wt-three{grid-template-columns:repeat(3,minmax(0,1fr))}}',
-    '@media (max-width:760px){.wt{font-size:16px}.wt-block{padding:20px 16px;border-radius:22px}.wt-table{min-width:460px}.wt-mcq,.wt-narrow{min-width:0 !important}.wt-narrow th,.wt-narrow td{padding:8px 4px}}'
+    '@media (max-width:760px){.wt-win{padding:8px}.wt-body{padding:0 8px 24px;margin:0 6px 6px}.wt-card-win{border-radius:22px}.wt{font-size:16px}.wt-block{padding:20px 16px;border-radius:22px}.wt-table{min-width:460px}.wt-mcq,.wt-narrow{min-width:0 !important}.wt-narrow th,.wt-narrow td{padding:8px 4px}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
-  function head(nav) { return nav.getBoundingClientRect().height; }
-  // the part whose top is at or above the chapter bar is the current one
-  function mark(sec) {
-    var nav = sec.querySelector('.wt-nav'); if (!nav) return;
-    var line = sec.getBoundingClientRect().top + head(nav) + 40, on = null;
-    Array.prototype.forEach.call(nav.querySelectorAll('button'), function (b) {
-      var t = document.getElementById(b.getAttribute('data-wt-jump'));
-      if (t && t.getBoundingClientRect().top <= line) on = b;
-    });
-    Array.prototype.forEach.call(nav.querySelectorAll('button'), function (b) {
-      var is = b === on; if (b.getAttribute('aria-current') === String(is)) return;
+  var win = null, body = null, opener = null, tick = 0;
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function chips() { return Array.prototype.slice.call(win.querySelectorAll('[data-wt-jump]')); }
+  function part(chip) { return body.querySelector('[id="' + chip.getAttribute('data-wt-jump') + '"]'); }
+  function barHeight() { return body.querySelector('.wt-nav').getBoundingClientRect().height; }
+  // the last part whose top has reached the chapter bar is the current one (-1: above the first)
+  function current() {
+    var line = body.getBoundingClientRect().top + barHeight() + 40, on = -1;
+    chips().forEach(function (b, i) { var t = part(b); if (t && t.getBoundingClientRect().top <= line) on = i; });
+    return on;
+  }
+  function mark() {
+    if (!win) return;
+    var nav = body.querySelector('.wt-nav'), on = current();
+    chips().forEach(function (b, i) {
+      var is = i === on; if (b.getAttribute('aria-current') === String(is)) return;
       b.setAttribute('aria-current', String(is));
       if (is) nav.scrollTo({ left: b.offsetLeft - nav.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
     });
   }
+  function jump(chip) {
+    var t = part(chip); if (!t) return;
+    body.scrollTo({ top: body.scrollTop + t.getBoundingClientRect().top - body.getBoundingClientRect().top - barHeight() - 12, behavior: still ? 'auto' : 'smooth' });
+  }
+
+  function open(btn) {
+    var src = btn.closest('section').querySelector('[data-ig-wt]');
+    if (win || !src) return;
+    opener = btn;
+    win = document.createElement('div'); win.className = 'wt-win';
+    win.innerHTML = '<div class="wt-card-win" role="dialog" aria-modal="true" aria-label="The Genesis Program"><div class="wt-bar">' +
+      '<button type="button" class="wt-back" aria-label="Back to the section"><i class="ges-arr" aria-hidden="true"></i></button><h2>The Genesis Program</h2></div>' +
+      '<div class="wt-body" tabindex="-1"></div></div>';
+    body = win.querySelector('.wt-body');
+    body.appendChild(src.cloneNode(true));
+    document.body.appendChild(win);
+    window.__gesWtOpen = true;
+    body.focus({ preventScroll: true });
+    body.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(function () { tick = 0; mark(); }); });
+    win.addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-wt-jump]');
+      if (chip) jump(chip);
+      else if (e.target === win || e.target.closest('.wt-back')) close();
+    });
+    if (!still) {
+      win.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
+      win.firstChild.animate([{ transform: 'translate3d(0,40px,0) scale(.94)' }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(0.22,1,0.36,1)' });
+    }
+    mark();
+  }
+  function close() {
+    if (!win) return;
+    var w = win; win = body = null; window.__gesWtOpen = false;
+    if (still) w.remove(); else w.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: 'ease' }).onfinish = function () { w.remove(); };
+    if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+  }
+
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-wt-jump]'); if (!b) return;
-    var sec = b.closest('section'), t = document.getElementById(b.getAttribute('data-wt-jump')), nav = b.closest('.wt-nav');
-    if (!sec || !t) return;
-    // offsets ignore the tab's zoom-free layout shifts, so measure on screen
-    var top = sec.scrollTop + t.getBoundingClientRect().top - sec.getBoundingClientRect().top - head(nav) - 12;
-    var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    sec.scrollTo({ top: top, behavior: still ? 'auto' : 'smooth' });
+    var b = e.target.closest && e.target.closest('[data-wt-open]');
+    if (b) { e.preventDefault(); open(b); }
   });
-  var tick = 0;
-  document.addEventListener('scroll', function (e) {
-    var sec = e.target; if (tick || !sec || !sec.querySelector || !sec.querySelector('[data-ig-wt]')) return;
-    tick = requestAnimationFrame(function () { tick = 0; mark(sec); });
+  // while the window is open the keys are its own (the deck and the boxes stay put)
+  document.addEventListener('keydown', function (e) {
+    if (!win || e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === 'Escape') { e.preventDefault(); close(); }
+    else if (k === 'ArrowRight' || k === 'ArrowLeft') {
+      e.preventDefault();
+      var list = chips(), i = current() + (k === 'ArrowRight' ? 1 : -1);
+      if (i >= list.length || (i < 0 && body.scrollTop <= 1)) close(); else if (i < 0) body.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); else jump(list[i]);
+    } else if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(k)) {
+      if (k === ' ' && e.target.tagName === 'BUTTON') return;
+      e.preventDefault();
+      var down = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey);
+      if (k === 'Home' || k === 'End') body.scrollTo({ top: k === 'Home' ? 0 : body.scrollHeight });
+      else body.scrollBy({ top: (down ? 1 : -1) * (/^Arrow/.test(k) ? 120 : body.clientHeight * 0.85), behavior: still ? 'auto' : 'smooth' });
+    } else return;
+    e.stopImmediatePropagation();
   }, true);
 })();

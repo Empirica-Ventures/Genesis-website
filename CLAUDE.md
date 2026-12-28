@@ -194,6 +194,13 @@ have no `backdrop-filter` (they sit on white, so it showed nothing and cost ever
 as its own transformed layer (not `background-position`); and tabs that aren't on screen pause their looping
 animations. Don't add blur filters or backdrop blurs back to anything on the tabs.
 
+Section 09 (Role-Play) has a "Genesis Program document" button (`data-zoom-frame`) that opens the owner's program
+one-pager (with The Formula project manual) in the window: `assets/files/genesis-program.html`, a `noindex` scrolling
+viewer of page images in `assets/images/genesis-ignite/program/` with an "Open the PDF" button
+(`assets/files/genesis-program-one-page.pdf`). Page images because many phones can't show a PDF inside a frame. The
+owner's PDF still listed Muhammad Saqib, so the published copy has that card removed (redacted, not just covered).
+For a new version of the document, replace the PDF and re-render the page images (1600px wide, 1000pt per slice).
+
 Tea break: the Break tab's "Start 15-minute timer" button (`[data-ig-break-start]`) opens the timer full screen: the
 time in the centre inside an animated ring that runs down, with Pause / Resume (also Space), Restart and Minimise
 (also Esc; it becomes a floating "Break mm:ss" pill that reopens it). At zero a warning screen takes over

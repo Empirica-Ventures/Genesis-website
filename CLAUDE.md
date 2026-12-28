@@ -194,12 +194,14 @@ have no `backdrop-filter` (they sit on white, so it showed nothing and cost ever
 as its own transformed layer (not `background-position`); and tabs that aren't on screen pause their looping
 animations. Don't add blur filters or backdrop blurs back to anything on the tabs.
 
-Section 09 (Role-Play) has a "Genesis Program document" button (`data-zoom-frame`) that opens the owner's program
-one-pager (with The Formula project manual) in the window: `assets/files/genesis-program.html`, a `noindex` scrolling
-viewer of page images in `assets/images/genesis-ignite/program/` with an "Open the PDF" button
-(`assets/files/genesis-program-one-page.pdf`). Page images because many phones can't show a PDF inside a frame. The
-owner's PDF still listed Muhammad Saqib, so the published copy has that card removed (redacted, not just covered).
-For a new version of the document, replace the PDF and re-render the page images (1600px wide, 1000pt per slice).
+Section 09 (Role-Play) holds the owner's program document ("The Genesis Program", one-page PDF) **redesigned as native
+content** under the role-play steps (the owner asked for it to be redesigned inside the section, not embedded): the Gap
+and Solution, the program, outcomes, team (Muhammad Saqib left out; photos are the team-card cut-outs), The Formula
+manual (Stages 1–7 with its tables and worksheets), deliverables, assessment, roadmap and the answer / skills sheets.
+The HTML sits between the `<!-- wt:start -->` and `<!-- wt:end -->` comments in the design source; styles, the sticky
+chapter bar (`[data-wt-jump]`) and its behaviour are in `tools/snippets/ignite-walkthrough.js`. The section has
+`data-ig-scroll`: it reads at full size and scrolls instead of being zoomed to fit; up / down and Page keys scroll it,
+and a presenter's Page Down at the bottom moves on. Edit the wording there when the document changes.
 
 Tea break: the Break tab's "Start 15-minute timer" button (`[data-ig-break-start]`) opens the timer full screen: the
 time in the centre inside an animated ring that runs down, with Pause / Resume (also Space), Restart and Minimise

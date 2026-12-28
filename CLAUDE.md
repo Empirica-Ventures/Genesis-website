@@ -195,13 +195,15 @@ as its own transformed layer (not `background-position`); and tabs that aren't o
 animations. Don't add blur filters or backdrop blurs back to anything on the tabs.
 
 Section 09 (Role-Play) holds the owner's program document ("The Genesis Program", one-page PDF) **redesigned as native
-content** under the role-play steps (the owner asked for it to be redesigned inside the section, not embedded): the Gap
+content** that **opens in a window** from the section's "Open the Genesis Program" button (the owner asked for it to open in
+a window, not sit on the page): the Gap
 and Solution, the program, outcomes, team (Muhammad Saqib left out; photos are the team-card cut-outs), The Formula
 manual (Stages 1–7 with its tables and worksheets), deliverables, assessment, roadmap and the answer / skills sheets.
 The HTML sits between the `<!-- wt:start -->` and `<!-- wt:end -->` comments in the design source; styles, the sticky
-chapter bar (`[data-wt-jump]`) and its behaviour are in `tools/snippets/ignite-walkthrough.js`. The section has
-`data-ig-scroll`: it reads at full size and scrolls instead of being zoomed to fit; up / down and Page keys scroll it,
-and a presenter's Page Down at the bottom moves on. Edit the wording there when the document changes.
+chapter bar (`[data-wt-jump]`), the window and its behaviour are in `tools/snippets/ignite-walkthrough.js`. The content
+stays hidden in the section and is copied into the window on opening. No close button with a mouse (like the other
+windows): Esc or a click outside closes it, Arrow Left / Right step through the chapters and close it past either end,
+up / down and Page keys scroll; touch screens get a back arrow. Edit the wording there when the document changes.
 
 Tea break: the Break tab's "Start 15-minute timer" button (`[data-ig-break-start]`) opens the timer full screen: the
 time in the centre inside an animated ring that runs down, with Pause / Resume (also Space), Restart and Minimise

@@ -559,6 +559,8 @@ def patch_page(name, text, mmap):
     if name == 'Genesis Ignite':
         # every section is a full-screen tab (arrow keys / tab bar), plus the full-screen break timer
         text = add_head_script(text, 'ignite-deck.js', 'window.__gesIgniteDeck')
+        # Section 09: the program document, redesigned in the page (styles and chapter bar)
+        text = add_head_script(text, 'ignite-walkthrough.js', 'window.__gesIgniteWalkthrough')
     if name == 'Contact':
         assert FORM_OK_OLD in text, 'Contact form handler changed; re-check the FormSubmit success patch'
         text = text.replace(FORM_OK_OLD, FORM_OK_NEW)

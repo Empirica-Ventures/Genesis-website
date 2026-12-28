@@ -132,6 +132,8 @@
     var inner = sec.querySelector(':scope > [data-parallax-inner]');
     if (!inner) return;
     inner.style.zoom = 1; sec.classList.remove('ig-scroll');
+    // a long tab (the program document) reads at full size and scrolls
+    if (sec.hasAttribute('data-ig-scroll')) { sec.classList.add('ig-scroll'); return; }
     var cs = getComputedStyle(sec), avail = sec.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), f = 1;
     for (var n = 0; n < 6; n++) {
       var h = inner.getBoundingClientRect().height;
@@ -150,7 +152,7 @@
     if (reduce) return;
     var items = sec.querySelectorAll('[data-ig-pill], [data-ig-head] > span, [data-ig-rise], [data-parallax-inner] > div > h1, [data-parallax-inner] h3:not([data-zoom] h3), [data-parallax-inner] p:not([data-zoom] p)');
     Array.prototype.forEach.call(items, function (el, n) {
-      if (el.closest('[data-zoom]')) return;
+      if (el.closest('[data-zoom], [data-ig-wt]')) return;
       el.animate([{ opacity: 0, transform: 'translate3d(0,28px,0)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 120 + Math.min(n, 10) * 70, easing: OUT, fill: 'backwards' });
     });
   }
@@ -205,6 +207,17 @@
     var t = e.target; if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     var k = e.key;
+    // on a scrolling tab, up / down (and a presenter's Page keys) scroll it first, then move on at either end
+    var sec = panels[cur];
+    if (sec && sec.classList.contains('ig-scroll') && /^(ArrowUp|ArrowDown|PageUp|PageDown| )$/.test(k) && !(k === ' ' && t && t.tagName === 'BUTTON')) {
+      var down = k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey);
+      var end = down ? sec.scrollTop + sec.clientHeight >= sec.scrollHeight - 2 : sec.scrollTop <= 1;
+      if (!end || !/^Page/.test(k)) {
+        e.preventDefault();
+        sec.scrollBy({ top: (down ? 1 : -1) * (/^Arrow/.test(k) ? 120 : sec.clientHeight * 0.8), behavior: reduce ? 'auto' : 'smooth' });
+        return;
+      }
+    }
     if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); go(cur + 1, 1); }
     else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(cur - 1, -1); }
     else if (k === 'Home') { e.preventDefault(); go(0, -1); }
@@ -224,7 +237,8 @@
     if (i >= 0 && i !== cur) go(i, i > cur ? 1 : -1);
   });
   var tx = 0, ty = 0, tt = 0;
-  document.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); } }, { passive: true });
+  // (not on things that scroll sideways themselves)
+  document.addEventListener('touchstart', function (e) { if (e.touches.length === 1 && !(e.target.closest && e.target.closest('.wt-scroll, .wt-nav'))) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); } }, { passive: true });
   document.addEventListener('touchend', function (e) {
     if (!main || zoomOpen() || timer.open || !tt) return;
     var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tt = 0;

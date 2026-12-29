@@ -90,7 +90,7 @@
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
-  var main = null, panels = [], cur = -1, ctl = null, glowT = null, busy = [];
+  var main = null, panels = [], cur = -1, ctl = null, glowT = null, busy = [], hold = 0;
 
   function title(sec) { return sec.getAttribute('data-ig-title') || sec.getAttribute('data-screen-label') || ''; }
 
@@ -153,7 +153,7 @@
     var items = sec.querySelectorAll('[data-ig-pill], [data-ig-head] > span, [data-ig-rise], [data-parallax-inner] > div > h1, [data-parallax-inner] h3:not([data-zoom] h3), [data-parallax-inner] p:not([data-zoom] p)');
     Array.prototype.forEach.call(items, function (el, n) {
       if (el.closest('[data-zoom], [data-ig-wt]')) return;
-      el.animate([{ opacity: 0, transform: 'translate3d(0,28px,0)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 120 + Math.min(n, 10) * 70, easing: OUT, fill: 'backwards' });
+      el.animate([{ opacity: 0, transform: 'translate3d(0,28px,0)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: hold + 120 + Math.min(n, 10) * 70, easing: OUT, fill: 'backwards' });
     });
   }
 
@@ -166,7 +166,16 @@
     next.classList.add('ig-on'); next.classList.remove('ig-off');
     next.scrollTop = 0;
     if (prev) { prev.classList.remove('ig-on'); prev.classList.add('ig-off'); }
-    if (!instant && !reduce && prev) {
+    // a page can bring its own slide change (the booklet's torn-paper one); it says how long the new tab stays covered
+    var custom = !instant && !reduce && prev && window.__gesDeckTransition;
+    hold = 0;
+    if (custom) {
+      var made = custom(prev, next, dir || 1, title(next));
+      hold = made.hold;
+      busy = busy.concat(made.animations);
+      var over = prev;
+      made.animations[0].onfinish = made.animations[0].oncancel = function () { if (over !== panels[cur]) over.classList.remove('ig-off'); };
+    } else if (!instant && !reduce && prev) {
       var d = dir || 1;
       // transform and opacity only (no blur filter), so the slide stays on the GPU and doesn't stutter
       next.classList.add('ig-moving'); prev.classList.add('ig-moving');

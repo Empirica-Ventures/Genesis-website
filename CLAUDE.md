@@ -224,7 +224,8 @@ the project, the owner's order), then the back cover. The Roadmap tab is a **fro
 with floor reflections; it turns one step every 3 s, waits under the mouse, and a drag, swipe, card or dot click turns
 it (`[data-bk-ring]`, in `booklet.js`). The team tab uses the Home page's poster cards
 (`team-cards.js`), and `tools/snippets/booklet.js` replays their entrance on every visit. Muhammad Saqib is left out.
-The Solution tab shows the Projects page hero's stack of four manuals (`manual-stack.webp`, a copy of
+Slide changes **zoom in with a blur** (the owner asked): `__gesDeckTransition` in `booklet.js`, used by the deck if a
+page defines it (Genesis Ignite keeps its slide); without a graphics chip the blur is skipped and only the zoom plays. The Solution tab shows the Projects page hero's stack of four manuals (`manual-stack.webp`, a copy of
 `project-manual-stack`) floating on the right of the text (the owner asked for it). The cover has no single photo: a **collage of instant-photo prints** (the owner's reference) covers the right side from
 top to bottom, mixing certificate-day, training and home-project photos from the site (`[data-bk-collage]`; copies in
 `assets/images/genesis-booklet/collage/`, cropped only, never altered; `training-04` is not used).

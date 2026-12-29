@@ -226,7 +226,7 @@
     if (i >= 0 && i !== cur) go(i, i > cur ? 1 : -1);
   });
   var tx = 0, ty = 0, tt = 0;
-  document.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); } }, { passive: true });
+  document.addEventListener('touchstart', function (e) { if (e.touches.length === 1 && !(e.target.closest && e.target.closest('[data-bk-ring]'))) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; tt = Date.now(); } }, { passive: true });
   document.addEventListener('touchend', function (e) {
     if (!main || zoomOpen() || timer.open || window.__gesWtOpen || !tt) return;
     var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tt = 0;

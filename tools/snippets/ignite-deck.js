@@ -166,7 +166,14 @@
     next.classList.add('ig-on'); next.classList.remove('ig-off');
     next.scrollTop = 0;
     if (prev) { prev.classList.remove('ig-on'); prev.classList.add('ig-off'); }
-    if (!instant && !reduce && prev) {
+    // a page can bring its own slide change (the booklet's zoom with blur)
+    var custom = !instant && !reduce && prev && window.__gesDeckTransition;
+    if (custom) {
+      var made = custom(prev, next, dir || 1), over = prev, under = next;
+      next.classList.add('ig-moving'); prev.classList.add('ig-moving');
+      busy = busy.concat(made);
+      made[0].onfinish = made[0].oncancel = function () { under.classList.remove('ig-moving'); over.classList.remove('ig-moving'); if (over !== panels[cur]) over.classList.remove('ig-off'); };
+    } else if (!instant && !reduce && prev) {
       var d = dir || 1;
       // transform and opacity only (no blur filter), so the slide stays on the GPU and doesn't stutter
       next.classList.add('ig-moving'); prev.classList.add('ig-moving');

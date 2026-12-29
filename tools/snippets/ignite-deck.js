@@ -132,6 +132,8 @@
     var inner = sec.querySelector(':scope > [data-parallax-inner]');
     if (!inner) return;
     inner.style.zoom = 1; sec.classList.remove('ig-scroll');
+    // a tab that is meant to scroll (the booklet's project manual) reads at full width
+    if (sec.hasAttribute('data-ig-scroll')) { sec.classList.add('ig-scroll'); return; }
     var cs = getComputedStyle(sec), avail = sec.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), f = 1;
     for (var n = 0; n < 6; n++) {
       var h = inner.getBoundingClientRect().height;

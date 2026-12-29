@@ -35,6 +35,15 @@
     '@keyframes bk-stack-in{from{opacity:0;transform:translate3d(60px,0,0) scale(.92)}to{opacity:1;transform:none}}',
     '@media (max-width:760px){[data-bk-split]{grid-template-columns:1fr}[data-bk-stack] img{height:auto;width:min(78vw,320px)}}',
     '@media (prefers-reduced-motion:reduce){[data-bk-stack],html.ig-deck main[data-ig-deck]>section.ig-on [data-bk-stack] img{animation:none}}',
+    // the Deliverables tab: a photo across the top of each box
+    'html [data-bk-photo-box] [data-bk-pic]{display:block !important;margin:calc(clamp(20px,2.4vw,30px) * -1) calc(clamp(20px,2.4vw,30px) * -1) 0;overflow:hidden;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}',
+    '[data-bk-photo-box] [data-bk-pic] img{display:block;width:100%;height:auto;aspect-ratio:2.2;object-fit:cover;transition:transform 700ms cubic-bezier(.22,1,.36,1)}',
+    '[data-bk-photo-box]:hover [data-bk-pic] img{transform:scale(1.07)}',
+    '.zx-x [data-bk-pic] img{display:block;width:min(560px,80vw);height:auto;border-radius:18px}',
+    'html.ig-deck section#deliverables [data-ig-head]{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:16px}',
+    'html.ig-deck section#deliverables [data-ig-bold]{font-size:clamp(36px,7vh,72px) !important}html.ig-deck section#deliverables [data-ig-thin]{font-size:clamp(22px,3.8vh,40px)}',
+    'html.ig-deck section#deliverables [data-parallax-inner]{gap:clamp(12px,2vh,22px) !important}',
+    '@media (max-width:760px){section#deliverables [data-bk-grid]{grid-template-columns:1fr !important}}',
     // the roadmap: a ring of cards seen from the front, turning step by step, with floor reflections
     '[data-bk-ring]{position:relative;width:100vw;max-width:100vw;height:var(--sh);perspective:1500px;perspective-origin:50% 24%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;--ch:clamp(230px,38vh,390px);--cw:calc(var(--ch) * .73);--sh:calc(var(--ch) * 1.56)}',
     '[data-bk-ring].bk-drag{cursor:grabbing}',

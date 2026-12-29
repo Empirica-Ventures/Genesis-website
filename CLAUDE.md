@@ -22,7 +22,8 @@ Home `/` index.html · About `/about` · Why PBL `/approach` · Program
 `/program` · Projects `/projects` · Sample Project `/projects/sample`
 (projects/sample.html) · Partners `/partners` · FAQ `/faq` · Contact
 `/contact` · Thank You `/thank-you` · Privacy `/privacy` · Home Project Series
-`/home-project-series` and the internal Genesis Ignite page `/genesis-ignite` (design sources in `tools/pages/`).
+`/home-project-series` and the internal pages Genesis Ignite `/genesis-ignite` and the sales booklet
+`/genesis-booklet` (design sources in `tools/pages/`).
 
 The handoff is sometimes split into several zips (Part 1 has the pages, later
 parts only images). Unzip every part into the same empty folder so the
@@ -210,6 +211,17 @@ time in the centre inside an animated ring that runs down, with Pause / Resume (
 (also Esc; it becomes a floating "Break mm:ss" pill that reopens it). At zero a warning screen takes over
 (vibrant coral red, hazard stripes, a bobbing warning sign, "Teachers, you're being late!", "Please join us back.",
 and a "Late by +mm:ss" count); "We're back" closes it and moves on to Section 05, "Another 15 minutes" restarts.
+
+Internal sales booklet: `/genesis-booklet` (`genesis-booklet.html`) is The Genesis Program sales booklet as a slide
+deck, built from our design source `tools/pages/Genesis Booklet.dc.html` (rebuild alone with
+`python3 -I tools/build-from-design.py --page "Genesis Booklet"`). Internal like Genesis Ignite: `noindex`, not linked,
+no nav or footer (anyone with the link can open it). It reuses the Ignite deck and zoom boxes (same background
+animation). One tab per subject, in the order the owner asked for: cover, the booklet's three content pages (Gap,
+Solution, real PBL, Who We Are, Program, Why it works, Outcomes, Why Genesis, Team), then its roadmap pages
+(Deliverables, Assessment, Roadmap), then The Formula **project manual as it is** (page images; a click opens a page in
+a window, ← → step, Esc / click outside close), then the back cover. The team tab uses the Home page's poster cards
+(`team-cards.js`), and `tools/snippets/booklet.js` replays their entrance on every visit. Muhammad Saqib is left out.
+Images are in `assets/images/genesis-booklet/` (outside `assets/img/`).
 
 The Home page's school-logo strip gets hover cards from
 `tools/snippets/school-cards.js` (added by `patch_page('Home')` via

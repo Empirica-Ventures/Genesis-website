@@ -13,6 +13,18 @@
     '[data-bk-team]{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:min(100%,calc((100vh - 252px) * 1.5 + 48px));min-width:min(100%,640px);margin:0 auto}',
     'html.ig-deck [data-bk-team] [data-ges-tc]{width:calc((100% - 48px) / 4)}',
     '@media (max-width:760px){[data-bk-team]{gap:10px;width:100%;min-width:0}html.ig-deck [data-bk-team] [data-ges-tc]{width:calc((100% - 10px) / 2)}[data-bk-team] [data-tc-cred]{display:none}}',
+    // the cover: a collage of photo prints down the right side, running off the top, bottom and right edges
+    'section#top{--colw:max(49vw, 80vh)}',
+    '[data-bk-collage]{position:absolute;top:0;bottom:0;right:0;width:var(--colw);pointer-events:none;z-index:0}',
+    '.bk-board{position:absolute;right:-1.5%;top:50%;width:101.5%;aspect-ratio:4 / 5;transform:translateY(-50%)}',
+    '.bk-print{position:absolute;margin:0;box-sizing:border-box;padding:1% 1% 2.6%;background:#F6F5F1;box-shadow:0 14px 30px -10px rgba(10,40,38,.45),0 2px 5px rgba(10,40,38,.18);transform:rotate(var(--r))}',
+    '.bk-print img{display:block;width:100%;height:auto}',
+    'html.ig-deck main[data-ig-deck]>section#top.ig-on .bk-print{animation:bk-drop 900ms cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--n) * 55ms + 120ms)}',
+    '@keyframes bk-drop{from{opacity:0;transform:translate3d(0,-40px,0) rotate(calc(var(--r) * 3)) scale(1.14)}to{opacity:1;transform:rotate(var(--r))}}',
+    'html.ig-deck main[data-ig-deck]>section#top{padding-right:calc(var(--colw) + 12px) !important}',
+    '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{padding-right:clamp(20px,4vw,48px) !important;overflow-y:auto !important;justify-content:flex-start !important}section#top{--colw:100vw}',
+    '  [data-bk-collage]{position:relative;top:auto;bottom:auto;right:auto;flex:none;height:118vw;width:100vw;margin:26px 0 0 calc(-1 * clamp(20px,4vw,48px));overflow:hidden}}',
+    '@media (prefers-reduced-motion:reduce){html.ig-deck main[data-ig-deck]>section#top.ig-on .bk-print{animation:none}}',
     // the roadmap: a ring of cards seen from the front, turning step by step, with floor reflections
     '[data-bk-ring]{position:relative;width:100vw;max-width:100vw;height:var(--sh);perspective:1500px;perspective-origin:50% 24%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;--ch:clamp(230px,38vh,390px);--cw:calc(var(--ch) * .73);--sh:calc(var(--ch) * 1.56)}',
     '[data-bk-ring].bk-drag{cursor:grabbing}',

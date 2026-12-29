@@ -25,6 +25,16 @@
     '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{padding-right:clamp(20px,4vw,48px) !important;overflow-y:auto !important;justify-content:flex-start !important}section#top{--colw:100vw}',
     '  [data-bk-collage]{position:relative;top:auto;bottom:auto;right:auto;flex:none;height:118vw;width:100vw;margin:26px 0 0 calc(-1 * clamp(20px,4vw,48px));overflow:hidden}}',
     '@media (prefers-reduced-motion:reduce){html.ig-deck main[data-ig-deck]>section#top.ig-on .bk-print{animation:none}}',
+    // the Solution tab: text beside the floating stack of manuals
+    '[data-bk-split]{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}',
+    '[data-bk-col]{display:flex;flex-direction:column;gap:clamp(20px,3vh,32px);min-width:0}',
+    '[data-bk-stack]{justify-self:center;min-width:0;animation:bk-float 7s cubic-bezier(.45,0,.55,1) infinite}',
+    '[data-bk-stack] img{display:block;width:auto;max-width:100%;height:min(72vh,640px);object-fit:contain;filter:drop-shadow(0 30px 28px rgba(0,0,0,.22))}',
+    '@keyframes bk-float{0%,100%{transform:translate3d(0,8px,0) rotate(-1deg)}50%{transform:translate3d(0,-12px,0) rotate(.6deg)}}',
+    'html.ig-deck main[data-ig-deck]>section.ig-on [data-bk-stack] img{animation:bk-stack-in 1000ms cubic-bezier(.22,1,.36,1) both .15s}',
+    '@keyframes bk-stack-in{from{opacity:0;transform:translate3d(60px,0,0) scale(.92)}to{opacity:1;transform:none}}',
+    '@media (max-width:760px){[data-bk-split]{grid-template-columns:1fr}[data-bk-stack] img{height:auto;width:min(78vw,320px)}}',
+    '@media (prefers-reduced-motion:reduce){[data-bk-stack],html.ig-deck main[data-ig-deck]>section.ig-on [data-bk-stack] img{animation:none}}',
     // the roadmap: a ring of cards seen from the front, turning step by step, with floor reflections
     '[data-bk-ring]{position:relative;width:100vw;max-width:100vw;height:var(--sh);perspective:1500px;perspective-origin:50% 24%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;--ch:clamp(230px,38vh,390px);--cw:calc(var(--ch) * .73);--sh:calc(var(--ch) * 1.56)}',
     '[data-bk-ring].bk-drag{cursor:grabbing}',

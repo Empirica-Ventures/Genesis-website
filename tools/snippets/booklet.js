@@ -13,6 +13,29 @@
     '[data-bk-team]{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:min(100%,calc((100vh - 252px) * 1.5 + 48px));min-width:min(100%,640px);margin:0 auto}',
     'html.ig-deck [data-bk-team] [data-ges-tc]{width:calc((100% - 48px) / 4)}',
     '@media (max-width:760px){[data-bk-team]{gap:10px;width:100%;min-width:0}html.ig-deck [data-bk-team] [data-ges-tc]{width:calc((100% - 10px) / 2)}[data-bk-team] [data-tc-cred]{display:none}}',
+    // the roadmap: a ring of cards seen from the front, turning step by step, with floor reflections
+    '[data-bk-ring]{position:relative;width:100vw;max-width:100vw;height:var(--sh);perspective:1500px;perspective-origin:50% 24%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;--ch:clamp(230px,38vh,390px);--cw:calc(var(--ch) * .73);--sh:calc(var(--ch) * 1.56)}',
+    '[data-bk-ring].bk-drag{cursor:grabbing}',
+    '.bk-spin{position:absolute;left:50%;top:calc(var(--ch) * .12);width:var(--cw);height:var(--ch);margin-left:calc(var(--cw) / -2);transform-style:preserve-3d;transition:transform 1100ms cubic-bezier(.65,0,.25,1)}',
+    '.bk-drag .bk-spin{transition:none}',
+    '.bk-item{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(calc(var(--i) * 360deg / 7)) translateZ(calc(var(--cw) * 1.75))}',
+    '.bk-face,.bk-rear,.bk-mirror{position:absolute;inset:0;box-sizing:border-box;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden}',
+    '.bk-face,.bk-mirror{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px;padding:calc(var(--ch) * .07);text-align:left;color:#FFFFFF;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 92%,#FFFFFF) 0%,color-mix(in srgb,var(--c) 70%,#062C2A) 46%,#062C2A 100%);border:2px solid rgba(255,255,255,.6)}',
+    '.bk-face{cursor:pointer;box-shadow:0 0 28px 2px rgba(190,245,255,.34),inset 0 1px 0 rgba(255,255,255,.5);transition:box-shadow 600ms ease,filter 600ms ease}',
+    '.bk-face:focus-visible{outline:3px solid #FFFFFF;outline-offset:4px}',
+    '.bk-item.bk-front .bk-face{box-shadow:0 0 48px 8px rgba(190,245,255,.55),inset 0 1px 0 rgba(255,255,255,.6)}',
+    '.bk-item:not(.bk-front) .bk-face{filter:brightness(.62)}',
+    '.bk-n{font-size:calc(var(--ch) * .2);font-weight:900;line-height:.9;letter-spacing:-.04em;margin-bottom:auto}',
+    '.bk-face strong,.bk-mirror strong{font-size:calc(var(--ch) * .074);font-weight:900;line-height:1.12;letter-spacing:-.01em}',
+    '.bk-d{font-size:max(13px,calc(var(--ch) * .044));line-height:1.45;color:rgba(255,255,255,.92)}',
+    '.bk-rear{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;transform:rotateY(180deg);background:linear-gradient(165deg,#0E4F4C,#062C2A);border:2px solid rgba(255,255,255,.22);color:rgba(255,255,255,.5);font-size:calc(var(--ch) * .16);font-weight:900;box-shadow:0 0 22px rgba(190,245,255,.2)}',
+    '.bk-rear b{font-size:calc(var(--ch) * .062);line-height:1.2}',
+    '.bk-mirror{transform:translateY(calc(100% + 10px)) scaleY(-1);opacity:.3;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 72%,#000 100%);mask-image:linear-gradient(to bottom,transparent 72%,#000 100%)}',
+    '[data-bk-dots]{display:flex;gap:10px}',
+    '[data-bk-dots] button{all:unset;cursor:pointer;width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.35);transition:width 350ms ease,background-color 350ms ease}',
+    '[data-bk-dots] button[aria-current="true"]{width:30px;background:' + B + '}[data-bk-dots] button:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}',
+    '@media (max-width:760px){[data-bk-ring]{--ch:330px}}',
+    '@media (prefers-reduced-motion:reduce){.bk-spin{transition:none}}',
     // the project manual: its pages as they are, one under another, as wide as the screen
     'html.ig-deck main[data-ig-deck]>section[data-ig-scroll]{padding:14px clamp(8px,1.6vw,28px) 90px !important}',
     'html.ig-deck main[data-ig-deck]>section[data-ig-scroll]>[data-bk-scroll]{gap:14px !important}',
@@ -56,6 +79,64 @@
   }
   new MutationObserver(function () { find(); }).observe(document.documentElement, { childList: true, subtree: true });
   find();
+
+  // ---- the roadmap ring: turns one step every few seconds while its tab is shown; a drag or swipe spins it, a click
+  // on a card or a dot brings that step to the front, and it waits while the mouse is over the ring ----
+  var N = 7, STEP = 360 / N, turn = 0, ringOn = false, hover = false, drag = null, tickT = null, moved = false;
+  function ring() { return document.querySelector('[data-bk-ring]'); }
+  function front() { return ((turn % N) + N) % N; }
+  function paint(angle) {
+    var r = ring(); if (!r) return;
+    var spin = r.querySelector('.bk-spin'), cw = spin.offsetWidth;
+    spin.style.transform = 'translateZ(' + (-cw * 1.75) + 'px) rotateX(-9deg) rotateY(' + (angle == null ? -turn * STEP : angle) + 'deg)';
+    var f = angle == null ? front() : ((Math.round(-angle / STEP) % N) + N) % N;
+    Array.prototype.forEach.call(r.querySelectorAll('.bk-item'), function (it, i) { it.classList.toggle('bk-front', i === f); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bk-dot]'), function (d, i) { d.setAttribute('aria-current', String(i === f)); });
+  }
+  function schedule() {
+    clearTimeout(tickT);
+    if (still || !ringOn || hover || drag) return;
+    tickT = setTimeout(function () { turn++; paint(); schedule(); }, 3000);
+  }
+  // show step i, turning the short way round
+  function goTo(i) { var d = ((i - front()) % N + N) % N; if (d > N / 2) d -= N; turn += d; paint(); schedule(); }
+  function watchRing() {
+    var r = ring(); if (!r || r.__bk) return;
+    r.__bk = true;
+    var sec = r.closest('section');
+    function check() {
+      var on = sec.classList.contains('ig-on');
+      if (on === ringOn) return;
+      ringOn = on;
+      // every visit starts from step 1, with a short spin in
+      if (on) { turn = 0; if (!still) { r.classList.add('bk-drag'); paint(110); void r.offsetWidth; r.classList.remove('bk-drag'); } paint(); }
+      schedule();
+    }
+    new MutationObserver(check).observe(sec, { attributes: true, attributeFilter: ['class'] });
+    r.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { hover = true; schedule(); } });
+    r.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; schedule(); } });
+    r.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, a: -turn * STEP, now: -turn * STEP }; moved = false; schedule(); });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) < 6) return;
+      moved = true; r.classList.add('bk-drag'); drag.now = drag.a + dx * 0.28; paint(drag.now);
+    });
+    function drop() {
+      if (!drag) return;
+      var a = drag.now; drag = null; r.classList.remove('bk-drag');
+      if (moved) turn = Math.round(-a / STEP);
+      paint(); schedule();
+    }
+    window.addEventListener('pointerup', drop); window.addEventListener('pointercancel', drop);
+    r.addEventListener('click', function (e) { var it = e.target.closest('.bk-item'); if (it && !moved) goTo(+it.getAttribute('data-bk-item')); });
+    r.addEventListener('keydown', function (e) { var it = e.target.closest('.bk-item'); if (it && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); goTo(+it.getAttribute('data-bk-item')); } });
+    window.addEventListener('resize', function () { paint(); });
+    paint(); check();
+  }
+  document.addEventListener('click', function (e) { var d = e.target.closest && e.target.closest('[data-bk-dot]'); if (d) goTo(+d.getAttribute('data-bk-dot')); });
+  new MutationObserver(function () { watchRing(); }).observe(document.documentElement, { childList: true, subtree: true });
+  watchRing();
 
   // ---- the manual tab scrolls: up / down (and a presenter's Page keys) move through it; a Page key at either end
   // moves on to the next tab, as on the other tabs. Left / right stay the deck's.

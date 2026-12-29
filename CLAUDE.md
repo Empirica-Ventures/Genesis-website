@@ -217,9 +217,10 @@ deck, built from our design source `tools/pages/Genesis Booklet.dc.html` (rebuil
 `python3 -I tools/build-from-design.py --page "Genesis Booklet"`). Internal like Genesis Ignite: `noindex`, not linked,
 no nav or footer (anyone with the link can open it). It reuses the Ignite deck and zoom boxes (same background
 animation). One tab per subject, in the order the owner asked for: cover, the booklet's three content pages (Gap,
-Solution, real PBL, Who We Are, Program, Why it works, Outcomes, Why Genesis, Team), then its roadmap pages
-(Deliverables, Assessment, Roadmap), then The Formula **project manual as it is** (page images; a click opens a page in
-a window, ← → step, Esc / click outside close), then the back cover. The team tab uses the Home page's poster cards
+Solution, real PBL, Who We Are, Program, Why it works, Outcomes, Why Genesis, Team), then The Formula **project manual
+as it is** (the owner asked for a wide vertical scroll: page images one under another, `data-ig-scroll`; up / down and
+Page keys scroll it, Page at either end and left / right change tabs), then Deliverables, Assessment and Roadmap (after
+the project, the owner's order), then the back cover. The team tab uses the Home page's poster cards
 (`team-cards.js`), and `tools/snippets/booklet.js` replays their entrance on every visit. Muhammad Saqib is left out.
 Images are in `assets/images/genesis-booklet/` (outside `assets/img/`).
 

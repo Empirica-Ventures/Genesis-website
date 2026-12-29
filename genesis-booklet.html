@@ -797,7 +797,7 @@
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 
-  var main = null, panels = [], cur = -1, ctl = null, glowT = null, busy = [], hold = 0;
+  var main = null, panels = [], cur = -1, ctl = null, glowT = null, busy = [];
 
   function title(sec) { return sec.getAttribute('data-ig-title') || sec.getAttribute('data-screen-label') || ''; }
 
@@ -860,7 +860,7 @@
     var items = sec.querySelectorAll('[data-ig-pill], [data-ig-head] > span, [data-ig-rise], [data-parallax-inner] > div > h1, [data-parallax-inner] h3:not([data-zoom] h3), [data-parallax-inner] p:not([data-zoom] p)');
     Array.prototype.forEach.call(items, function (el, n) {
       if (el.closest('[data-zoom], [data-ig-wt]')) return;
-      el.animate([{ opacity: 0, transform: 'translate3d(0,28px,0)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: hold + 120 + Math.min(n, 10) * 70, easing: OUT, fill: 'backwards' });
+      el.animate([{ opacity: 0, transform: 'translate3d(0,28px,0)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 120 + Math.min(n, 10) * 70, easing: OUT, fill: 'backwards' });
     });
   }
 
@@ -873,16 +873,7 @@
     next.classList.add('ig-on'); next.classList.remove('ig-off');
     next.scrollTop = 0;
     if (prev) { prev.classList.remove('ig-on'); prev.classList.add('ig-off'); }
-    // a page can bring its own slide change (the booklet's torn-paper one); it says how long the new tab stays covered
-    var custom = !instant && !reduce && prev && window.__gesDeckTransition;
-    hold = 0;
-    if (custom) {
-      var made = custom(prev, next, dir || 1, title(next));
-      hold = made.hold;
-      busy = busy.concat(made.animations);
-      var over = prev;
-      made.animations[0].onfinish = made.animations[0].oncancel = function () { if (over !== panels[cur]) over.classList.remove('ig-off'); };
-    } else if (!instant && !reduce && prev) {
+    if (!instant && !reduce && prev) {
       var d = dir || 1;
       // transform and opacity only (no blur filter), so the slide stays on the GPU and doesn't stutter
       next.classList.add('ig-moving'); prev.classList.add('ig-moving');
@@ -1294,7 +1285,7 @@
     '.bk-board{position:absolute;right:-1.5%;top:50%;width:101.5%;aspect-ratio:4 / 5;transform:translateY(-50%)}',
     '.bk-print{position:absolute;margin:0;box-sizing:border-box;padding:1% 1% 2.6%;background:#F6F5F1;box-shadow:0 14px 30px -10px rgba(10,40,38,.45),0 2px 5px rgba(10,40,38,.18);transform:rotate(var(--r))}',
     '.bk-print img{display:block;width:100%;height:auto}',
-    'html.ig-deck main[data-ig-deck]>section#top.ig-on .bk-print{animation:bk-drop 900ms cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--n) * 55ms + 640ms)}',
+    'html.ig-deck main[data-ig-deck]>section#top.ig-on .bk-print{animation:bk-drop 900ms cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--n) * 55ms + 120ms)}',
     '@keyframes bk-drop{from{opacity:0;transform:translate3d(0,-40px,0) rotate(calc(var(--r) * 3)) scale(1.14)}to{opacity:1;transform:rotate(var(--r))}}',
     'html.ig-deck main[data-ig-deck]>section#top{padding-right:calc(var(--colw) + 12px) !important}',
     '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{padding-right:clamp(20px,4vw,48px) !important;overflow-y:auto !important;justify-content:flex-start !important}section#top{--colw:100vw}',
@@ -1306,21 +1297,10 @@
     '[data-bk-stack]{justify-self:center;min-width:0;animation:bk-float 7s cubic-bezier(.45,0,.55,1) infinite}',
     '[data-bk-stack] img{display:block;width:auto;max-width:100%;height:min(72vh,640px);object-fit:contain;filter:drop-shadow(0 30px 28px rgba(0,0,0,.22))}',
     '@keyframes bk-float{0%,100%{transform:translate3d(0,8px,0) rotate(-1deg)}50%{transform:translate3d(0,-12px,0) rotate(.6deg)}}',
-    'html.ig-deck main[data-ig-deck]>section.ig-on [data-bk-stack] img{animation:bk-stack-in 1000ms cubic-bezier(.22,1,.36,1) both .65s}',
+    'html.ig-deck main[data-ig-deck]>section.ig-on [data-bk-stack] img{animation:bk-stack-in 1000ms cubic-bezier(.22,1,.36,1) both .15s}',
     '@keyframes bk-stack-in{from{opacity:0;transform:translate3d(60px,0,0) scale(.92)}to{opacity:1;transform:none}}',
     '@media (max-width:760px){[data-bk-split]{grid-template-columns:1fr}[data-bk-stack] img{height:auto;width:min(78vw,320px)}}',
     '@media (prefers-reduced-motion:reduce){[data-bk-stack],html.ig-deck main[data-ig-deck]>section.ig-on [data-bk-stack] img{animation:none}}',
-    // slide changes, in the style of a Vox explainer: torn paper sheets sweep across in stop-motion steps with the next
-    // tab's name on the last one, then a marker stripe draws behind the headline
-    '.bk-vox{position:fixed;inset:0;z-index:1900;overflow:hidden;pointer-events:none;font-family:var(--font-sans,Lato,sans-serif)}',
-    '.bk-sheet-p{position:absolute;top:-2%;left:0;width:140vw;height:104%;display:flex;align-items:center;justify-content:center;will-change:transform}',
-    '.bk-sheet-p::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'180\' height=\'180\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'.85\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E");opacity:.16;mix-blend-mode:overlay}',
-    '.bk-label{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px;max-width:80vw;text-align:center}',
-    '.bk-label b{display:inline-block;padding:.08em .32em .14em;background:#FFFFFF;color:#062C2A;font-size:clamp(34px,6.4vw,104px);font-weight:900;line-height:1.02;letter-spacing:-.03em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:10px 12px 0 rgba(0,0,0,.22)}',
-    '.bk-label i{display:block;width:clamp(90px,12vw,180px);height:12px;background:#F16356;transform:rotate(1.5deg)}',
-    'html.ig-deck main[data-ig-deck]>section.ig-on [data-ig-head] [data-ig-bold]{display:block;width:fit-content;max-width:100%;white-space:normal !important;color:#FFFFFF !important;padding:0 .16em .06em;background:linear-gradient(' + B + ',' + B + ') left center / 100% 100% no-repeat;transform:rotate(-1deg);animation:bk-mark .5s steps(7,end) both;animation-delay:var(--mark,.1s)}',
-    '@keyframes bk-mark{from{background-size:0% 100%;color:transparent}30%{color:#FFFFFF}to{background-size:100% 100%}}',
-    '@media (prefers-reduced-motion:reduce){html.ig-deck main[data-ig-deck]>section.ig-on [data-ig-head] [data-ig-bold]{animation:none}}',
     // the roadmap: a ring of cards seen from the front, turning step by step, with floor reflections
     '[data-bk-ring]{position:relative;width:100vw;max-width:100vw;height:var(--sh);perspective:1500px;perspective-origin:50% 24%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;--ch:clamp(230px,38vh,390px);--cw:calc(var(--ch) * .73);--sh:calc(var(--ch) * 1.56)}',
     '[data-bk-ring].bk-drag{cursor:grabbing}',
@@ -1353,47 +1333,6 @@
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---- slide changes ----
-  var sheets = null;
-  // a torn left and right edge, new every time
-  function torn() {
-    var pts = [], n = 22, i;
-    for (i = 0; i <= n; i++) pts.push((1.6 + Math.random() * 2.2 * (i % 2 ? 1 : .3)).toFixed(2) + '% ' + (i / n * 100).toFixed(2) + '%');
-    for (i = n; i >= 0; i--) pts.push((98.4 - Math.random() * 2.2 * (i % 2 ? 1 : .3)).toFixed(2) + '% ' + (i / n * 100).toFixed(2) + '%');
-    return 'polygon(' + pts.join(',') + ')';
-  }
-  window.__gesDeckTransition = function (prev, next, dir, name) {
-    if (sheets) sheets.remove();
-    var box = document.createElement('div'); box.className = 'bk-vox'; box.setAttribute('aria-hidden', 'true'); sheets = box;
-    var D = 1000, list = [], from = dir > 0 ? '100vw' : '-140vw', to = dir > 0 ? '-140vw' : '100vw';
-    [['#F16356', 0], ['#3BC0D5', 70], ['#0F6B66', 140]].forEach(function (c, i) {
-      var s = document.createElement('div'); s.className = 'bk-sheet-p'; s.style.background = c[0]; s.style.clipPath = torn();
-      if (i === 2) { s.innerHTML = '<div class="bk-label"><b></b><i></i></div>'; s.querySelector('b').textContent = name; }
-      box.appendChild(s);
-      list.push({ el: s, delay: c[1] });
-    });
-    document.body.appendChild(box);
-    var anims = list.map(function (l) {
-      return l.el.animate([
-        { transform: 'translate3d(' + from + ',0,0) rotate(' + (dir * 1.4) + 'deg)', easing: 'steps(8, end)' },
-        { transform: 'translate3d(-20vw,0,0) rotate(0deg)', offset: .4 },
-        { transform: 'translate3d(-20vw,0,0) rotate(-.3deg)', offset: .62, easing: 'steps(8, end)' },
-        { transform: 'translate3d(' + to + ',0,0) rotate(' + (-dir * 1.4) + 'deg)' }
-      ], { duration: D, delay: l.delay, fill: 'both' });
-    });
-    // the swap happens behind the last sheet, then the new tab settles like a sheet being put down
-    var swap = 140 + D * .5;
-    var a = next.animate([{ opacity: 0 }, { opacity: 0, offset: .999 }, { opacity: 1 }], { duration: swap, fill: 'backwards' });
-    var b = next.animate([{ transform: 'scale(1.06) rotate(' + (dir * .8) + 'deg)' }, { transform: 'none' }], { duration: 420, delay: swap, easing: 'steps(6, end)', fill: 'backwards' });
-    var last = anims[anims.length - 1];
-    var label = box.querySelector('.bk-label');
-    label.animate([{ transform: 'scale(1.25)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], { duration: 260, delay: 380, easing: 'steps(4, end)', fill: 'backwards' });
-    var done = function () { box.remove(); if (sheets === box) sheets = null; };
-    last.finished.then(done, done);
-    next.style.setProperty('--mark', (swap + 220) + 'ms');
-    return { hold: swap, animations: [a, b].concat(anims) };
-  };
-
   // ---- team: replay the entrance on every visit ----
   var sec = null, shown = false, timers = [];
   function cards() { return Array.prototype.slice.call(sec.querySelectorAll('[data-bk-card]')); }
@@ -1408,7 +1347,7 @@
       c.removeAttribute('data-tc-done'); c.setAttribute('data-tc-in', '0');
       c.style.setProperty('--tcd', ((i % 4) * 140 + Math.floor(i / 4) * 260) + 'ms');
       if (on) {
-        timers.push(setTimeout(function () { c.setAttribute('data-tc-in', '1'); }, 700));
+        timers.push(setTimeout(function () { c.setAttribute('data-tc-in', '1'); }, 250));
         timers.push(setTimeout(function () { c.setAttribute('data-tc-done', ''); }, 3200));
       }
     });

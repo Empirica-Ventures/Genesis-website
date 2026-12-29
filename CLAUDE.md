@@ -229,7 +229,7 @@ page defines it (Genesis Ignite keeps its slide); without a graphics chip the bl
 `project-manual-stack`) floating on the right of the text (the owner asked for it). The cover has no single photo: a **collage of instant-photo prints** (the owner's reference) covers the right side from
 top to bottom, mixing certificate-day, training and home-project photos from the site (`[data-bk-collage]`; copies in
 `assets/images/genesis-booklet/collage/`, cropped only, never altered; `training-04` is not used).
-Images are in `assets/images/genesis-booklet/` (outside `assets/img/`).
+Images are in `assets/images/genesis-booklet/` (outside `assets/img/`). The student's book is called the **Project Manual** here, not "Student Booklet" (the owner's wording, though their PDF says Booklet).
 
 The Home page's school-logo strip gets hover cards from
 `tools/snippets/school-cards.js` (added by `patch_page('Home')` via

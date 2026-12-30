@@ -22,8 +22,8 @@ Home `/` index.html · About `/about` · Why PBL `/approach` · Program
 `/program` · Projects `/projects` · Sample Project `/projects/sample`
 (projects/sample.html) · Partners `/partners` · FAQ `/faq` · Contact
 `/contact` · Thank You `/thank-you` · Privacy `/privacy` · Home Project Series
-`/home-project-series` and the internal pages Genesis Ignite `/genesis-ignite` and the sales booklet
-`/genesis-booklet` (design sources in `tools/pages/`).
+`/home-project-series` and the internal pages Genesis Ignite `/genesis-ignite`, the sales booklet
+`/genesis-booklet` and the Grade 4 projects `/genesis-grade-4` (design sources in `tools/pages/`).
 
 The handoff is sometimes split into several zips (Part 1 has the pages, later
 parts only images). Unzip every part into the same empty folder so the
@@ -230,6 +230,13 @@ page defines it (Genesis Ignite keeps its slide); without a graphics chip the bl
 top to bottom, mixing certificate-day, training and home-project photos from the site (`[data-bk-collage]`; copies in
 `assets/images/genesis-booklet/collage/`, cropped only, never altered; `training-04` is not used).
 Each box on the Program Deliverables tab has a relevant photo (`deliver/*.webp`). Images are in `assets/images/genesis-booklet/` (outside `assets/img/`). The student's book is called the **Project Manual** here, not "Student Booklet" (the owner's wording, though their PDF says Booklet).
+
+Internal Grade 4 page: `/genesis-grade-4` (`genesis-grade-4.html`) is the Grade 4 PBL Projects Summary as a slide deck
+(cover with the six projects, then one tab per project: driving question, full summary, a box per subject), built from
+`tools/pages/Genesis Grade 4.dc.html` (`python3 -I tools/build-from-design.py --page "Genesis Grade 4"`). Internal like
+Genesis Ignite (`noindex`, not linked, no nav). The wording is the owner's PDF's, unchanged. The Urdu passages of
+Hamari Kahaniyan are **images cut from the PDF** (`assets/images/genesis-grade-4/urdu-*.webp`), because text extracted
+from it comes out scrambled; don't retype them.
 
 The Home page's school-logo strip gets hover cards from
 `tools/snippets/school-cards.js` (added by `patch_page('Home')` via

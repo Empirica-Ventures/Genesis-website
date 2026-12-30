@@ -23,7 +23,7 @@ Home `/` index.html · About `/about` · Why PBL `/approach` · Program
 (projects/sample.html) · Partners `/partners` · FAQ `/faq` · Contact
 `/contact` · Thank You `/thank-you` · Privacy `/privacy` · Home Project Series
 `/home-project-series` and the internal pages Genesis Ignite `/genesis-ignite`, the sales booklet
-`/genesis-booklet` and the Grade 4 projects `/genesis-grade-4` (design sources in `tools/pages/`).
+`/genesis-booklet` (design sources in `tools/pages/`). The internal Grade 4 page `/genesis-grade-4` is hand-written.
 
 The handoff is sometimes split into several zips (Part 1 has the pages, later
 parts only images). Unzip every part into the same empty folder so the
@@ -231,12 +231,15 @@ top to bottom, mixing certificate-day, training and home-project photos from the
 `assets/images/genesis-booklet/collage/`, cropped only, never altered; `training-04` is not used).
 Each box on the Program Deliverables tab has a relevant photo (`deliver/*.webp`). Images are in `assets/images/genesis-booklet/` (outside `assets/img/`). The student's book is called the **Project Manual** here, not "Student Booklet" (the owner's wording, though their PDF says Booklet).
 
-Internal Grade 4 page: `/genesis-grade-4` (`genesis-grade-4.html`) is the Grade 4 PBL Projects Summary as a slide deck
-(cover with the six projects, then one tab per project: driving question, full summary, a box per subject), built from
-`tools/pages/Genesis Grade 4.dc.html` (`python3 -I tools/build-from-design.py --page "Genesis Grade 4"`). Internal like
-Genesis Ignite (`noindex`, not linked, no nav). The wording is the owner's PDF's, unchanged. The Urdu passages of
-Hamari Kahaniyan are **images cut from the PDF** (`assets/images/genesis-grade-4/urdu-*.webp`), because text extracted
-from it comes out scrambled; don't retype them.
+Internal Grade 4 page: `/genesis-grade-4` (`genesis-grade-4.html`) is the Grade 4 PBL Projects Summary as a
+**hand-written scrolling page** (not built; edit the file directly), designed to the owner's reference: a rounded hero
+panel with "Projects are Structured and Composed by", a line on the production protocols, and Muhammad Adil's and
+Hasnain Murad's animated team cards (the Home page's `team-cards.js`, inlined: copy it again if the snippet changes);
+a feature row; the five production stages (from the About page) beside a photo; the six projects as cards, each
+opening a window (`<dialog>`: Esc, click outside, or the back arrow on touch) with the driving question, full summary
+and topics; and a subject strip. Internal (`noindex`, not linked). The project wording is the owner's PDF's,
+unchanged. The Urdu passages of Hamari Kahaniyan are **images cut from the PDF**
+(`assets/images/genesis-grade-4/urdu-*.webp`), because text extracted from it comes out scrambled; don't retype them.
 
 The Home page's school-logo strip gets hover cards from
 `tools/snippets/school-cards.js` (added by `patch_page('Home')` via

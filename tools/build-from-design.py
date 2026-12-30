@@ -49,8 +49,6 @@ ROUTES = {
     'Genesis Ignite': ('/genesis-ignite', 'genesis-ignite.html'),
     # internal: The Genesis Program sales booklet as a slide deck (noindex, not linked); source tools/pages/Genesis Booklet.dc.html
     'Genesis Booklet': ('/genesis-booklet', 'genesis-booklet.html'),
-    # internal: the Grade 4 PBL projects summary as a slide deck; source tools/pages/Genesis Grade 4.dc.html
-    'Genesis Grade 4': ('/genesis-grade-4', 'genesis-grade-4.html'),
     # not part of the handoff; the nav search still lists it -> vercel.json redirects /terms
     'Terms': ('/terms', None),
 }
@@ -547,7 +545,7 @@ NAV_SEARCH_HPS = ("['Home Project Series', 'Program', '/home-project-series', ''
 
 # internal pages (training material for the team and partner schools): no "Explore our programmes" button,
 # and their boxes zoom to full screen on click (tools/snippets/zoom-boxes.js)
-INTERNAL_PAGES = {'Genesis Ignite', 'Genesis Booklet', 'Genesis Grade 4'}
+INTERNAL_PAGES = {'Genesis Ignite', 'Genesis Booklet'}
 
 
 def patch_page(name, text, mmap):
@@ -565,8 +563,6 @@ def patch_page(name, text, mmap):
         text = add_head_script(text, 'ignite-deck.js', 'window.__gesIgniteDeck')
         text = add_head_script(text, 'team-cards.js', 'window.__gesTeamCards')
         text = add_head_script(text, 'booklet.js', 'window.__gesBooklet')
-    if name == 'Genesis Grade 4':
-        text = add_head_script(text, 'ignite-deck.js', 'window.__gesIgniteDeck')
     if name == 'Genesis Ignite':
         # every section is a full-screen tab (arrow keys / tab bar), plus the full-screen break timer
         text = add_head_script(text, 'ignite-deck.js', 'window.__gesIgniteDeck')

@@ -134,26 +134,27 @@ tab links to it.
 
 Internal training page: `/genesis-ignite` (`genesis-ignite.html`) is the Genesis Ignite teacher training session,
 one page reused for every school, built from the session's slide deck (28 slides; next session: Avicenna School,
-Karachi, 05 January 2027) with no image slots apart from the facilitator photos and QR codes. Design source: `tools/pages/Genesis Ignite.dc.html`. **Before each session** the
+Karachi, 05 January 2027) with no image slots apart from its two training photos and QR codes. Design source: `tools/pages/Genesis Ignite.dc.html`. **Before each session** the
 owner updates the school, date, day and facilitators in the `SESSION` block at the top of that file's
 `<script type="text/x-dc">` (date or day left as '' are hidden), then rebuilds the page alone with
 `python3 -I tools/build-from-design.py --page "Genesis Ignite"`. Keep the school name out of the URL and the page
 title. It is `noindex, nofollow`, not linked from the nav or the search, and in `INTERNAL_PAGES` in the build script,
 so it gets no "Explore our programmes" button. It has **no nav bar and no footer** (the owner asked for no nav).
-The look follows the owner's January 2027 references (digital-agency sites). **First slide** (`[data-igh]` in the design
-source): a dark teal rounded panel with the white logo, "Genesis **Ignite**" (the second word in a Pacific blue pill), the
-school, date (coral pill) and tags, a round spinning "Start the session" button, the facilitators, and a Pacific blue
-ticker of PBL words along the bottom. **No agenda boxes** on it (the owner removed them). The two facilitators are the
-Home page's team cut-outs (`assets/images/team-cards/team-card-<id>.webp`, `SESSION.photos`). The **other slides** are
-white, with the heading's big word in a Pacific blue pill, outlined section labels with a coral star, and boxes in deep
-teal (`data-glass="teal"/"solid"`) or pale with a corner notch (`"blue"`); these overrides are scoped to
-`[data-ig-deck]`, so the Genesis Booklet keeps its look. No on-page instructions ("click to open", key hints): the owner
-asked for none. Every arrow (the boxes' round buttons, the ← / → controls, the new-tab link) is the owner's arrow icon,
-`<i class="ges-arr">` (a CSS mask in `zoom-boxes.js`; it points left, `data-dir="r"` right, `"ur"` up-right). Apart from
-the facilitator photos and logo, the only images are the deck's two QR codes in `assets/images/genesis-ignite/` (outside
-`assets/img/`, which the build wipes): `qr-best-experience.png` (the "Best Experience" Padlet, in Section 01's Reflect
-box) and `qr-feedback.png` (the feedback form's me-qr link, in the Debrief box). Each shows small in its box and large
-beside the text when the box opens (`data-zoom-split`).
+The look follows the owner's reference (a digital-marketing landing page): a **charcoal page, a cream sheet per slide
+with a dark photo header, sage accents** and black feature cards. The theme and its **slide change** (the next sheet
+rises over the last, which shrinks back; `__gesDeckTransition`) are `tools/snippets/ignite-theme.js`, and the build then
+recolours the whole page from the deck's teal / Pacific blue to charcoal / sage (`ignite_recolor`, `IGNITE_COLOURS`;
+the shared snippets and the Genesis Booklet keep teal). So write new Ignite content in the usual teal / blue and it
+comes out in the theme. **First slide** (`[data-igx]`): a training photo of teachers at work with the logo, "Genesis
+Ignite", the school and a sage "Start the session" button, and a cream sheet with Today's topics (plain text, not
+links), the date and a black card naming the facilitators. **No facilitator photos** (the owner removed them) and no
+agenda boxes. The photos are `assets/images/genesis-ignite/hero.webp` and `band.webp` (the slide headers), from the
+training photos in `tools/extra-media/`. No on-page instructions ("click to open", key hints): the owner asked for
+none. Every arrow is the owner's arrow icon, `<i class="ges-arr">` (a CSS mask in `zoom-boxes.js`; it points left,
+`data-dir="r"` right, `"ur"` up-right). The other images are the deck's two QR codes in
+`assets/images/genesis-ignite/` (outside `assets/img/`, which the build wipes): `qr-best-experience.png` (the "Best
+Experience" Padlet, in Section 01's Reflect box) and `qr-feedback.png` (the feedback form's me-qr link, in the Debrief
+box). Each shows small in its box and large beside the text when the box opens (`data-zoom-split`).
 
 It is a **tab deck** (`tools/snippets/ignite-deck.js`, added by `patch_page('Genesis Ignite')`): each `<section>` of
 `main[data-ig-deck]` is one full screen, with **no bar at the top** (the owner asked for it to be removed), only ← / →

@@ -1466,8 +1466,7 @@
       { transform: 'translate3d(0,0,0)', clipPath: 'inset(0 0% round 0px)' }], { duration: 850, easing: EASE });
     var b = prev.animate([
       { transform: 'none', opacity: 1 },
-      { transform: 'translate3d(0,' + (-dir * 16) + '%,0) scale(.9)', opacity: 0.25 }], { duration: 850, easing: EASE, fill: 'forwards' });
-    setTimeout(function () { b.cancel(); }, 900);
+      { transform: 'translate3d(0,' + (-dir * 16) + '%,0) scale(.9)', opacity: 0.25 }], { duration: 850, easing: EASE });
     return [a, b];
   };
   var TEAL = '#0F6B66', BLUE = '#3BC0D5', CORAL = '#F16356', INK = '#0B2B29', BG = '#F4F5F5', GREY = '#4F6361';

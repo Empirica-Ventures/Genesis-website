@@ -612,6 +612,9 @@
     var rect = b.getBoundingClientRect();
     layer = document.createElement('div'); layer.className = 'zx-layer zx-live';
     layer.setAttribute('role', 'dialog'); layer.setAttribute('aria-modal', 'true'); layer.setAttribute('aria-labelledby', 'zx-title');
+    // which section the box is on, for pages that style the card by it
+    var from = b.closest('section');
+    if (from && from.id) layer.setAttribute('data-from', from.id);
     var veil = document.createElement('div'); veil.className = 'zx-veil';
     var card = document.createElement('div'); card.className = 'zx-card';
     card.innerHTML = '<div class="zx-tint"></div><div class="zx-glow"></div><div class="zx-glow zx-g2"></div>';

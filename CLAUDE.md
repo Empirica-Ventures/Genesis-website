@@ -145,7 +145,9 @@ The look is "exactly the reference's styling, in our colour theme" (the owner's 
 `__gesDeckTransition`). **Light slides** are off-white with white cards and solid stormy teal feature cards, Pacific
 blue pills and buttons, and large regular-weight headlines. **Teal slides** (`DARK`: objectives, components, prophetic
 pedagogy, skills in action) have the headline on the left and, on the right, the boxes as plain features under a
-four-part Pacific blue mark. **First slide** (`[data-igc]`): a
+four-part Pacific blue mark. **The window a box opens into** is restyled by the same file (flat off-white, teal for a
+teal slide's box via `data-from`; heading left, content in white cards; no dark glass, grid, glows or big outline
+lettering, which the Booklet keeps). **First slide** (`[data-igc]`): a
 centred headline "Genesis Ignite at <school>" and the date, then a partnership lockup (the Genesis logo × the school's logo, `SESSION.schoolLogo`, a file in
 `assets/images/genesis-ignite/`; change it with the school). The owner removed the button and cards.
 Slides are **moved with the keyboard** (the owner asked). At the owner's request there is no navigation bar on

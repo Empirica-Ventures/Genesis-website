@@ -1545,46 +1545,89 @@
     [data-flip-back] b { font-size:clamp(40px, 6.4vh, 72px); font-weight:900; line-height:1; letter-spacing:-0.02em; }
     [data-flip-k] { font-size:clamp(13px, 1.4vw, 16px); font-weight:900; letter-spacing:0.16em; opacity:0.9; }
     [data-flip-why] { font-size:clamp(19px, 2.2vw, 28px); font-weight:700; line-height:1.4; }
-    /* hero: text on the left, the session's facilitators on the right; a Pacific blue stroke arc in the top corner */
-    [data-ig-arc] { position:absolute; top:calc(min(30vw, 360px) / -2); right:calc(min(30vw, 360px) / -2); width:min(30vw, 360px); aspect-ratio:1; border-radius:50%; box-sizing:border-box; border:clamp(16px, 2vw, 28px) solid #3BC0D5; pointer-events:none; }
-    /* the facilitators: one transparent cut-out (Muhammad Adil in front, Hasnain behind) standing in the background on the right */
-    #top { --facw:min(50vw, calc(64vh * 1.459)); }
-    [data-ig-facbg] { position:absolute; right:clamp(0px, 1.5vw, 24px); bottom:0; z-index:0; width:var(--facw); aspect-ratio:1383 / 948; background-repeat:no-repeat; background-position:center bottom; background-size:contain; pointer-events:none; }
-    #top > [data-parallax-inner] { z-index:1; }
-    html.ig-deck main[data-ig-deck] > section#top:has([data-ig-facbg]) { padding-right:calc(var(--facw) + clamp(0px, 1.5vw, 24px)) !important; }
+    /* the first slide: a dark rounded panel, headline with a highlighted word, the two facilitators, a ticker */
+    html.ig-deck main[data-ig-deck] > section#top { padding:clamp(8px, 1.6vh, 16px) clamp(8px, 1.4vw, 18px) 86px !important; justify-content:stretch; }
+    [data-igh] { display:flex !important; flex-direction:column; gap:0 !important; height:calc(100vh - 86px - 2 * clamp(8px, 1.6vh, 16px)); min-height:420px; border-radius:clamp(20px, 2.4vw, 36px); overflow:hidden; color:#FFFFFF; background:radial-gradient(ellipse 60% 80% at 78% 60%, rgba(15,107,102,0.75), rgba(15,107,102,0) 70%), linear-gradient(150deg, #0A3533 0%, #06201E 60%, #041514 100%); position:relative; }
+    [data-igh-main] { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 0.9fr); }
+    [data-igh-text] { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:clamp(10px, 2vh, 24px); z-index:4; padding:clamp(14px, 2.6vh, 44px) 0 clamp(14px, 2.6vh, 44px) clamp(22px, 4vw, 60px); min-width:0; position:relative; z-index:2; }
+    [data-igh-top] { display:flex; flex-wrap:wrap; align-items:center; gap:18px; }
+    [data-igh-top] img { width:clamp(140px, 13vw, 190px); height:auto; }
+    [data-igh-tag] { padding:8px 16px; border-radius:999px; border:1px solid rgba(255,255,255,0.35); font-size:12px; font-weight:900; letter-spacing:0.08em; }
+    [data-igh] h1 { margin:0; font-size:clamp(52px, min(9vw, 13vh), 150px); font-weight:300; line-height:1.02; letter-spacing:-0.04em; color:#FFFFFF; }
+    [data-igh] h1 b { display:inline-block; font-weight:900; color:#06201E; background:#3BC0D5; border-radius:999px; padding:0 0.3em 0.07em; }
+    [data-igh-school] { margin:0; font-size:clamp(24px, min(3.4vw, 5.4vh), 46px); font-weight:900; line-height:1.15; color:#FFFFFF; }
+    [data-igh-pills] { display:flex; flex-wrap:wrap; gap:10px; }
+    [data-igh-pills] [data-igh-chip] { display:inline-flex; align-items:center; min-height:42px; padding:0 20px; border-radius:999px; border:1px solid rgba(255,255,255,0.35); font-size:15px; font-weight:700; }
+    [data-igh-pills] [data-igh-date] { background:#F16356; border-color:#F16356; font-weight:900; }
+    [data-igh-who] { display:flex; align-items:center; gap:18px; margin-top:clamp(0px, 1vh, 12px); }
+    [data-igh-who] p { margin:0; max-width:240px; font-size:14px; font-weight:700; line-height:1.5; color:rgba(255,255,255,0.82); }
+    [data-igh-go] { position:relative; flex:none; display:block; width:clamp(80px, 12vh, 118px); aspect-ratio:1; color:#06201E; }
+    [data-igh-go] svg { position:absolute; inset:0; width:100%; height:100%; animation:ig-spin 16s linear infinite; }
+    [data-igh-go] text { fill:#FFFFFF; font-size:10.5px; font-weight:900; letter-spacing:0.08em; }
+    [data-igh-go] > span { position:absolute; inset:27%; border-radius:50%; background:#3BC0D5; display:flex; align-items:center; justify-content:center; font-size:22px; transition:transform 350ms cubic-bezier(0.22, 1, 0.36, 1), background-color 250ms ease; }
+    [data-igh-go]:hover > span { transform:scale(1.14); background:#FFFFFF; }
+    [data-igh-people] { position:relative; z-index:1; min-width:0; min-height:0; }
+    [data-igh-disc] { position:absolute; left:50%; bottom:-22%; height:96%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%; background:linear-gradient(160deg, #3BC0D5, rgba(15,107,102,0.25) 70%); opacity:0.5; }
+    [data-igh-person] { position:absolute; bottom:0; display:block; height:min(94%, 40vw); aspect-ratio:3 / 4; background:center bottom / contain no-repeat; -webkit-mask-image:linear-gradient(to bottom, #000 82%, transparent 100%); mask-image:linear-gradient(to bottom, #000 82%, transparent 100%); }
+    [data-igh-person="adil"] { left:50%; transform:translateX(-86%); z-index:2; }
+    [data-igh-person="hasnain"] { left:50%; transform:translateX(-26%); z-index:1; height:min(91%, 38.7vw); }
+    [data-igh-ticker] { flex:none; overflow:hidden; background:#3BC0D5; color:#06201E; padding:clamp(9px, 1.6vh, 15px) 0; position:relative; z-index:3; }
+    [data-igh-ticker] > div { display:flex; width:max-content; align-items:center; gap:34px; padding-right:34px; white-space:nowrap; font-size:15px; font-weight:900; animation:igh-tick 34s linear infinite; }
+    [data-igh-ticker] i { font-style:normal; }
+    @keyframes igh-tick { to { transform:translate3d(-50%, 0, 0); } }
     @media (max-width: 760px) {
-      [data-ig-facbg] { position:relative; right:auto; flex:none; width:100%; margin-top:24px; }
-      html.ig-deck main[data-ig-deck] > section#top:has([data-ig-facbg]) { padding-right:clamp(20px, 4vw, 48px) !important; overflow-y:auto !important; justify-content:flex-start !important; }
+      html.ig-deck main[data-ig-deck] > section#top { overflow-y:auto !important; }
+      [data-igh] { height:auto; }
+      [data-igh-main] { grid-template-columns:1fr; }
+      [data-igh-text] { padding:24px 20px 10px; }
+      [data-igh-people] { height:330px; }
+      [data-igh-person="adil"] { height:94%; }
+      [data-igh-person="hasnain"] { height:91%; }
     }
-    @media (prefers-reduced-motion: reduce) { [data-ig-pill]::before, [data-ig-orb], [data-ig-ring], [data-flip-front] b { animation:none; } [data-flip-in] { transition:none; } }
+    /* the other slides, to match: the big word sits in a highlight pill, outlined section labels, deep-teal and pale
+       cards with a corner notch */
+    [data-ig-deck] > section:not(#top) [data-ig-bold] { display:block; width:fit-content; max-width:100%; color:#06201E !important; background:#3BC0D5; border-radius:0.56em; padding:0.02em 0.28em 0.1em; margin:0.04em 0; line-height:0.96 !important; }
+    [data-ig-deck] [data-ig-pill] { color:#0F6B66; background:#FFFFFF; border:1px solid rgba(15,107,102,0.35); box-shadow:none; }
+    [data-ig-deck] [data-ig-pill]::before { content:"✦"; width:auto; height:auto; background:none; box-shadow:none; color:#F16356; font-size:15px; line-height:1; }
+    html [data-ig-deck] [data-glass="solid"], html [data-ig-deck] [data-glass="teal"] { background-color:#0A2725; background-image:linear-gradient(150deg, rgba(59,192,213,0.16) 0%, rgba(59,192,213,0) 55%); border:1px solid rgba(59,192,213,0.28); box-shadow:0 24px 44px -28px rgba(4,21,20,0.9); }
+    html [data-ig-deck] [data-glass="solid"]:hover, html [data-ig-deck] [data-glass="teal"]:hover { background-color:#0F3A37; border-color:#3BC0D5; }
+    html [data-ig-deck] [data-glass="blue"] { background-color:#EEF7F6; background-image:linear-gradient(#0A2725, #0A2725); background-size:22px 22px; background-position:right bottom; background-repeat:no-repeat; border:1px solid rgba(15,107,102,0.2); box-shadow:0 20px 40px -32px rgba(15,107,102,0.8); }
+    html [data-ig-deck] [data-glass="blue"]:hover { background-color:#DDF1F3; border-color:#3BC0D5; }
+    @media (prefers-reduced-motion: reduce) { [data-ig-pill]::before, [data-ig-orb], [data-ig-ring], [data-flip-front] b, [data-igh-go] svg, [data-igh-ticker] > div { animation:none; } [data-flip-in] { transition:none; } }
   </style>
 </helmet>
 <div style="font-family:var(--font-sans); color:#0F6B66; background:#FFFFFF; overflow-x:hidden;">
   <main data-ig-deck="" data-no-motion="">
 
-  <section id="top" data-ig-tab="Start" data-ig-title="Welcome" data-screen-label="Genesis Ignite" data-parallax="" style="position:relative; overflow:hidden; background-color:#FFFFFF; margin:0 auto; padding:clamp(40px, 6vw, 96px) clamp(20px, 4vw, 40px) clamp(56px, 7vw, 112px); box-sizing:border-box; width:100%;">
-    <div aria-hidden="true" data-ig-arc=""></div>
-    <div data-parallax-inner="" style="position:relative; max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:clamp(28px, 4vw, 44px);">
-      <div style="display:flex; flex-direction:column; gap:22px; min-width:0;">
-        <div style="display:flex; flex-wrap:wrap; gap:12px;">
-          <span data-ig-pill="teal">INTERNAL · TRAINING SESSION</span>
-          <span data-ig-pill="teal">GENESIS IGNITE 2026-27</span>
+  <section id="top" data-ig-tab="Start" data-ig-title="Welcome" data-screen-label="Genesis Ignite" style="position:relative; overflow:hidden; background-color:#FFFFFF; margin:0 auto; box-sizing:border-box; width:100%;">
+    <div data-parallax-inner="" data-no-motion="" data-igh="">
+      <div data-igh-main="">
+        <div data-igh-text="">
+          <div data-ig-rise="" data-igh-top=""><img src="/assets/images/genesis-grade-4/logo-white.webp" alt="Genesis Education Solutions" width="363" height="93"><span data-igh-tag="">INTERNAL · TRAINING SESSION</span></div>
+          <h1 data-ig-rise="">Genesis <b>Ignite</b></h1>
+          <p data-ig-rise="" data-igh-school="">{{ session.school }}</p>
+          <div data-ig-rise="" data-igh-pills="">
+            <sc-if value="{{ whenLabel }}" hint-placeholder-val="{{ true }}"><span data-igh-chip="" data-igh-date="">{{ whenLabel }}</span></sc-if>
+            <span data-igh-chip="">Structured Project Based Learning</span>
+            <span data-igh-chip="">Session 2026-27</span>
+          </div>
+          <div data-ig-rise="" data-igh-who="">
+            <a href="#objectives" data-igh-go="" aria-label="Start the session">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="igh-ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#igh-ring" textLength="284">START THE SESSION ✦ GENESIS IGNITE ✦</textPath></text></svg>
+              <span><i class="ges-arr" data-dir="ur" aria-hidden="true"></i></span>
+            </a>
+            <p>{{ facilitatorsLabel }}</p>
+          </div>
         </div>
-        <h1 style="margin:0; font-size:clamp(56px, min(11vw, 17vh), 160px); font-weight:900; line-height:0.92; letter-spacing:-0.04em; color:#0F6B66;">Genesis Ignite</h1>
-        <p style="margin:0; font-size:clamp(26px, 4vw, 48px); font-weight:300; line-height:1.1; letter-spacing:-0.02em; color:#3BC0D5;">{{ session.school }}</p>
-        <div style="display:flex; flex-wrap:wrap; gap:12px;">
-          <span style="display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:16px; font-weight:900; box-shadow:0 14px 30px -14px rgba(59,192,213,0.9);">Structured Project Based Learning</span>
-          <span style="display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:999px; background:rgba(15,107,102,0.06); border:1px solid rgba(15,107,102,0.22); color:#0F6B66; font-size:16px; font-weight:700;">{{ facilitatorsLabel }}</span>
-          <sc-if value="{{ whenLabel }}" hint-placeholder-val="{{ true }}"><span style="display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:999px; background:rgba(15,107,102,0.06); border:1px solid rgba(15,107,102,0.22); color:#0F6B66; font-size:16px; font-weight:700;">{{ whenLabel }}</span></sc-if>
+        <div data-igh-people="">
+          <span data-igh-disc="" aria-hidden="true"></span>
+          <sc-for list="{{ people }}" as="f" hint-placeholder-count="2">
+            <span data-igh-person="{{ f.k }}" role="img" aria-label="{{ f.alt }}" style="background-image:url({{ f.src }})"></span>
+          </sc-for>
         </div>
       </div>
-      <nav aria-label="Session agenda" data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap:12px;">
-        <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="10">
-          <a href="{{ a.href }}" data-ig-chip=""><b>{{ a.n }}</b><span>{{ a.t }}</span></a>
-        </sc-for>
-      </nav>
+      <div data-igh-ticker="" aria-hidden="true"><div><span>Structured PBL</span><i aria-hidden="true">✦</i><span>Critical Thinking</span><i aria-hidden="true">✦</i><span>Collaboration</span><i aria-hidden="true">✦</i><span>Creativity</span><i aria-hidden="true">✦</i><span>Communication</span><i aria-hidden="true">✦</i><span>Tarbiyah with Learning</span><i aria-hidden="true">✦</i><span>Structured PBL</span><i aria-hidden="true">✦</i><span>Critical Thinking</span><i aria-hidden="true">✦</i><span>Collaboration</span><i aria-hidden="true">✦</i><span>Creativity</span><i aria-hidden="true">✦</i><span>Communication</span><i aria-hidden="true">✦</i><span>Tarbiyah with Learning</span><i aria-hidden="true">✦</i></div></div>
     </div>
-    <sc-if value="{{ facilitatorsPhoto }}" hint-placeholder-val="{{ true }}"><div data-ig-facbg="" data-ig-rise="" role="img" aria-label="{{ facilitatorsLabel }}" style="background-image:url({{ facilitatorsPhoto }});"></div></sc-if>
   </section>
 
   <section id="objectives" data-ig-tab="Goals" data-ig-title="Learning Objectives" data-screen-label="Learning Objectives" data-parallax="" style="background-color:#FFFFFF; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
@@ -2000,13 +2043,13 @@
 // python3 -I tools/build-from-design.py --page "Genesis Ignite"
 // Leave date or day as '' to hide them.
 const SESSION = {
-  school: 'Hira Foundation School',
-  date: '',          // e.g. '27 December 2026'
+  school: 'Avicenna School, Karachi',
+  date: 'January 05, 2027',  // e.g. '27 December 2026'
   day: '',           // e.g. 'Saturday'
-  facilitators: ['Muhammad Adil', 'Hasnain'],
-  // The facilitators' photo on the right of the first section: one transparent cut-out of everyone in it, in
-  // /assets/images/genesis-ignite/. '' shows no photo (when the facilitators change and there is no photo of them yet).
-  photo: 'facilitators.webp',
+  facilitators: ['Muhammad Adil', 'Hasnain Murad'],
+  // The facilitators' photos on the first slide: the home page's team cut-outs, by id
+  // (/assets/images/team-cards/team-card-<id>.webp). [] shows none.
+  photos: ['adil', 'hasnain'],
 };
 // ===================================================================================================
 
@@ -2060,9 +2103,9 @@ class Component extends DCLogic {
       ['Real-World Connection', ['Strong and authentic connection to real-world issues.', 'Moderate to strong connection through questions investigated.', 'Strong connection through real-world problems and applications.', 'Limited or indirect connection to the real world.']],
       ['Example', ['Design a rainwater harvesting system for our school.', 'Why do leaves change color in autumn?', 'Build a bridge using engineering principles.', 'Solve worksheet problems on fractions.']]
     ];
-    const facilitatorsPhoto = session.photo ? '/assets/images/genesis-ignite/' + session.photo : '';
+    const people = (session.photos || []).map((id, i) => ({ src: '/assets/images/team-cards/team-card-' + id + '.webp', alt: session.facilitators[i] || '', k: id }));
     return {
-      session, facilitatorsLabel, whenLabel, facilitatorsPhoto,
+      session, facilitatorsLabel, whenLabel, people,
       closingLabel: ['Genesis Ignite 2026-27', session.school, whenLabel].filter(Boolean).join(' · '),
       agenda: sections.map((t, i) => ({ n: pad(i + 1), t, href: '#s' + pad(i + 1) })),
       objectives: [

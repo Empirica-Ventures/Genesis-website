@@ -29,6 +29,8 @@
   var IN = D + '> section:not(#top) > [data-parallax-inner]', HEAD = IN + ' > div:first-child';
   var DARK = ['#objectives', '#s03', '#s06', '#s08'];
   function dark(rest) { return DARK.map(function (id) { return D + '> section' + id + rest; }).join(','); }
+  var W = 'html.ig-deck .zx-layer ';
+  function T(rest) { return DARK.map(function (id) { return 'html.ig-deck .zx-layer[data-from="' + id.slice(1) + '"] ' + rest; }).join(','); }
   var css = [
     D + '> section{background:' + BG + ' !important;padding:clamp(20px,4vh,48px) clamp(20px,4vw,56px) 88px !important}',
     D + '.ig-glow,' + D + '[data-ig-orb],' + D + '[data-ig-ring],' + D + '[data-ig-arc]{display:none !important}',
@@ -70,6 +72,39 @@
     '[data-igl-photo]{grid-column:1 / -1;height:clamp(200px,42vh,460px);border-radius:16px;background:url(/assets/images/genesis-ignite/hero.webp) center 40%/cover}',
     // slides are moved with the keyboard: no on-screen arrows or slide numbers, on the deck or in an opened box
     '.ig-ctl,.zx-nav{display:none !important}',
+    // the window a box opens into, in the same clean style: flat off-white (teal for a teal slide\'s box), the
+    // heading on the left and the content in white cards on the right
+    W + '.zx-card{border:0;border-radius:28px;box-shadow:0 40px 100px -40px rgba(0,0,0,.55);color:' + INK + ';-webkit-backdrop-filter:none;backdrop-filter:none}',
+    W + '.zx-tint{background:' + BG + ' !important;opacity:1 !important}',
+    W + '.zx-card::before,' + W + '.zx-glow,' + W + '.zx-ghost-k{display:none !important}',
+    W + '.zx-k{background:' + BLUE + ';color:' + INK + ';border:0;font-weight:700;letter-spacing:.06em}',
+    W + '.zx-k::before{display:none}',
+    W + '.zx-t{color:' + INK + ';font-weight:400;font-size:clamp(34px,min(5vw,8vh),72px);line-height:1.08;letter-spacing:-0.035em}',
+    W + '.zx-b{font-size:clamp(18px,min(1.8vw,2.9vh),25px);background:#FFFFFF;border-radius:18px;padding:clamp(22px,3.4vh,38px)}',
+    W + '.zx-b::before{content:"";display:block;width:36px;height:36px;margin-bottom:16px;background:' + MARKS[0] + ' center/contain no-repeat}',
+    W + '.zx-b li::before{background:' + TEAL + '}',
+    W + '.zx-inner{width:min(1240px,100%)}',
+    '@media (min-width:900px){' + W + '.zx-inner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(32px,5vw,80px);row-gap:18px;align-content:center}',
+    W + '.zx-inner>.zx-m{grid-column:1}',
+    W + '.zx-inner>.zx-m:has(.zx-b){grid-column:2;grid-row:1 / span 2;align-self:center}',
+    W + '.zx-inner>.zx-m:has(.zx-x){grid-column:1 / -1}',
+    // a QR code sits on the right, with the words on the left
+    W + '.zx-split .zx-inner>.zx-m:has(.zx-b){grid-column:1;grid-row:auto}',
+    W + '.zx-split .zx-inner>.zx-m.zx-side{grid-column:2;grid-row:1 / span 4;align-self:center;justify-self:center}}',
+    // extras written for dark glass (comparison tiles, classroom note, rubric rows, the verdict card): white cards
+    W + '.zx-x [style*="rgba(255,255,255,0.1"],' + W + '.zx-x [style*="rgba(255, 255, 255, 0.1"]{background:#FFFFFF !important;border-color:#E1E6E6 !important;box-shadow:none !important;color:' + INK + ' !important}',
+    W + '.zx-x [style*="rgba(255,255,255,0.1"] [style*="color"],' + W + '.zx-x [style*="rgba(255, 255, 255, 0.1"] [style*="color"]{color:' + TEAL + ' !important}',
+    W + '.zx-x [style*="background:#3BC0D5"],' + W + '.zx-x [style*="background: rgb(59, 192, 213)"]{color:' + INK + ' !important;border-color:' + BLUE + ' !important;box-shadow:none !important}',
+    W + '.zx-x [data-flip-front]{background:#FFFFFF !important;border-color:#E1E6E6 !important;color:' + TEAL + ' !important;box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none}',
+    // the QR's dark-glass shadow would be cut off by the line mask
+    W + '.zx-x img{box-shadow:none !important}',
+    W + '.zx-frame-win{background:#FFFFFF;border:0;box-shadow:none}',
+    W + '.zx-frame-win .zx-loading{color:' + INK + '}',
+    W + '.zx-newtab{color:' + INK + '}',
+    // from a teal slide
+    T('.zx-tint') + '{background:' + TEAL + ' !important}',
+    T('.zx-card') + ',' + T('.zx-t') + '{color:#FFFFFF}',
+    T('.zx-b') + '{color:' + INK + '}',
     // first slide
     '[data-igc]{display:flex !important;flex-direction:column;align-items:center;gap:clamp(10px,2vh,24px);max-width:1120px;margin:0 auto !important;text-align:center}',
     '[data-igc] h1{margin:clamp(4px,2.4vh,30px) 0 0;font-size:clamp(38px,min(7vw,10.5vh),100px);font-weight:400;line-height:1.04;letter-spacing:-0.045em;color:' + INK + '}',

@@ -91,6 +91,13 @@
     // a QR code sits on the right, with the words on the left
     W + '.zx-split .zx-inner>.zx-m:has(.zx-b){grid-column:1;grid-row:auto}',
     W + '.zx-split .zx-inner>.zx-m.zx-side{grid-column:2;grid-row:1 / span 4;align-self:center;justify-self:center}}',
+    // a box with a picture: everything else on the left, the picture on the right
+    '@media (min-width:900px){' + W + '.zx-inner:has(>.zx-picm){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);width:min(1360px,100%);padding-left:clamp(24px,4vw,56px);padding-right:clamp(24px,4vw,56px)}',
+    W + '.zx-inner:has(>.zx-picm)>.zx-m{grid-column:1;grid-row:auto}',
+    W + '.zx-inner>.zx-m.zx-picm{grid-column:2;grid-row:1 / span 4;align-self:center}',
+    W + '.zx-inner:has(>.zx-picm) .zx-t{font-size:clamp(30px,min(3.6vw,6vh),56px)}',
+    W + '.zx-inner:has(>.zx-picm) .zx-b{font-size:clamp(16px,min(1.4vw,2.4vh),21px);padding:clamp(18px,2.6vh,28px)}',
+    W + '.zx-inner:has(>.zx-picm) .zx-b::before{display:none}}',
     // extras written for dark glass (comparison tiles, classroom note, rubric rows, the verdict card): white cards
     W + '.zx-x [style*="rgba(255,255,255,0.1"],' + W + '.zx-x [style*="rgba(255, 255, 255, 0.1"]{background:#FFFFFF !important;border-color:#E1E6E6 !important;box-shadow:none !important;color:' + INK + ' !important}',
     W + '.zx-x [style*="rgba(255,255,255,0.1"] [style*="color"],' + W + '.zx-x [style*="rgba(255, 255, 255, 0.1"] [style*="color"]{color:' + TEAL + ' !important}',
@@ -98,6 +105,7 @@
     W + '.zx-x [data-flip-front]{background:#FFFFFF !important;border-color:#E1E6E6 !important;color:' + TEAL + ' !important;box-shadow:none !important;-webkit-backdrop-filter:none;backdrop-filter:none}',
     // the QR's dark-glass shadow would be cut off by the line mask
     W + '.zx-x img{box-shadow:none !important}',
+    W + '.zx-x [data-flip-back]{box-shadow:none !important}',
     W + '.zx-frame-win{background:#FFFFFF;border:0;box-shadow:none}',
     W + '.zx-frame-win .zx-loading{color:' + INK + '}',
     W + '.zx-newtab{color:' + INK + '}',

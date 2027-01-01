@@ -84,6 +84,7 @@
     '.zx-card.zx-blue .zx-b li::before{background:#FFFFFF}',
     '.zx-x{margin-top:clamp(4px,1vh,12px)}',
     '.zx-x [data-zx]{display:block !important}',
+    '.zx-pic{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px}',
     // data-zoom-split: the extra (e.g. a QR code) sits beside the text instead of under it
     '@media (min-width:760px){.zx-split .zx-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,5vw,72px);align-items:center}',
     '  .zx-split .zx-inner>.zx-m{grid-column:1}.zx-split .zx-inner>.zx-m.zx-side{grid-column:2;grid-row:1/span 6;align-self:center}}',
@@ -242,6 +243,14 @@
     if (bd) { var bb = document.createElement('div'); bb.className = 'zx-b'; bb.innerHTML = bd.innerHTML; parts.push(line(bb)); }
     var split = b.hasAttribute('data-zoom-split');
     if (x) { var xx = document.createElement('div'); xx.className = 'zx-x'; xx.appendChild(x.cloneNode(true)); var xm = line(xx); if (split) xm.classList.add('zx-side'); parts.push(xm); }
+    // data-zoom-img: a picture on the right of the card
+    var src = b.getAttribute('data-zoom-img');
+    if (src) {
+      var pic = document.createElement('img'); pic.className = 'zx-pic'; pic.src = src; pic.alt = t ? t.textContent.trim() : '';
+      // sized by its shape before it has loaded, so the card is fitted to the screen with it in place
+      pic.width = 4; pic.height = 3;
+      var pm = line(pic); pm.classList.add('zx-picm'); parts.push(pm);
+    }
     parts.forEach(function (p) { inner.appendChild(p); });
     stage.appendChild(inner);
     return { stage: stage, ghost: ghost, inner: inner, split: split };

@@ -172,7 +172,7 @@
       <h3 style="margin:0; font-size:clamp(24px, 3.4vw, 32px); font-weight:900; letter-spacing:-0.02em; color:#0F6B66;">Scenario Cards · A–G</h3>
       <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:16px;">
         <sc-for list="{{ scenarios }}" as="s" hint-placeholder-count="7">
-          <div data-zoom="blue" data-glass="blue" data-zoom-k="{{ s.zk }}" style="display:flex; flex-direction:column; gap:14px; padding:24px;">
+          <div data-zoom="blue" data-glass="blue" data-zoom-k="{{ s.zk }}" data-zoom-img="{{ s.img }}" style="display:flex; flex-direction:column; gap:14px; padding:24px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
               <span data-zk="" style="width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; background:{{ s.bg }}; color:#FFFFFF; font-size:28px; font-weight:900; box-shadow:0 10px 20px -10px rgba(15,107,102,0.8);">{{ s.l }}</span>
               <span style="font-size:13px; font-weight:900; letter-spacing:0.08em; color:#0F6B66; opacity:0.8;">{{ s.g }}</span>
@@ -596,7 +596,9 @@ class Component extends DCLogic {
         ['F', 'Grade 6', 'Design a Water Filter', 'Grade 6 students are told they’re investigating how to clean dirty water using everyday materials. The teacher first demonstrates the correct layered design — cloth, sand, charcoal, gravel — on the board. Each group then builds the same filter, tests it on muddy water, and presents results to the class.', false, 'The teacher shows the answer first, so the inquiry is already scripted.'],
         ['G', 'Grade 5', 'Gilgit-Baltistan Tourism Brochure', 'Grade 5 students research Gilgit-Baltistan and fill in a brochure template with a Climate section, an Attractions section, and a Local Culture section. The finished brochures go on display at a parents’ open house. Every group’s brochure follows the identical template, with the same three sections filled from textbook facts.', false, 'A public display, but a fixed template removes voice, choice and inquiry.']
       ].map(([l, g, t, d, pbl, why], i) => ({ l, g: g.toUpperCase(), t, d, why, zk: 'Scenario ' + l, bg: i % 2 ? B : T,
-        v: pbl ? 'PBL' : 'NOT PBL', vk: pbl ? 'pbl' : 'not' })),
+        v: pbl ? 'PBL' : 'NOT PBL', vk: pbl ? 'pbl' : 'not',
+        // a picture shown on the right of the opened card (assets/images/genesis-ignite/)
+        img: l === 'A' ? '/assets/images/genesis-ignite/scenario-a.webp' : '' })),
       components: comps.map(([t, d], i) => ({ n: pad(i + 1), t, d, zk: 'Component ' + pad(i + 1), z: i ? 'teal' : 'blue',
         glass: i ? 'teal' : 'solid', span: i ? 'auto' : 'span 2' })),
       slips: compare.map(([t, v], i) => ({ n: pad(i + 1), t, zk: 'Feature-Slip ' + pad(i + 1), p: v[0], i: v[1], s: v[2], a: v[3],

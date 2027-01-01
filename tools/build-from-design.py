@@ -548,25 +548,6 @@ NAV_SEARCH_HPS = ("['Home Project Series', 'Program', '/home-project-series', ''
 INTERNAL_PAGES = {'Genesis Ignite', 'Genesis Booklet'}
 
 
-# Genesis Ignite's colours (the deck's shared styles are teal and Pacific blue): charcoal and sage from the reference.
-IGNITE_COLOURS = {
-    '#0F6B66': '#1B1A17', '#3BC0D5': '#B5C98E', '#0E4F4C': '#2B2A24', '#062C2A': '#131210', '#117570': '#35342D',
-    '#0A4A47': '#131210', '#16867F': '#3A3931', '#0A4E4B': '#1B1A17', '#2A8A84': '#4A483E', '#13807A': '#3F3E35',
-    '#0F5F69': '#33382A', '#0C5B57': '#2E2D26', '#0B4A4F': '#2A2D22', '#0A3F3D': '#24231D', '#093A38': '#1F1E19',
-    '#1C2B2A': '#24231F', '#51605F': '#5E5C54', '#D5EEF2': '#E8EBD9', '#EAF7FA': '#F4F5EC', '#8FE0EE': '#D3E2B0',
-    '#4FCDE0': '#C3D69D',
-}
-IGNITE_RGB = {'15,107,102': '27,26,23', '59,192,213': '181,201,142', '4,32,30': '12,12,9', '3,26,25': '10,10,8', '20,40,40': '34,33,28'}
-
-
-def ignite_recolor(text):
-    for old, new in IGNITE_COLOURS.items():
-        text = re.sub(old, new, text, flags=re.I)
-    for old, new in IGNITE_RGB.items():
-        text = re.sub(r'(rgba?\(\s*)' + r',\s*'.join(old.split(',')) + r'(?=\s*[,)])', r'\g<1>' + new, text)
-    return text
-
-
 def patch_page(name, text, mmap):
     text = add_nav_liquid(text)
     text = add_nav_dropdown(text)
@@ -589,9 +570,8 @@ def patch_page(name, text, mmap):
         text = add_head_script(text, 'ignite-walkthrough.js', 'window.__gesIgniteWalkthrough')
         # voice control: commands and topic following, from the laptop's microphone
         text = add_head_script(text, 'ignite-voice.js', 'window.__gesIgniteVoice')
-        # the owner's charcoal / cream / sage theme and its slide change, then the deck's teal and blue recoloured to match
+        # the page's own layout and slide change, from the owner's reference, in Genesis colours
         text = add_head_script(text, 'ignite-theme.js', 'window.__gesIgniteTheme')
-        text = ignite_recolor(text)
     if name == 'Contact':
         assert FORM_OK_OLD in text, 'Contact form handler changed; re-check the FormSubmit success patch'
         text = text.replace(FORM_OK_OLD, FORM_OK_NEW)

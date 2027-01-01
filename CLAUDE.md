@@ -206,6 +206,13 @@ stays hidden in the section and is copied into the window on opening. No close b
 windows): Esc or a click outside closes it, Arrow Left / Right step through the chapters and close it past either end,
 up / down and Page keys scroll; touch screens get a back arrow. Edit the wording there when the document changes.
 
+**Voice control** (`tools/snippets/ignite-voice.js`, asked for by the owner): a "Voice control" button at the bottom
+left listens with the browser's speech recognition (Chrome / Edge, `en-PK`, needs internet; not shown elsewhere).
+Commands work from anywhere ("next slide", "previous slide", "go to four corners", "section five", "start the break",
+"we're back", "close this", "stop listening"); topic following moves only to the **next** tab, when one sentence has a
+lead-in ("now", "let's", "moving on"…) and that tab's topic (`TOPICS`; update it when tabs change). It moves the deck
+through `window.__gesDeck` (ignite-deck.js). Off by default.
+
 Tea break: the Break tab's "Start 15-minute timer" button (`[data-ig-break-start]`) opens the timer full screen: the
 time in the centre inside an animated ring that runs down, with Pause / Resume (also Space), Restart and Minimise
 (also Esc; it becomes a floating "Break mm:ss" pill that reopens it). At zero a warning screen takes over

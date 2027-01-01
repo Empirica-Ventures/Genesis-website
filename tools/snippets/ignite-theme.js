@@ -82,6 +82,14 @@
     '[data-igc] h1{margin:clamp(4px,2.4vh,30px) 0 0;font-size:clamp(38px,min(7vw,10.5vh),100px);font-weight:400;line-height:1.04;letter-spacing:-0.045em;color:' + INK + '}',
     '[data-igc] h1 svg{width:.62em;height:.62em;margin-left:.22em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}',
     '[data-igc-sub]{margin:0;max-width:640px;font-size:clamp(14px,2.1vh,18px);line-height:1.5;color:' + GREY + '}',
+    // the two logos, side by side as partners
+    '[data-igc-partners]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(8px,3vh,36px)}',
+    '[data-igc-plabel]{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:' + GREY + '}',
+    '[data-igc-partners] > div{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,44px);background:#FFFFFF;border-radius:20px;padding:clamp(14px,2.4vh,24px) clamp(22px,3.5vw,52px)}',
+    '[data-igc-logo]{display:block;background-position:center;background-size:contain;background-repeat:no-repeat}',
+    '[data-igc-logo="genesis"]{width:clamp(130px,19vw,264px);height:clamp(40px,10vh,76px);background-image:url(/assets/images/genesis-booklet/logo.png)}',
+    '[data-igc-logo="school"]{width:clamp(110px,14vw,190px);height:clamp(90px,18vh,165px)}',
+    '[data-igc-partners] i{font-style:normal;font-size:clamp(24px,4vh,36px);font-weight:300;color:' + GREY + '}',
     '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{overflow-y:auto !important;justify-content:flex-start}[data-igc-nav] a:not(:last-child){display:none}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);

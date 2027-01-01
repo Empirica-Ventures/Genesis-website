@@ -1374,6 +1374,14 @@
     '[data-igc] h1{margin:clamp(4px,2.4vh,30px) 0 0;font-size:clamp(38px,min(7vw,10.5vh),100px);font-weight:400;line-height:1.04;letter-spacing:-0.045em;color:' + INK + '}',
     '[data-igc] h1 svg{width:.62em;height:.62em;margin-left:.22em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}',
     '[data-igc-sub]{margin:0;max-width:640px;font-size:clamp(14px,2.1vh,18px);line-height:1.5;color:' + GREY + '}',
+    // the two logos, side by side as partners
+    '[data-igc-partners]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(8px,3vh,36px)}',
+    '[data-igc-plabel]{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:' + GREY + '}',
+    '[data-igc-partners] > div{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,44px);background:#FFFFFF;border-radius:20px;padding:clamp(14px,2.4vh,24px) clamp(22px,3.5vw,52px)}',
+    '[data-igc-logo]{display:block;background-position:center;background-size:contain;background-repeat:no-repeat}',
+    '[data-igc-logo="genesis"]{width:clamp(130px,19vw,264px);height:clamp(40px,10vh,76px);background-image:url(/assets/images/genesis-booklet/logo.png)}',
+    '[data-igc-logo="school"]{width:clamp(110px,14vw,190px);height:clamp(90px,18vh,165px)}',
+    '[data-igc-partners] i{font-style:normal;font-size:clamp(24px,4vh,36px);font-weight:300;color:' + GREY + '}',
     '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{overflow-y:auto !important;justify-content:flex-start}[data-igc-nav] a:not(:last-child){display:none}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
@@ -1483,6 +1491,10 @@
       <nav data-ig-rise="" data-igc-nav="" aria-label="Session"><img src="/assets/images/genesis-grade-4/logo-white.webp" alt="Genesis Education Solutions" width="363" height="93"><a href="#objectives">Objectives</a><a href="#s03">Components</a><a href="#break">Tea Break</a><a href="/feedback" target="_blank" rel="noopener">Feedback</a></nav>
       <h1 data-ig-rise="">Genesis Ignite at<br>{{ session.school }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></h1>
       <p data-ig-rise="" data-igc-sub="">A teacher training session on Structured Project-Based Learning. {{ whenLabel }}</p>
+      <sc-if value="{{ schoolLogo }}" hint-placeholder-val="{{ true }}"><div data-ig-rise="" data-igc-partners="">
+        <span data-igc-plabel="">In partnership</span>
+        <div><span data-igc-logo="genesis" role="img" aria-label="Genesis Education Solutions"></span><i aria-hidden="true">×</i><span data-igc-logo="school" role="img" aria-label="{{ session.school }}" style="background-image:url({{ schoolLogo }})"></span></div>
+      </div></sc-if>
     </div>
   </section>
 
@@ -1901,6 +1913,9 @@
 // Leave date or day as '' to hide them.
 const SESSION = {
   school: 'Avicenna School, Karachi',
+  // The school's logo, shown beside Genesis's on the first slide as partners: a file in
+  // /assets/images/genesis-ignite/. '' shows none.
+  schoolLogo: 'partner-school.webp',
   date: 'January 05, 2027',  // e.g. '27 December 2026'
   day: '',           // e.g. 'Saturday'
   facilitators: ['Muhammad Adil', 'Hasnain Murad'],
@@ -1958,7 +1973,7 @@ class Component extends DCLogic {
       ['Example', ['Design a rainwater harvesting system for our school.', 'Why do leaves change color in autumn?', 'Build a bridge using engineering principles.', 'Solve worksheet problems on fractions.']]
     ];
     return {
-      session, facilitatorsLabel, whenLabel,
+      session, facilitatorsLabel, whenLabel, schoolLogo: session.schoolLogo ? '/assets/images/genesis-ignite/' + session.schoolLogo : '',
       closingLabel: ['Genesis Ignite 2026-27', session.school, whenLabel].filter(Boolean).join(' · '),
       agenda: sections.map((t, i) => ({ n: pad(i + 1), t, href: '#s' + pad(i + 1) })),
       objectives: [

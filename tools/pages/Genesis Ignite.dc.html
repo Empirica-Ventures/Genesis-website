@@ -96,6 +96,10 @@
       <nav data-ig-rise="" data-igc-nav="" aria-label="Session"><img src="/assets/images/genesis-grade-4/logo-white.webp" alt="Genesis Education Solutions" width="363" height="93"><a href="#objectives">Objectives</a><a href="#s03">Components</a><a href="#break">Tea Break</a><a href="/feedback" target="_blank" rel="noopener">Feedback</a></nav>
       <h1 data-ig-rise="">Genesis Ignite at<br>{{ session.school }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></h1>
       <p data-ig-rise="" data-igc-sub="">A teacher training session on Structured Project-Based Learning. {{ whenLabel }}</p>
+      <sc-if value="{{ schoolLogo }}" hint-placeholder-val="{{ true }}"><div data-ig-rise="" data-igc-partners="">
+        <span data-igc-plabel="">In partnership</span>
+        <div><span data-igc-logo="genesis" role="img" aria-label="Genesis Education Solutions"></span><i aria-hidden="true">×</i><span data-igc-logo="school" role="img" aria-label="{{ session.school }}" style="background-image:url({{ schoolLogo }})"></span></div>
+      </div></sc-if>
     </div>
   </section>
 
@@ -514,6 +518,9 @@
 // Leave date or day as '' to hide them.
 const SESSION = {
   school: 'Avicenna School, Karachi',
+  // The school's logo, shown beside Genesis's on the first slide as partners: a file in
+  // assets/images/genesis-ignite/. '' shows none.
+  schoolLogo: 'partner-school.webp',
   date: 'January 05, 2027',  // e.g. '27 December 2026'
   day: '',           // e.g. 'Saturday'
   facilitators: ['Muhammad Adil', 'Hasnain Murad'],
@@ -571,7 +578,7 @@ class Component extends DCLogic {
       ['Example', ['Design a rainwater harvesting system for our school.', 'Why do leaves change color in autumn?', 'Build a bridge using engineering principles.', 'Solve worksheet problems on fractions.']]
     ];
     return {
-      session, facilitatorsLabel, whenLabel,
+      session, facilitatorsLabel, whenLabel, schoolLogo: session.schoolLogo ? '/assets/images/genesis-ignite/' + session.schoolLogo : '',
       closingLabel: ['Genesis Ignite 2026-27', session.school, whenLabel].filter(Boolean).join(' · '),
       agenda: sections.map((t, i) => ({ n: pad(i + 1), t, href: '#s' + pad(i + 1) })),
       objectives: [

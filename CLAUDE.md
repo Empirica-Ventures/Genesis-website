@@ -146,7 +146,8 @@ The look is "exactly the reference's styling, in our colour theme" (the owner's 
 blue pills and buttons, and large regular-weight headlines. **Teal slides** (`DARK`: objectives, components, prophetic
 pedagogy, skills in action) have the headline on the left and, on the right, the boxes as plain features under a
 four-part Pacific blue mark. **First slide** (`[data-igc]`): a floating pill nav (logo, three slide links, Feedback), a
-centred headline "Genesis Ignite at <school>" and the date, and nothing else (the owner removed the button and cards).
+centred headline "Genesis Ignite at <school>" and the date, then a partnership lockup (the Genesis logo × the school's logo, `SESSION.schoolLogo`, a file in
+`assets/images/genesis-ignite/`; change it with the school). The owner removed the button and cards.
 Slides are **moved with the keyboard** (the owner asked): no on-screen arrows on the deck or in an opened box (their
 counters stay), and no voice control (removed at the owner's request). **No facilitator
 photos** and no agenda boxes (the owner removed them). Subject Mapping has a wide training photo

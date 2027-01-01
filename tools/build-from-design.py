@@ -568,6 +568,8 @@ def patch_page(name, text, mmap):
         text = add_head_script(text, 'ignite-deck.js', 'window.__gesIgniteDeck')
         # Section 09: the program document, redesigned in the page (styles and chapter bar)
         text = add_head_script(text, 'ignite-walkthrough.js', 'window.__gesIgniteWalkthrough')
+        # voice control: commands and topic following, from the laptop's microphone
+        text = add_head_script(text, 'ignite-voice.js', 'window.__gesIgniteVoice')
     if name == 'Contact':
         assert FORM_OK_OLD in text, 'Contact form handler changed; re-check the FormSubmit success patch'
         text = text.replace(FORM_OK_OLD, FORM_OK_NEW)

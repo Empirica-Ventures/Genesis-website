@@ -145,11 +145,11 @@ The look is "exactly the reference's styling, in our colour theme" (the owner's 
 `__gesDeckTransition`). **Light slides** are off-white with white cards and solid stormy teal feature cards, Pacific
 blue pills and buttons, and large regular-weight headlines. **Teal slides** (`DARK`: objectives, components, prophetic
 pedagogy, skills in action) have the headline on the left and, on the right, the boxes as plain features under a
-four-part Pacific blue mark. **First slide** (`[data-igc]`): a floating pill nav (logo, three slide links, Feedback), a
+four-part Pacific blue mark. **First slide** (`[data-igc]`): a
 centred headline "Genesis Ignite at <school>" and the date, then a partnership lockup (the Genesis logo × the school's logo, `SESSION.schoolLogo`, a file in
 `assets/images/genesis-ignite/`; change it with the school). The owner removed the button and cards.
-Slides are **moved with the keyboard** (the owner asked): no on-screen arrows on the deck or in an opened box (their
-counters stay), and no voice control (removed at the owner's request). **No facilitator
+Slides are **moved with the keyboard** (the owner asked). At the owner's request there is no navigation bar on
+the first slide, no on-screen arrows or slide numbers (on the deck or in an opened box) and no voice control. **No facilitator
 photos** and no agenda boxes (the owner removed them). Subject Mapping has a wide training photo
 (`assets/images/genesis-ignite/hero.webp`). No on-page instructions ("click to open", key hints): the owner asked for
 none. Every arrow is the owner's arrow icon, `<i class="ges-arr">` (a CSS mask in `zoom-boxes.js`; it points left,
@@ -159,8 +159,8 @@ Experience" Padlet, in Section 01's Reflect box) and `qr-feedback.png` (the feed
 box). Each shows small in its box and large beside the text when the box opens (`data-zoom-split`).
 
 It is a **tab deck** (`tools/snippets/ignite-deck.js`, added by `patch_page('Genesis Ignite')`): each `<section>` of
-`main[data-ig-deck]` is one full screen, with **no bar at the top** (the owner asked for it to be removed), only a
-counter and the section's name (the Booklet also has ← / → buttons) (`data-ig-title`) at the bottom right. Arrow Left / Right (also Page Up / Down, Home / End, a finger swipe, the agenda links) move between tabs
+`main[data-ig-deck]` is one full screen, with **no bar at the top** (the owner asked for it to be removed), and on this page no on-screen
+controls at all (the Booklet has a counter and ← / → buttons) (`data-ig-title`) at the bottom right. Arrow Left / Right (also Page Up / Down, Home / End, a finger swipe, the agenda links) move between tabs
 with a slide in the direction of travel; the heading and boxes rise in each time. The URL hash follows the tab
 (`/genesis-ignite#s04` opens Section 04). Each tab is zoomed down to fit the screen, so nothing scrolls on a laptop or
 projector; phones narrower than 760px scroll inside a long tab instead. Two soft glows wander round each tab at random

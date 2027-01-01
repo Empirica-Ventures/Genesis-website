@@ -207,15 +207,6 @@
     glowT = setTimeout(wander, 4200 + Math.random() * 2600);
   }
 
-  // for voice control (ignite-voice.js)
-  window.__gesDeck = {
-    go: function (i, dir) { go(i, dir); },
-    index: function () { return cur; },
-    ids: function () { return panels.map(function (p) { return p.id; }); },
-    title: function (i) { return panels[i] ? title(panels[i]) : ''; },
-    back: function () { if (timer.el) finish(); }
-  };
-
   // keyboard, links, swipes
   function zoomOpen() { return window.__gesZoomOpen && window.__gesZoomOpen(); }
   document.addEventListener('keydown', function (e) {

@@ -34,6 +34,8 @@
     D + '.ig-glow,' + D + '[data-ig-orb],' + D + '[data-ig-ring],' + D + '[data-ig-arc]{display:none !important}',
     D + '> section > [data-parallax-inner]{color:' + INK + '}',
     IN + '{gap:clamp(14px,2.6vh,30px) !important}',
+    // nothing scrolls here, so no empty scrollbar strip down the right
+    'html.ig-deck{scrollbar-gutter:auto !important}',
     // flat, as in the reference: no moving grid, no wandering glow in the boxes
     D + '[data-teal-grid],' + D + '[data-zoom]::before{display:none !important}',
     // headlines: one calm weight, tight and large, dark
@@ -68,8 +70,8 @@
     '[data-igl-photo]{grid-column:1 / -1;height:clamp(200px,42vh,460px);border-radius:16px;background:url(/assets/images/genesis-ignite/hero.webp) center 40%/cover}',
     // the bar, like the reference\'s floating nav
     '.ig-ctl{background:' + TEAL + ' !important;box-shadow:0 0 0 1px rgba(255,255,255,.22) !important}',
-    '.ig-ctl button:hover{background:' + BLUE + ' !important;color:' + INK + '}',
-    '.ig-voice button{box-shadow:none}',
+    // slides are moved with the keyboard (the owner asked): no on-screen arrows, only the counter
+    '.ig-ctl button,.zx-nav button{display:none !important}',
     // first slide
     '[data-igc]{display:flex !important;flex-direction:column;align-items:center;gap:clamp(10px,2vh,24px);max-width:1120px;margin:0 auto !important;text-align:center}',
     '[data-igc-nav]{display:flex;align-items:center;gap:clamp(12px,2vw,30px);background:' + TEAL + ';color:#FFFFFF;border-radius:999px;padding:7px 7px 7px 24px;font-size:13px;font-weight:700}',
@@ -80,30 +82,7 @@
     '[data-igc] h1{margin:clamp(4px,2.4vh,30px) 0 0;font-size:clamp(38px,min(7vw,10.5vh),100px);font-weight:400;line-height:1.04;letter-spacing:-0.045em;color:' + INK + '}',
     '[data-igc] h1 svg{width:.62em;height:.62em;margin-left:.22em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}',
     '[data-igc-sub]{margin:0;max-width:640px;font-size:clamp(14px,2.1vh,18px);line-height:1.5;color:' + GREY + '}',
-    '[data-igc-go]{display:inline-flex;align-items:center;gap:16px;padding:6px 6px 6px 24px;border-radius:999px;background:' + BLUE + ';color:' + INK + ';font-size:15px;font-weight:700;text-decoration:none}',
-    '[data-igc-go] span{width:36px;height:36px;border-radius:50%;background:' + TEAL + ';color:#FFFFFF;display:flex;align-items:center;justify-content:center;transition:transform 300ms ease}',
-    '[data-igc-go]:hover span{transform:rotate(45deg)}',
-    '[data-igc-cards]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;margin-top:clamp(4px,2.4vh,30px);text-align:left}',
-    '[data-igc-card]{background:#FFFFFF;border-radius:16px;padding:clamp(14px,2.4vh,24px);color:' + INK + '}',
-    '[data-igc-card] h2{margin:0;font-size:22px;font-weight:400;letter-spacing:-0.02em}',
-    '[data-igc-tags]{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px;margin-top:clamp(12px,3vh,34px)}',
-    '[data-igc-tags] span{padding:6px 14px;border-radius:999px;border:1px solid ' + TEAL + ';font-size:14px;background:#FFFFFF;white-space:nowrap}',
-    '[data-igc-tags] span:nth-child(odd){background:' + TEAL + ';color:#FFFFFF}',
-    '[data-igc-tags] span:nth-child(3n+2){transform:rotate(-4deg)}',
-    '[data-igc-tags] span:nth-child(3n){transform:rotate(7deg)}',
-    '[data-igc-tags] span:nth-child(4){background:' + CORAL + ';border-color:' + CORAL + ';color:#FFFFFF;transform:rotate(-2deg)}',
-    '[data-igc-stats]{display:grid;grid-template-rows:1fr 1fr;gap:18px}',
-    '[data-igc-stats] b{display:block;font-size:clamp(30px,5vh,46px);font-weight:400;line-height:1;letter-spacing:-0.04em}',
-    '[data-igc-stats] p{margin:6px 0 0;font-size:13px;line-height:1.5}',
-    '[data-igc-stats] > div:first-child{background:' + TEAL + ';color:#FFFFFF}',
-    '[data-igc-quote]{display:flex;flex-direction:column;justify-content:space-between;gap:10px}',
-    '[data-igc-quote] i{font-style:normal;font-size:52px;font-weight:900;line-height:.6;height:24px;color:' + TEAL + '}',
-    '[data-igc-quote] p{margin:0;font-size:clamp(17px,2.6vh,22px);line-height:1.3;letter-spacing:-0.015em}',
-    '[data-igc-who]{display:flex;align-items:center;font-size:12px;color:' + GREY + '}',
-    '[data-igc-who] b{width:34px;height:34px;border-radius:50%;background:' + TEAL + ';color:#FFFFFF;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px}',
-    '[data-igc-who] b + b{margin-left:-10px;background:' + BLUE + ';color:' + INK + '}',
-    '[data-igc-who] [data-igc-names]{margin-left:10px}',
-    '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{overflow-y:auto !important;justify-content:flex-start}[data-igc-cards]{grid-template-columns:1fr}[data-igc-nav] a:not(:last-child){display:none}}'
+    '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{overflow-y:auto !important;justify-content:flex-start}[data-igc-nav] a:not(:last-child){display:none}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 })();

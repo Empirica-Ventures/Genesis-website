@@ -146,8 +146,9 @@ The look is "exactly the reference's styling, in our colour theme" (the owner's 
 blue pills and buttons, and large regular-weight headlines. **Teal slides** (`DARK`: objectives, components, prophetic
 pedagogy, skills in action) have the headline on the left and, on the right, the boxes as plain features under a
 four-part Pacific blue mark. **First slide** (`[data-igc]`): a floating pill nav (logo, three slide links, Feedback), a
-centred headline "Genesis Ignite at <school>", the date, "Start the session", and three cards (Today's topics as tilted
-tags, two figures from the session, and the Section 01 question with the facilitators' initials). **No facilitator
+centred headline "Genesis Ignite at <school>" and the date, and nothing else (the owner removed the button and cards).
+Slides are **moved with the keyboard** (the owner asked): no on-screen arrows on the deck or in an opened box (their
+counters stay), and no voice control (removed at the owner's request). **No facilitator
 photos** and no agenda boxes (the owner removed them). Subject Mapping has a wide training photo
 (`assets/images/genesis-ignite/hero.webp`). No on-page instructions ("click to open", key hints): the owner asked for
 none. Every arrow is the owner's arrow icon, `<i class="ges-arr">` (a CSS mask in `zoom-boxes.js`; it points left,
@@ -157,8 +158,8 @@ Experience" Padlet, in Section 01's Reflect box) and `qr-feedback.png` (the feed
 box). Each shows small in its box and large beside the text when the box opens (`data-zoom-split`).
 
 It is a **tab deck** (`tools/snippets/ignite-deck.js`, added by `patch_page('Genesis Ignite')`): each `<section>` of
-`main[data-ig-deck]` is one full screen, with **no bar at the top** (the owner asked for it to be removed), only ← / →
-buttons with a counter and the section's name (`data-ig-title`) at the bottom right. Arrow Left / Right (also Page Up / Down, Home / End, a finger swipe, the agenda links) move between tabs
+`main[data-ig-deck]` is one full screen, with **no bar at the top** (the owner asked for it to be removed), only a
+counter and the section's name (the Booklet also has ← / → buttons) (`data-ig-title`) at the bottom right. Arrow Left / Right (also Page Up / Down, Home / End, a finger swipe, the agenda links) move between tabs
 with a slide in the direction of travel; the heading and boxes rise in each time. The URL hash follows the tab
 (`/genesis-ignite#s04` opens Section 04). Each tab is zoomed down to fit the screen, so nothing scrolls on a laptop or
 projector; phones narrower than 760px scroll inside a long tab instead. Two soft glows wander round each tab at random
@@ -204,13 +205,6 @@ chapter bar (`[data-wt-jump]`), the window and its behaviour are in `tools/snipp
 stays hidden in the section and is copied into the window on opening. No close button with a mouse (like the other
 windows): Esc or a click outside closes it, Arrow Left / Right step through the chapters and close it past either end,
 up / down and Page keys scroll; touch screens get a back arrow. Edit the wording there when the document changes.
-
-**Voice control** (`tools/snippets/ignite-voice.js`, asked for by the owner): a "Voice control" button at the bottom
-left listens with the browser's speech recognition (Chrome / Edge, `en-PK`, needs internet; not shown elsewhere).
-Commands work from anywhere ("next slide", "previous slide", "go to four corners", "section five", "start the break",
-"we're back", "close this", "stop listening"); topic following moves only to the **next** tab, when one sentence has a
-lead-in ("now", "let's", "moving on"…) and that tab's topic (`TOPICS`; update it when tabs change). It moves the deck
-through `window.__gesDeck` (ignite-deck.js). Off by default.
 
 Tea break: the Break tab's "Start 15-minute timer" button (`[data-ig-break-start]`) opens the timer full screen: the
 time in the centre inside an animated ring that runs down, with Pause / Resume (also Space), Restart and Minimise

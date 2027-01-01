@@ -1,6 +1,7 @@
-// Genesis Ignite theme (window.__gesIgniteTheme), from the owner's reference: a charcoal page, a cream sheet per
-// slide with a dark photo header, sage accents; and its own slide change, the next sheet rising over the last.
-// The build also turns the deck's teal / blue into charcoal / sage (`ignite_recolor`), so colours here are the new ones.
+// Genesis Ignite theme (window.__gesIgniteTheme), laid out like the owner's reference (a clean agency site) in Genesis
+// colours: off-white slides with white cards, a floating pill bar and a centred headline on the first, and full
+// stormy-teal slides with a big headline on the left and icon features on the right. Its own slide change: the next
+// slide rises over the last.
 (function () {
   if (window.__gesIgniteTheme) return;
   window.__gesIgniteTheme = 1;
@@ -15,72 +16,95 @@
     setTimeout(function () { b.cancel(); }, 900);
     return [a, b];
   };
-  var INK = '#1B1A17', PAPER = '#FBFBF7', CARD = '#F1F0E9', LINE = '#E1DFD4', SAGE = '#B5C98E', MOSS = '#5F7340';
-  var D = 'html.ig-deck main[data-ig-deck] ', IN = D + '> section:not(#top) > [data-parallax-inner]', HEAD = IN + ' > div:first-child';
+  var TEAL = '#0F6B66', BLUE = '#3BC0D5', CORAL = '#F16356', INK = '#0B2B29', BG = '#F4F5F5', GREY = '#4F6361';
+  // the reference's four-part marks, in Pacific blue
+  function mark(d) { return 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\' fill=\'%233BC0D5\'%3E' + d + '%3C/svg%3E")'; }
+  var Q = function (x, y, r) { return '%3Crect x=\'' + x + '\' y=\'' + y + '\' width=\'18\' height=\'18\' rx=\'' + r + '\'/%3E'; };
+  var MARKS = [
+    mark('%3Cpath d=\'M0 0h6a12 12 0 0 1 12 12v6H0zM40 0v18H22v-6A12 12 0 0 1 34 0zM0 22h18v18H0zM22 22h6a12 12 0 0 1 12 12v6H22z\'/%3E'),
+    mark(Q(0, 0, 9) + Q(22, 0, 2) + Q(0, 22, 2) + Q(22, 22, 9)),
+    mark('%3Cpath d=\'M0 0h18v6A12 12 0 0 1 6 18H0zM22 0h18v18H22zM0 22h18v18H0zM40 22v6a12 12 0 0 1-12 12h-6V34a12 12 0 0 1 12-12z\'/%3E'),
+    mark(Q(0, 0, 9) + Q(22, 0, 9) + Q(0, 22, 9) + Q(22, 22, 9))
+  ];
+  var D = 'html.ig-deck main[data-ig-deck] ';
+  var IN = D + '> section:not(#top) > [data-parallax-inner]', HEAD = IN + ' > div:first-child';
+  var DARK = ['#objectives', '#s03', '#s06', '#s08'];
+  function dark(rest) { return DARK.map(function (id) { return D + '> section' + id + rest; }).join(','); }
   var css = [
-    'html.ig-deck body{background:' + INK + '}',
-    D + '> section{background:' + INK + ' !important;padding:clamp(8px,1.6vh,18px) clamp(8px,1.4vw,22px) 82px !important;justify-content:stretch}',
+    D + '> section{background:' + BG + ' !important;padding:clamp(20px,4vh,48px) clamp(20px,4vw,56px) 88px !important}',
     D + '.ig-glow,' + D + '[data-ig-orb],' + D + '[data-ig-ring],' + D + '[data-ig-arc]{display:none !important}',
-    // the footer strip the controls sit on
-    'html.ig-deck body::after{content:"";position:fixed;left:50%;bottom:22px;width:150px;height:40px;margin-left:-75px;z-index:1500;background:url(/assets/images/genesis-grade-4/logo-white.webp) center/contain no-repeat;opacity:.75;pointer-events:none}',
-    '@media (max-width:760px){html.ig-deck body::after{display:none}}',
-    D + '> section > [data-parallax-inner]{flex:1 0 auto !important;max-width:none !important;box-sizing:border-box;margin:0 !important;border-radius:28px;background:' + PAPER + ';color:' + INK + '}',
-    IN + '{padding:clamp(14px,2.2vh,24px) !important;gap:clamp(12px,2vh,22px) !important;align-content:stretch;align-items:stretch !important}',
-    IN + ' > div:nth-child(n+2){justify-content:center}',
-    // the dark photo header
-    HEAD + '{position:relative;isolation:isolate;border-radius:20px;overflow:hidden;color:#FFFFFF;padding:clamp(18px,3vh,34px) clamp(20px,2.6vw,40px) !important;justify-content:flex-end;background:linear-gradient(90deg,rgba(20,19,15,.94) 0%,rgba(20,19,15,.82) 45%,rgba(20,19,15,.5) 100%),url(/assets/images/genesis-ignite/band.webp) center 40%/cover}',
-    HEAD + ' h2{margin:0 !important}',
-    HEAD + ' h2 span{color:#FFFFFF !important;font-size:clamp(34px,4.6vw,66px) !important;line-height:1.04 !important;letter-spacing:-0.03em !important}',
-    HEAD + ' h2 [data-ig-thin]{font-weight:300}',
-    HEAD + ' h2 [data-ig-bold]{font-weight:900}',
-    HEAD + ' p,' + HEAD + ' p strong{color:#FFFFFF !important}',
-    D + '[data-ig-pill]{align-self:flex-start;width:fit-content;background:' + SAGE + ';color:' + INK + ';border:0;box-shadow:none}',
+    D + '> section > [data-parallax-inner]{color:' + INK + '}',
+    IN + '{gap:clamp(14px,2.6vh,30px) !important}',
+    // flat, as in the reference: no moving grid, no wandering glow in the boxes
+    D + '[data-teal-grid],' + D + '[data-zoom]::before{display:none !important}',
+    // headlines: one calm weight, tight and large, dark
+    D + '[data-ig-head] span{color:' + INK + ' !important;font-weight:400 !important;font-size:clamp(34px,4.8vw,68px) !important;line-height:1.06 !important;letter-spacing:-0.035em !important}',
+    D + '> section:not(#top) h3{letter-spacing:-0.015em}',
+    D + '[data-ig-pill]{align-self:flex-start;width:fit-content;background:' + BLUE + ';color:' + INK + ';border:0;box-shadow:none;font-weight:700}',
     D + '[data-ig-pill]::before{display:none}',
-    // cards: cream ones, and charcoal feature ones
-    D + '[data-zoom]{border-radius:18px}',
-    'html [data-ig-deck] [data-glass="blue"]{background:' + CARD + ';border:1px solid ' + LINE + ';box-shadow:none;color:' + INK + '}',
-    'html [data-ig-deck] [data-glass="blue"]:hover{background:#E8EBD9;border-color:' + SAGE + '}',
-    'html [data-ig-deck] [data-glass="teal"],html [data-ig-deck] [data-glass="solid"]{background:' + INK + ';border:1px solid ' + INK + ';box-shadow:none;color:#FFFFFF}',
-    'html [data-ig-deck] [data-glass="teal"]:hover,html [data-ig-deck] [data-glass="solid"]:hover{background:#35342D;border-color:' + SAGE + '}',
-    D + '[data-glass="blue"] [data-zk],' + D + '[data-glass="blue"] h3 span[style*="color"]{color:' + MOSS + ' !important}',
-    HEAD + ' [data-zoom]{background:' + PAPER + ' !important;border-color:' + PAPER + ' !important;color:' + INK + ' !important}',
-    HEAD + ' [data-zoom] h3{color:' + INK + ' !important}',
-    HEAD + ' [data-zoom] [data-zk]{color:' + MOSS + ' !important}',
-    // sage buttons carry charcoal text, as in the reference
-    D + '[data-ig-btn],' + D + '[data-ig-exp],' + D + '[data-wt-open]{background:' + SAGE + ' !important;color:' + INK + ' !important;border-color:' + SAGE + ' !important;box-shadow:none !important}',
-    D + '[data-ig-deck] strong{color:' + MOSS + '}',
-    '.ig-ctl{background:' + PAPER + ' !important;color:' + INK + ' !important;box-shadow:none !important}',
-    '.ig-ctl button{background:' + INK + ' !important;color:#FFFFFF}',
-    '.ig-ctl button:hover{background:' + SAGE + ' !important;color:' + INK + '}',
-    '.ig-voice button{background:' + PAPER + ';color:' + INK + ';border:0;box-shadow:none}',
-    D + '#s10 > [data-parallax-inner] > div:nth-child(2) h2{color:' + INK + ' !important}',
-    D + '#break > [data-parallax-inner] > div:nth-child(2) > span{color:' + MOSS + ' !important}',
-    // charcoal, not white, text on the sage panel of an opened box
-    'html [style*="background:#B5C98E"],html [style*="background:#B5C98E"] *,html [style*="background: rgb(181, 201, 142)"],html [style*="background: rgb(181, 201, 142)"] *{color:' + INK + ' !important}',
-    // first slide: the photo, then a cream sheet drawn up over it
-    '[data-igx]{display:flex !important;flex-direction:column;height:calc(100vh - 82px - clamp(8px,1.6vh,18px));min-height:520px;overflow:hidden;background:' + PAPER + '}',
-    '[data-igx-photo]{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(16px,2.4vh,28px) clamp(20px,3vw,48px) clamp(40px,6vh,64px);color:#FFFFFF;isolation:isolate}',
-    '[data-igx-photo]::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,19,15,.9) 0%,rgba(20,19,15,.62) 45%,rgba(20,19,15,.12) 100%),url(/assets/images/genesis-ignite/hero.webp) center 35%/cover;animation:igx-zoom 18s ease-in-out infinite alternate}',
-    '@keyframes igx-zoom{to{transform:scale(1.07)}}',
-    '[data-igx-top]{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px;font-weight:700}',
-    '[data-igx-top] img{width:clamp(130px,12vw,180px);height:auto}',
-    '[data-igx-top] span:last-child{background:#FFFFFF;color:' + INK + ';border-radius:999px;padding:9px 18px;font-weight:900}',
-    '[data-igx] h1{margin:0;font-size:clamp(46px,min(8vw,12vh),124px);font-weight:900;line-height:.98;letter-spacing:-0.035em;color:#FFFFFF}',
-    '[data-igx-school]{margin:10px 0 0;font-size:clamp(20px,min(2.6vw,4vh),36px);font-weight:300}',
-    '[data-igx-go]{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(12px,2.2vh,22px);padding:0 26px;height:48px;border-radius:999px;background:' + SAGE + ';color:' + INK + ';font-size:15px;font-weight:900;text-decoration:none;transition:transform 250ms ease,background-color 250ms ease}',
-    '[data-igx-go]:hover{transform:translateY(-3px);background:#FFFFFF}',
-    '[data-igx-sheet]{position:relative;margin-top:-28px;border-radius:28px 28px 0 0;background:' + PAPER + ';display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:clamp(16px,3vw,48px);padding:clamp(16px,2.8vh,30px) clamp(20px,3vw,48px) clamp(14px,2.2vh,24px);color:' + INK + '}',
-    '[data-igx-label]{display:block;margin-bottom:10px;font-size:13px;font-weight:700;color:#85837A}',
-    '[data-igx-sheet] ul{margin:0;padding:0;list-style:none;font-size:clamp(13px,1.9vh,16px);font-weight:700;line-height:1.65}',
-    '[data-igx-sheet] li::before{content:"·";margin-right:9px;color:' + MOSS + ';font-weight:900}',
-    '[data-igx-sheet] h2{margin:0;font-size:clamp(22px,min(2.2vw,3.6vh),32px);font-weight:900;line-height:1.08;letter-spacing:-0.02em}',
-    '[data-igx-date]{display:inline-flex;margin-top:14px;padding:11px 20px;border-radius:999px;background:' + INK + ';color:#FFFFFF;font-size:14px;font-weight:900}',
-    '[data-igx-card]{border-radius:20px;background:' + INK + ';color:#FFFFFF;padding:clamp(16px,2.6vh,28px) clamp(18px,2vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:12px}',
-    '[data-igx-card] h2{color:#FFFFFF}',
-    '@media (max-width:760px){[data-igx-top] span:nth-of-type(1):not(:last-child){display:none}[data-igx-top] span:last-child{white-space:nowrap}}',
-    '[data-igx-card] p{margin:0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.75)}',
-    '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{overflow-y:auto !important}[data-igx]{height:auto}[data-igx-photo]{min-height:430px}[data-igx-sheet]{grid-template-columns:1fr}}',
-    '@media (prefers-reduced-motion:reduce){[data-igx-photo]::before{animation:none}}'
+    // white cards, and solid teal feature cards
+    D + '[data-zoom]{border-radius:16px}',
+    'html [data-ig-deck] [data-glass="blue"]{background:#FFFFFF;border:1px solid transparent;box-shadow:none;color:' + INK + '}',
+    'html [data-ig-deck] [data-glass="blue"]:hover{background:#FFFFFF;border-color:' + BLUE + '}',
+    'html [data-ig-deck] [data-glass="teal"],html [data-ig-deck] [data-glass="solid"]{background:' + TEAL + ';border:1px solid ' + TEAL + ';box-shadow:none}',
+    D + '[data-ig-btn],' + D + '[data-ig-exp],' + D + '[data-wt-open]{background:' + BLUE + ' !important;color:' + INK + ' !important;border-color:' + BLUE + ' !important;box-shadow:none !important}',
+    D + '#break > [data-parallax-inner] > div:nth-child(2){background:#FFFFFF !important;border:0 !important;box-shadow:none !important}',
+    // teal slides: headline on the left, marked features on the right
+    dark('') + '{background:' + TEAL + ' !important}',
+    '@media (min-width:761px){' + dark(' > [data-parallax-inner]') + '{display:grid !important;grid-template-columns:minmax(0,.85fr) minmax(0,2fr) !important;column-gap:clamp(28px,4vw,64px) !important;align-items:center !important;align-content:center}',
+    dark(' > [data-parallax-inner] > div:first-child') + '{grid-column:1;grid-row:1 / span 4;display:flex !important;flex-direction:column;align-items:flex-start !important;justify-content:center !important;gap:20px !important}',
+    dark(' > [data-parallax-inner] > :not(:first-child)') + '{grid-column:2}',
+    D + '#objectives > [data-parallax-inner] > div:nth-child(2),' + D + '#s08 > [data-parallax-inner] > div:nth-child(2){display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px 28px !important}',
+    D + '#s03 div:has(> [data-zoom] + [data-zoom] + [data-zoom]),' + D + '#s06 div:has(> [data-zoom] + [data-zoom] + [data-zoom]){grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px 28px !important}}',
+    dark(' [data-ig-head] span') + ',' + dark(' h3') + ',' + dark(' p') + '{color:#FFFFFF !important}',
+    // the features: no card, the mark above the words
+    dark(' [data-parallax-inner] > div:not(:first-child) [data-zoom]') + '{display:block !important;background:' + MARKS[0] + ' 0 14px/34px 34px no-repeat !important;border:0 !important;border-radius:0;padding:62px 0 16px !important;color:#FFFFFF !important;min-height:0 !important}',
+    MARKS.map(function (m, i) { return i ? dark(' [data-parallax-inner] > div:not(:first-child) [data-zoom]:nth-child(4n+' + (i + 1) + ')') + '{background-image:' + m + ' !important}' : ''; }).join(''),
+    dark(' [data-parallax-inner] > div:not(:first-child) [data-zoom] *') + '{color:#FFFFFF !important;text-align:left !important}',
+    D + '#objectives [data-zoom] > span:first-child,' + D + '#s08 [data-zoom] > span:first-child{display:none !important}',
+    // the instruction card under a teal slide's headline
+    dark(' [data-parallax-inner] > div:first-child [data-zoom]') + '{background:#FFFFFF !important;border:0 !important;color:' + INK + ' !important;width:100%;box-sizing:border-box;flex:none !important}',
+    dark(' [data-parallax-inner] > div:first-child [data-zoom] h3') + '{color:' + INK + ' !important}',
+    // subject mapping: a wide photo under the headline
+    '[data-igl-photo]{grid-column:1 / -1;height:clamp(200px,42vh,460px);border-radius:16px;background:url(/assets/images/genesis-ignite/hero.webp) center 40%/cover}',
+    // the bar, like the reference\'s floating nav
+    '.ig-ctl{background:' + TEAL + ' !important;box-shadow:0 0 0 1px rgba(255,255,255,.22) !important}',
+    '.ig-ctl button:hover{background:' + BLUE + ' !important;color:' + INK + '}',
+    '.ig-voice button{box-shadow:none}',
+    // first slide
+    '[data-igc]{display:flex !important;flex-direction:column;align-items:center;gap:clamp(10px,2vh,24px);max-width:1120px;margin:0 auto !important;text-align:center}',
+    '[data-igc-nav]{display:flex;align-items:center;gap:clamp(12px,2vw,30px);background:' + TEAL + ';color:#FFFFFF;border-radius:999px;padding:7px 7px 7px 24px;font-size:13px;font-weight:700}',
+    '[data-igc-nav] img{width:104px;height:auto;padding-right:clamp(12px,2vw,30px);border-right:1px solid rgba(255,255,255,.35)}',
+    '[data-igc-nav] a{color:#FFFFFF;text-decoration:none}',
+    '[data-igc-nav] a:hover{color:' + BLUE + '}',
+    '[data-igc-nav] a:last-child{background:' + BLUE + ';color:' + INK + ';border-radius:999px;padding:9px 18px}',
+    '[data-igc] h1{margin:clamp(4px,2.4vh,30px) 0 0;font-size:clamp(38px,min(7vw,10.5vh),100px);font-weight:400;line-height:1.04;letter-spacing:-0.045em;color:' + INK + '}',
+    '[data-igc] h1 svg{width:.62em;height:.62em;margin-left:.22em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}',
+    '[data-igc-sub]{margin:0;max-width:640px;font-size:clamp(14px,2.1vh,18px);line-height:1.5;color:' + GREY + '}',
+    '[data-igc-go]{display:inline-flex;align-items:center;gap:16px;padding:6px 6px 6px 24px;border-radius:999px;background:' + BLUE + ';color:' + INK + ';font-size:15px;font-weight:700;text-decoration:none}',
+    '[data-igc-go] span{width:36px;height:36px;border-radius:50%;background:' + TEAL + ';color:#FFFFFF;display:flex;align-items:center;justify-content:center;transition:transform 300ms ease}',
+    '[data-igc-go]:hover span{transform:rotate(45deg)}',
+    '[data-igc-cards]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;margin-top:clamp(4px,2.4vh,30px);text-align:left}',
+    '[data-igc-card]{background:#FFFFFF;border-radius:16px;padding:clamp(14px,2.4vh,24px);color:' + INK + '}',
+    '[data-igc-card] h2{margin:0;font-size:22px;font-weight:400;letter-spacing:-0.02em}',
+    '[data-igc-tags]{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px;margin-top:clamp(12px,3vh,34px)}',
+    '[data-igc-tags] span{padding:6px 14px;border-radius:999px;border:1px solid ' + TEAL + ';font-size:14px;background:#FFFFFF;white-space:nowrap}',
+    '[data-igc-tags] span:nth-child(odd){background:' + TEAL + ';color:#FFFFFF}',
+    '[data-igc-tags] span:nth-child(3n+2){transform:rotate(-4deg)}',
+    '[data-igc-tags] span:nth-child(3n){transform:rotate(7deg)}',
+    '[data-igc-tags] span:nth-child(4){background:' + CORAL + ';border-color:' + CORAL + ';color:#FFFFFF;transform:rotate(-2deg)}',
+    '[data-igc-stats]{display:grid;grid-template-rows:1fr 1fr;gap:18px}',
+    '[data-igc-stats] b{display:block;font-size:clamp(30px,5vh,46px);font-weight:400;line-height:1;letter-spacing:-0.04em}',
+    '[data-igc-stats] p{margin:6px 0 0;font-size:13px;line-height:1.5}',
+    '[data-igc-stats] > div:first-child{background:' + TEAL + ';color:#FFFFFF}',
+    '[data-igc-quote]{display:flex;flex-direction:column;justify-content:space-between;gap:10px}',
+    '[data-igc-quote] i{font-style:normal;font-size:52px;font-weight:900;line-height:.6;height:24px;color:' + TEAL + '}',
+    '[data-igc-quote] p{margin:0;font-size:clamp(17px,2.6vh,22px);line-height:1.3;letter-spacing:-0.015em}',
+    '[data-igc-who]{display:flex;align-items:center;font-size:12px;color:' + GREY + '}',
+    '[data-igc-who] b{width:34px;height:34px;border-radius:50%;background:' + TEAL + ';color:#FFFFFF;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px}',
+    '[data-igc-who] b + b{margin-left:-10px;background:' + BLUE + ';color:' + INK + '}',
+    '[data-igc-who] [data-igc-names]{margin-left:10px}',
+    '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{overflow-y:auto !important;justify-content:flex-start}[data-igc-cards]{grid-template-columns:1fr}[data-igc-nav] a:not(:last-child){display:none}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 })();

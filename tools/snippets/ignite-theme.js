@@ -1,5 +1,5 @@
 // Genesis Ignite theme (window.__gesIgniteTheme), laid out like the owner's reference (a clean agency site) in Genesis
-// colours: off-white slides with white cards, a centred headline and partner logos on the first, and full
+// colours: off-white slides with white cards, a cover on the first (words left, shaped photo right), and full
 // stormy-teal slides with a big headline on the left and icon features on the right. Its own slide change: the next
 // slide rises over the last.
 (function () {
@@ -113,20 +113,40 @@
     T('.zx-tint') + '{background:' + TEAL + ' !important}',
     T('.zx-card') + ',' + T('.zx-t') + '{color:#FFFFFF}',
     T('.zx-b') + '{color:' + INK + '}',
-    // first slide
-    '[data-igc]{display:flex !important;flex-direction:column;align-items:center;gap:clamp(10px,2vh,24px);max-width:1120px;margin:0 auto !important;text-align:center}',
-    '[data-igc] h1{margin:clamp(4px,2.4vh,30px) 0 0;font-size:clamp(38px,min(7vw,10.5vh),100px);font-weight:400;line-height:1.04;letter-spacing:-0.045em;color:' + INK + '}',
-    '[data-igc] h1 svg{width:.62em;height:.62em;margin-left:.22em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}',
-    '[data-igc-sub]{margin:0;max-width:640px;font-size:clamp(14px,2.1vh,18px);line-height:1.5;color:' + GREY + '}',
-    // the two logos, side by side as partners
-    '[data-igc-partners]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(8px,3vh,36px)}',
-    '[data-igc-plabel]{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:' + GREY + '}',
-    '[data-igc-partners] > div{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,44px);background:#FFFFFF;border-radius:20px;padding:clamp(14px,2.4vh,24px) clamp(22px,3.5vw,52px)}',
-    '[data-igc-logo]{display:block;background-position:center;background-size:contain;background-repeat:no-repeat}',
-    '[data-igc-logo="genesis"]{width:clamp(130px,19vw,264px);height:clamp(40px,10vh,76px);background-image:url(/assets/images/genesis-booklet/logo.png)}',
-    '[data-igc-logo="school"]{width:clamp(110px,14vw,190px);height:clamp(90px,18vh,165px)}',
-    '[data-igc-partners] i{font-style:normal;font-size:clamp(24px,4vh,36px);font-weight:300;color:' + GREY + '}',
-    '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{overflow-y:auto !important;justify-content:flex-start}}'
+    // first slide, laid out as the owner's cover reference: words on the left, a shaped photo on the right, a teal
+    // note card in its notch
+    D + '> section#top{padding:0 !important;background:#FFFFFF !important}',
+    D + '> section#top > [data-parallax-inner]{position:relative;width:100%;height:100vh;min-height:520px;margin:0 !important;overflow:hidden;color:' + INK + '}',
+    '[data-igc-photo]{position:absolute;top:0;right:0;bottom:0;width:43.5%;background:url(/assets/images/genesis-ignite/hero.webp) 14% center/cover;-webkit-clip-path:url(#igc-shape);clip-path:url(#igc-shape)}',
+    '[data-igc-frame]{position:absolute;border:2px solid #E4E9E9;border-radius:32px}',
+    '[data-igc-frame="top"]{left:37%;width:15%;top:-6%;height:23.5%}',
+    '[data-igc-frame="bottom"]{left:43%;width:14%;bottom:-6%;height:25%}',
+    '[data-igc-brand]{position:absolute;left:7%;top:6%;display:flex;align-items:center;gap:clamp(10px,1.4vw,22px)}',
+    '[data-igc-brand] i{font-style:normal;font-size:24px;color:' + GREY + '}',
+    '[data-igc-logo]{display:block;background-position:left center;background-size:contain;background-repeat:no-repeat}',
+    '[data-igc-logo="genesis"]{width:clamp(110px,13vw,200px);height:clamp(36px,8vh,62px);background-image:url(/assets/images/genesis-booklet/logo.png)}',
+    '[data-igc-logo="school"]{width:clamp(54px,11vh,104px);height:clamp(48px,11vh,96px);background-position:center}',
+    D + '#top h1{position:absolute;left:7%;top:23%;margin:0;font-family:Poppins,var(--font-sans,Lato,sans-serif);font-size:min(13.4vh,8vw);font-weight:700;line-height:1.02;letter-spacing:-0.025em;color:' + TEAL + '}',
+    '[data-igc-go]{position:absolute;left:7%;top:66%;display:inline-flex;align-items:center;gap:clamp(18px,2.6vw,40px);height:clamp(44px,9vh,76px);padding:0 clamp(8px,1.2vh,12px) 0 clamp(22px,2.6vw,40px);border-radius:999px;background:' + BLUE + ';color:' + INK + ';font-size:clamp(15px,2.5vh,22px);font-weight:900;text-decoration:none}',
+    '[data-igc-go] span{width:clamp(30px,6.4vh,54px);height:clamp(30px,6.4vh,54px);border-radius:50%;background:' + TEAL + ';color:#FFFFFF;display:flex;align-items:center;justify-content:center;transition:transform 300ms ease}',
+    '[data-igc-go]:hover span{transform:translateX(4px)}',
+    '[data-igc-by]{position:absolute;left:7%;bottom:5%;max-width:43%;flex-wrap:wrap;row-gap:10px;display:flex;gap:clamp(20px,3vw,48px);font-size:clamp(13px,2.2vh,19px)}',
+    '[data-igc-by] b{display:block;margin-bottom:4px;color:' + TEAL + ';font-weight:900}',
+    '[data-igc-by] span{display:block;line-height:1.45}',
+    '[data-igc-note]{position:absolute;left:51.5%;top:58.5%;width:22%;height:35%;box-sizing:border-box;border-radius:28px;background:' + TEAL + ';color:#FFFFFF;padding:clamp(16px,3.4vh,32px) clamp(16px,1.8vw,30px)}',
+    '[data-igc-note] p{margin:0;font-size:min(3.5vh,1.9vw);line-height:1.38}',
+    '[data-igc-note] em{font-style:normal;color:' + BLUE + '}',
+    '[data-igc-note] > span{position:absolute;right:6%;bottom:7%;width:clamp(36px,8vh,64px);height:clamp(36px,8vh,64px);border-radius:18px 18px 24px 18px;background:' + CORAL + ';display:flex;align-items:center;justify-content:center}',
+    '[data-igc-note] svg{width:48%;height:48%;fill:none;stroke:#FFFFFF;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+    // squarer screens: the button a little higher, clear of the wrapped details
+    '@media (min-width:761px) and (max-aspect-ratio:3/2){[data-igc-go]{top:60%}}',
+    // phones: the same pieces, one under another
+    '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{overflow-y:auto !important;justify-content:flex-start}',
+    D + '> section#top > [data-parallax-inner]{height:auto;box-sizing:border-box;width:100% !important;max-width:100% !important;display:flex !important;flex-direction:column;align-items:flex-start;gap:20px;padding:24px 22px 40px}',
+    D + '#top h1,[data-igc-brand],[data-igc-go],[data-igc-by],[data-igc-note],[data-igc-photo]{position:static}',
+    D + '#top h1{font-size:52px}',
+    '[data-igc-frame]{display:none}[data-igc-photo]{order:5;width:100%;height:280px;border-radius:28px;-webkit-clip-path:none;clip-path:none}',
+    '[data-igc-by]{max-width:100%}[data-igc-note]{width:100%;height:auto;order:6;position:relative;padding-bottom:84px}[data-igc-note] p{font-size:18px}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 })();

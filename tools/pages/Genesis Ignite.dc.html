@@ -93,12 +93,24 @@
 
   <section id="top" data-ig-tab="Start" data-ig-title="Welcome" data-screen-label="Genesis Ignite" style="position:relative; overflow:hidden; margin:0 auto; box-sizing:border-box; width:100%;">
     <div data-parallax-inner="" data-no-motion="" data-igc="">
-      <h1 data-ig-rise="">Genesis Ignite at<br>{{ session.school }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></h1>
-      <p data-ig-rise="" data-igc-sub="">A teacher training session on Structured Project-Based Learning. {{ whenLabel }}</p>
-      <sc-if value="{{ schoolLogo }}" hint-placeholder-val="{{ true }}"><div data-ig-rise="" data-igc-partners="">
-        <span data-igc-plabel="">In partnership</span>
-        <div><span data-igc-logo="genesis" role="img" aria-label="Genesis Education Solutions"></span><i aria-hidden="true">×</i><span data-igc-logo="school" role="img" aria-label="{{ session.school }}" style="background-image:url({{ schoolLogo }})"></span></div>
-      </div></sc-if>
+      <svg width="0" height="0" aria-hidden="true" style="position:absolute;"><clipPath id="igc-shape" clipPathUnits="objectBoundingBox"><path d="M0 0H1V1H.462V.575Q.462 .535 .408 .535H.055Q0 .535 0 .495Z"/></clipPath></svg>
+      <span data-igc-frame="top" aria-hidden="true"></span>
+      <span data-igc-frame="bottom" aria-hidden="true"></span>
+      <div data-igc-photo="" role="img" aria-label="Teachers working together at a Genesis Ignite session"></div>
+      <div data-ig-rise="" data-igc-brand="">
+        <span data-igc-logo="genesis" role="img" aria-label="Genesis Education Solutions"></span>
+        <sc-if value="{{ schoolLogo }}" hint-placeholder-val="{{ true }}"><i aria-hidden="true">×</i><span data-igc-logo="school" role="img" aria-label="{{ session.school }}" style="background-image:url({{ schoolLogo }})"></span></sc-if>
+      </div>
+      <h1 data-ig-rise="">Genesis<br>Ignite<br>Training</h1>
+      <a data-ig-rise="" href="#objectives" data-igc-go="">Start the session <span><i class="ges-arr" data-dir="r" aria-hidden="true"></i></span></a>
+      <div data-ig-rise="" data-igc-by="">
+        <div><b>Presented by:</b><span>{{ presenters }}</span></div>
+        <div><b>Presented to:</b><span>{{ session.school }}</span><sc-if value="{{ whenLabel }}" hint-placeholder-val="{{ true }}"><span>{{ whenLabel }}</span></sc-if></div>
+      </div>
+      <div data-ig-rise="" data-igc-note="">
+        <p>Structured Project-Based Learning for your <em>growing classrooms</em></p>
+        <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span>
+      </div>
     </div>
   </section>
 
@@ -577,7 +589,7 @@ class Component extends DCLogic {
       ['Example', ['Design a rainwater harvesting system for our school.', 'Why do leaves change color in autumn?', 'Build a bridge using engineering principles.', 'Solve worksheet problems on fractions.']]
     ];
     return {
-      session, facilitatorsLabel, whenLabel, schoolLogo: session.schoolLogo ? '/assets/images/genesis-ignite/' + session.schoolLogo : '',
+      session, facilitatorsLabel, whenLabel, presenters: session.facilitators.filter(Boolean).join(' & ') || 'Team Genesis', schoolLogo: session.schoolLogo ? '/assets/images/genesis-ignite/' + session.schoolLogo : '',
       closingLabel: ['Genesis Ignite 2026-27', session.school, whenLabel].filter(Boolean).join(' · '),
       agenda: sections.map((t, i) => ({ n: pad(i + 1), t, href: '#s' + pad(i + 1) })),
       objectives: [

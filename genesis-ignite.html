@@ -914,15 +914,6 @@
     glowT = setTimeout(wander, 4200 + Math.random() * 2600);
   }
 
-  // for voice control (ignite-voice.js)
-  window.__gesDeck = {
-    go: function (i, dir) { go(i, dir); },
-    index: function () { return cur; },
-    ids: function () { return panels.map(function (p) { return p.id; }); },
-    title: function (i) { return panels[i] ? title(panels[i]) : ''; },
-    back: function () { if (timer.el) finish(); }
-  };
-
   // keyboard, links, swipes
   function zoomOpen() { return window.__gesZoomOpen && window.__gesZoomOpen(); }
   document.addEventListener('keydown', function (e) {
@@ -1299,159 +1290,6 @@
   }, true);
 })();
 </script>
-<script>// Genesis Ignite voice control (window.__gesIgniteVoice): a microphone button that listens with the browser's own
-// speech recognition (Chrome / Edge; the audio goes to the browser maker's servers) and moves the deck.
-// 1. Commands, from anywhere: "next slide", "previous slide", "go to four corners", "section five", "start the break",
-//    "we're back", "close this", "stop listening".
-// 2. Topic following, only ever to the NEXT tab: a lead-in ("now", "let's", "moving on"...) and that tab's topic in
-//    the same sentence, so a passing mention of a topic doesn't move the slides.
-// Off until the button is pressed; the arrow keys keep working. The button isn't shown if the browser can't listen.
-(function () {
-  if (window.__gesIgniteVoice) return;
-  window.__gesIgniteVoice = 1;
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return;
-
-  // what each tab is called when spoken (first entry is the one shown on screen)
-  var TOPICS = {
-    top: ['welcome', 'first slide', 'the start', 'agenda'],
-    objectives: ['learning objectives', 'objectives', 'by the end of today', 'goals'],
-    s01: ['best class'],
-    s02: ['pbl or not', 'is it pbl', 'scenario', 'scenarios'],
-    s03: ['components', 'seven components', '7 components'],
-    s04: ['four corners', '4 corners'],
-    'break': ['tea break', 'break time', 'take a break', 'short break'],
-    s05: ['subject mapping'],
-    s06: ['grow with genesis', 'prophetic', 'pedagogy'],
-    s07: ['21st century skills', 'twenty first century skills', 'century skills'],
-    s08: ['skills in action', 'assessment'],
-    s09: ['role play', 'roleplay', 'walkthrough', 'walk through'],
-    s10: ['debrief', 'closing', 'wrap up']
-  };
-  var LEAD = /\b(now|lets|let us|moving on|move on|moving to|move to|next|we will|well now|turn to|time for|welcome to|shall we|coming to|come to)\b/;
-  var NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
-
-  function norm(s) {
-    return ' ' + String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9 ]+/g, ' ')
-      .replace(/\bp b l\b/g, 'pbl').replace(/\s+/g, ' ').trim() + ' ';
-  }
-  function has(t, phrase) { return t.indexOf(' ' + phrase + ' ') > -1; }
-  function names(t, id) { return (TOPICS[id] || []).some(function (p) { return has(t, p); }); }
-
-  // what a sentence asks for, given the tabs' ids and the one on screen: null, or {do:..., i:...}
-  function understand(heard, ids, cur) {
-    var t = norm(heard), m, i;
-    if (/ (stop listening|stop voice|mic off|microphone off) /.test(t)) return { does: 'stop' };
-    if (/ (close this|close the card|close the window|close it) /.test(t)) return { does: 'close' };
-    if (/ (were back|we are back|everyone is back) /.test(t)) return { does: 'back' };
-    if (/ (start|begin) (the )?(break|timer|break timer) /.test(t)) return { does: 'break' };
-    if (/ next (slide|section|page) /.test(t)) return { does: 'go', i: cur + 1 };
-    if (/ (previous|last) (slide|section|page) | go back( a| one)?( slide| section)? $/.test(t) && !/ (the|in the|from the) last (slide|section|page) /.test(t)) return { does: 'go', i: cur - 1 };
-    if ((m = t.match(/ (?:go to|open|jump to|back to|show) (?:the )?section (\w+) /) || t.match(/^ section (\w+) $/))) {
-      var n = NUM[m[1]] || parseInt(m[1], 10);
-      i = ids.indexOf('s' + (n < 10 ? '0' : '') + n);
-      if (i > -1) return { does: 'go', i: i };
-    }
-    if (/ (go to|jump to|back to|take me to|show me) /.test(t)) {
-      for (i = 0; i < ids.length; i++) if (names(t, ids[i])) return { does: 'go', i: i };
-    }
-    // topic following: a lead-in plus the next tab's topic
-    var next = ids[cur + 1];
-    if (next && LEAD.test(t) && names(t, next)) return { does: 'go', i: cur + 1, followed: true };
-    return null;
-  }
-  window.__gesVoiceUnderstand = understand;
-
-  var css = [
-    '.ig-voice{position:fixed;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vh,20px);z-index:4100;display:flex;align-items:center;gap:10px;font-family:var(--font-sans,Lato,sans-serif)}',
-    '.ig-voice button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;height:54px;padding:0 20px;box-sizing:border-box;border-radius:999px;background:#FFFFFF;color:#0F6B66;border:1px solid rgba(15,107,102,.3);font-size:14px;font-weight:900;box-shadow:0 18px 40px -22px rgba(15,107,102,.8)}',
-    '.ig-voice button:focus-visible{outline:2px solid #3BC0D5;outline-offset:2px}',
-    '.ig-voice svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
-    '.ig-voice.on button{background:#F16356;border-color:#F16356;color:#FFFFFF}',
-    '.ig-voice i{display:none;width:9px;height:9px;border-radius:50%;background:#FFFFFF}.ig-voice.on i{display:block;animation:ig-vp 1.2s ease-in-out infinite}',
-    '@keyframes ig-vp{50%{transform:scale(1.7);opacity:.5}}',
-    '.ig-voice span.say{max-width:min(46vw,460px);padding:9px 16px;border-radius:999px;background:#062C2A;color:#FFFFFF;font-size:13px;font-weight:700;opacity:0;transform:translateY(6px);transition:opacity 250ms ease,transform 250ms ease;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
-    '.ig-voice span.say.show{opacity:1;transform:none}',
-    '@media (max-width:760px){.ig-voice{bottom:72px}.ig-voice b{display:none}.ig-voice button{padding:0 17px}}',
-    '@media (prefers-reduced-motion:reduce){.ig-voice.on i{animation:none}.ig-voice span.say{transition:none}}'
-  ].join('\n');
-  var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
-
-  var box, btn, bubble, rec = null, on = false, hide = null, last = 0, restart = null;
-
-  function say(text, ms) {
-    bubble.textContent = text; bubble.classList.add('show');
-    clearTimeout(hide); hide = setTimeout(function () { bubble.classList.remove('show'); }, ms || 2200);
-  }
-  function key(k) { document.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); }
-  function popup() { return (window.__gesZoomOpen && window.__gesZoomOpen()) || window.__gesWtOpen; }
-
-  function act(a, heard) {
-    var deck = window.__gesDeck, now = Date.now();
-    if (!deck) return;
-    if (a.does === 'stop') { turn(false); say('Voice off'); return; }
-    // one move per breath: a sentence heard twice doesn't skip a slide
-    if (now - last < 2500) return;
-    var timer = document.querySelector('.ig-timer'), showing = timer && timer.style.display !== 'none';
-    // ends the break (running, minimised or over) and moves on, like the button on the "you're late" screen
-    if (a.does === 'back') { if (timer) { deck.back(); last = now; say('Break ended'); } return; }
-    if (a.does === 'close') { if (popup()) { key('Escape'); last = now; say('Closed'); } return; }
-    if (showing) return;
-    if (a.does === 'break') {
-      var s = document.querySelector('[data-ig-break-start]');
-      if (s) { last = now; if (popup()) key('Escape'); s.click(); say('Break timer started'); }
-      return;
-    }
-    if (a.does === 'go') {
-      var ids = deck.ids();
-      if (a.i < 0 || a.i >= ids.length || a.i === deck.index()) return;
-      last = now;
-      if (popup()) key('Escape');
-      deck.go(a.i, a.i > deck.index() ? 1 : -1);
-      say((a.followed ? 'Following you: ' : 'Heard “' + heard.trim() + '” → ') + deck.title(a.i), 2600);
-    }
-  }
-
-  function listen() {
-    rec = new SR();
-    rec.lang = 'en-PK'; rec.continuous = true; rec.interimResults = false; rec.maxAlternatives = 1;
-    rec.onresult = function (e) {
-      if (!on || !window.__gesDeck) return;
-      for (var r = e.resultIndex; r < e.results.length; r++) {
-        if (!e.results[r].isFinal) continue;
-        var heard = e.results[r][0].transcript, a = understand(heard, window.__gesDeck.ids(), window.__gesDeck.index());
-        if (a) act(a, heard);
-      }
-    };
-    rec.onerror = function (e) {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { turn(false); say('Microphone is blocked: allow it in the browser', 5000); }
-      else if (e.error === 'audio-capture') { turn(false); say('No microphone found', 5000); }
-      else if (e.error === 'network') say('Voice needs an internet connection', 4000);
-    };
-    // the browser stops listening after a while or a silence: start again until the button is pressed
-    rec.onend = function () { if (on) restart = setTimeout(function () { if (on) try { rec.start(); } catch (x) { listen(); } }, 400); };
-    try { rec.start(); } catch (x) { /* already starting */ }
-  }
-
-  function turn(v) {
-    on = v; clearTimeout(restart);
-    box.classList.toggle('on', v);
-    btn.setAttribute('aria-pressed', String(v));
-    btn.querySelector('b').textContent = v ? 'Listening' : 'Voice control';
-    if (v) listen(); else if (rec) { try { rec.abort(); } catch (x) { /* not running */ } rec = null; }
-  }
-
-  function build() {
-    if (box || !document.body) return;
-    box = document.createElement('div'); box.className = 'ig-voice';
-    box.innerHTML = '<button type="button" aria-pressed="false" aria-label="Voice control"><i aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg><b>Voice control</b></button><span class="say" role="status"></span>';
-    document.body.appendChild(box);
-    btn = box.querySelector('button'); bubble = box.querySelector('.say');
-    btn.addEventListener('click', function () { turn(!on); btn.blur(); });
-  }
-  if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
-})();
-</script>
 <script>// Genesis Ignite theme (window.__gesIgniteTheme), laid out like the owner's reference (a clean agency site) in Genesis
 // colours: off-white slides with white cards, a floating pill bar and a centred headline on the first, and full
 // stormy-teal slides with a big headline on the left and icon features on the right. Its own slide change: the next
@@ -1488,6 +1326,8 @@
     D + '.ig-glow,' + D + '[data-ig-orb],' + D + '[data-ig-ring],' + D + '[data-ig-arc]{display:none !important}',
     D + '> section > [data-parallax-inner]{color:' + INK + '}',
     IN + '{gap:clamp(14px,2.6vh,30px) !important}',
+    // nothing scrolls here, so no empty scrollbar strip down the right
+    'html.ig-deck{scrollbar-gutter:auto !important}',
     // flat, as in the reference: no moving grid, no wandering glow in the boxes
     D + '[data-teal-grid],' + D + '[data-zoom]::before{display:none !important}',
     // headlines: one calm weight, tight and large, dark
@@ -1522,8 +1362,8 @@
     '[data-igl-photo]{grid-column:1 / -1;height:clamp(200px,42vh,460px);border-radius:16px;background:url(/assets/images/genesis-ignite/hero.webp) center 40%/cover}',
     // the bar, like the reference\'s floating nav
     '.ig-ctl{background:' + TEAL + ' !important;box-shadow:0 0 0 1px rgba(255,255,255,.22) !important}',
-    '.ig-ctl button:hover{background:' + BLUE + ' !important;color:' + INK + '}',
-    '.ig-voice button{box-shadow:none}',
+    // slides are moved with the keyboard (the owner asked): no on-screen arrows, only the counter
+    '.ig-ctl button,.zx-nav button{display:none !important}',
     // first slide
     '[data-igc]{display:flex !important;flex-direction:column;align-items:center;gap:clamp(10px,2vh,24px);max-width:1120px;margin:0 auto !important;text-align:center}',
     '[data-igc-nav]{display:flex;align-items:center;gap:clamp(12px,2vw,30px);background:' + TEAL + ';color:#FFFFFF;border-radius:999px;padding:7px 7px 7px 24px;font-size:13px;font-weight:700}',
@@ -1534,30 +1374,15 @@
     '[data-igc] h1{margin:clamp(4px,2.4vh,30px) 0 0;font-size:clamp(38px,min(7vw,10.5vh),100px);font-weight:400;line-height:1.04;letter-spacing:-0.045em;color:' + INK + '}',
     '[data-igc] h1 svg{width:.62em;height:.62em;margin-left:.22em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}',
     '[data-igc-sub]{margin:0;max-width:640px;font-size:clamp(14px,2.1vh,18px);line-height:1.5;color:' + GREY + '}',
-    '[data-igc-go]{display:inline-flex;align-items:center;gap:16px;padding:6px 6px 6px 24px;border-radius:999px;background:' + BLUE + ';color:' + INK + ';font-size:15px;font-weight:700;text-decoration:none}',
-    '[data-igc-go] span{width:36px;height:36px;border-radius:50%;background:' + TEAL + ';color:#FFFFFF;display:flex;align-items:center;justify-content:center;transition:transform 300ms ease}',
-    '[data-igc-go]:hover span{transform:rotate(45deg)}',
-    '[data-igc-cards]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;width:100%;margin-top:clamp(4px,2.4vh,30px);text-align:left}',
-    '[data-igc-card]{background:#FFFFFF;border-radius:16px;padding:clamp(14px,2.4vh,24px);color:' + INK + '}',
-    '[data-igc-card] h2{margin:0;font-size:22px;font-weight:400;letter-spacing:-0.02em}',
-    '[data-igc-tags]{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px;margin-top:clamp(12px,3vh,34px)}',
-    '[data-igc-tags] span{padding:6px 14px;border-radius:999px;border:1px solid ' + TEAL + ';font-size:14px;background:#FFFFFF;white-space:nowrap}',
-    '[data-igc-tags] span:nth-child(odd){background:' + TEAL + ';color:#FFFFFF}',
-    '[data-igc-tags] span:nth-child(3n+2){transform:rotate(-4deg)}',
-    '[data-igc-tags] span:nth-child(3n){transform:rotate(7deg)}',
-    '[data-igc-tags] span:nth-child(4){background:' + CORAL + ';border-color:' + CORAL + ';color:#FFFFFF;transform:rotate(-2deg)}',
-    '[data-igc-stats]{display:grid;grid-template-rows:1fr 1fr;gap:18px}',
-    '[data-igc-stats] b{display:block;font-size:clamp(30px,5vh,46px);font-weight:400;line-height:1;letter-spacing:-0.04em}',
-    '[data-igc-stats] p{margin:6px 0 0;font-size:13px;line-height:1.5}',
-    '[data-igc-stats] > div:first-child{background:' + TEAL + ';color:#FFFFFF}',
-    '[data-igc-quote]{display:flex;flex-direction:column;justify-content:space-between;gap:10px}',
-    '[data-igc-quote] i{font-style:normal;font-size:52px;font-weight:900;line-height:.6;height:24px;color:' + TEAL + '}',
-    '[data-igc-quote] p{margin:0;font-size:clamp(17px,2.6vh,22px);line-height:1.3;letter-spacing:-0.015em}',
-    '[data-igc-who]{display:flex;align-items:center;font-size:12px;color:' + GREY + '}',
-    '[data-igc-who] b{width:34px;height:34px;border-radius:50%;background:' + TEAL + ';color:#FFFFFF;border:2px solid #FFFFFF;display:flex;align-items:center;justify-content:center;font-size:11px}',
-    '[data-igc-who] b + b{margin-left:-10px;background:' + BLUE + ';color:' + INK + '}',
-    '[data-igc-who] [data-igc-names]{margin-left:10px}',
-    '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{overflow-y:auto !important;justify-content:flex-start}[data-igc-cards]{grid-template-columns:1fr}[data-igc-nav] a:not(:last-child){display:none}}'
+    // the two logos, side by side as partners
+    '[data-igc-partners]{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:clamp(8px,3vh,36px)}',
+    '[data-igc-plabel]{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:' + GREY + '}',
+    '[data-igc-partners] > div{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,44px);background:#FFFFFF;border-radius:20px;padding:clamp(14px,2.4vh,24px) clamp(22px,3.5vw,52px)}',
+    '[data-igc-logo]{display:block;background-position:center;background-size:contain;background-repeat:no-repeat}',
+    '[data-igc-logo="genesis"]{width:clamp(130px,19vw,264px);height:clamp(40px,10vh,76px);background-image:url(/assets/images/genesis-booklet/logo.png)}',
+    '[data-igc-logo="school"]{width:clamp(110px,14vw,190px);height:clamp(90px,18vh,165px)}',
+    '[data-igc-partners] i{font-style:normal;font-size:clamp(24px,4vh,36px);font-weight:300;color:' + GREY + '}',
+    '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{overflow-y:auto !important;justify-content:flex-start}[data-igc-nav] a:not(:last-child){display:none}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
 })();
@@ -1666,12 +1491,10 @@
       <nav data-ig-rise="" data-igc-nav="" aria-label="Session"><img src="/assets/images/genesis-grade-4/logo-white.webp" alt="Genesis Education Solutions" width="363" height="93"><a href="#objectives">Objectives</a><a href="#s03">Components</a><a href="#break">Tea Break</a><a href="/feedback" target="_blank" rel="noopener">Feedback</a></nav>
       <h1 data-ig-rise="">Genesis Ignite at<br>{{ session.school }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></h1>
       <p data-ig-rise="" data-igc-sub="">A teacher training session on Structured Project-Based Learning. {{ whenLabel }}</p>
-      <div data-ig-rise=""><a href="#objectives" data-igc-go="">Start the session <span><i class="ges-arr" data-dir="ur" aria-hidden="true"></i></span></a></div>
-      <div data-igc-cards="">
-        <div data-ig-rise="" data-igc-card=""><h2>Today</h2><div data-igc-tags=""><span>Real PBL</span><span>Four Corners</span><span>Subject mapping</span><span>✦ Tarbiyah</span><span>Seven components</span><span>21st-century skills</span><span>Assessment</span></div></div>
-        <div data-ig-rise="" data-igc-stats=""><div data-igc-card=""><b>7</b><p>components of Structured Project-Based Learning</p></div><div data-igc-card=""><b>10</b><p>21st-century skills students practise in a project</p></div></div>
-        <div data-ig-rise="" data-igc-card="" data-igc-quote=""><i aria-hidden="true">“</i><p>What makes your class a best experience for students?</p><div data-igc-who=""><b>MA</b><b>HM</b><span data-igc-names="">{{ facilitatorsLabel }}</span></div></div>
-      </div>
+      <sc-if value="{{ schoolLogo }}" hint-placeholder-val="{{ true }}"><div data-ig-rise="" data-igc-partners="">
+        <span data-igc-plabel="">In partnership</span>
+        <div><span data-igc-logo="genesis" role="img" aria-label="Genesis Education Solutions"></span><i aria-hidden="true">×</i><span data-igc-logo="school" role="img" aria-label="{{ session.school }}" style="background-image:url({{ schoolLogo }})"></span></div>
+      </div></sc-if>
     </div>
   </section>
 
@@ -2090,6 +1913,9 @@
 // Leave date or day as '' to hide them.
 const SESSION = {
   school: 'Avicenna School, Karachi',
+  // The school's logo, shown beside Genesis's on the first slide as partners: a file in
+  // /assets/images/genesis-ignite/. '' shows none.
+  schoolLogo: 'partner-school.webp',
   date: 'January 05, 2027',  // e.g. '27 December 2026'
   day: '',           // e.g. 'Saturday'
   facilitators: ['Muhammad Adil', 'Hasnain Murad'],
@@ -2147,7 +1973,7 @@ class Component extends DCLogic {
       ['Example', ['Design a rainwater harvesting system for our school.', 'Why do leaves change color in autumn?', 'Build a bridge using engineering principles.', 'Solve worksheet problems on fractions.']]
     ];
     return {
-      session, facilitatorsLabel, whenLabel,
+      session, facilitatorsLabel, whenLabel, schoolLogo: session.schoolLogo ? '/assets/images/genesis-ignite/' + session.schoolLogo : '',
       closingLabel: ['Genesis Ignite 2026-27', session.school, whenLabel].filter(Boolean).join(' · '),
       agenda: sections.map((t, i) => ({ n: pad(i + 1), t, href: '#s' + pad(i + 1) })),
       objectives: [

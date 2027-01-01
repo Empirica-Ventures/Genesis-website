@@ -26,22 +26,22 @@
       'background-image:linear-gradient(135deg,rgba(255,255,255,0.78) 0%,rgba(255,255,255,0.42) 55%,rgba(255,255,255,0.6) 100%)!important;' +
       'backdrop-filter:blur(22px) saturate(185%)!important;-webkit-backdrop-filter:blur(22px) saturate(185%)!important;' +
       'border:1px solid rgba(255,255,255,0.7)!important;' +
-      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(15,107,102,0.07),0 1px 2px rgba(20,40,40,0.05),0 14px 36px -14px rgba(15,107,102,0.32)!important}' +
+      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(27,26,23,0.07),0 1px 2px rgba(34,33,28,0.05),0 14px 36px -14px rgba(27,26,23,0.32)!important}' +
     '@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-nav-header]{background-color:rgba(255,255,255,0.94)!important}}' +
     // glass search: the round search button, the search panel and its field (the design sets these inline);
     // the page behind the panel is only lightly blurred, so the panel's own frosting shows
     '[data-search-btn]{background-color:rgba(255,255,255,0.5)!important;border-color:rgba(255,255,255,0.8)!important;' +
       'backdrop-filter:blur(12px) saturate(170%);-webkit-backdrop-filter:blur(12px) saturate(170%);' +
-      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.9),0 6px 16px -8px rgba(15,107,102,0.35)}' +
-    '[data-search-backdrop]{background:rgba(15,107,102,0.10)!important;' +
+      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.9),0 6px 16px -8px rgba(27,26,23,0.35)}' +
+    '[data-search-backdrop]{background:rgba(27,26,23,0.10)!important;' +
       'backdrop-filter:blur(3px) saturate(115%)!important;-webkit-backdrop-filter:blur(3px) saturate(115%)!important}' +
     // the frosting sits on the panel itself: the design fades and clips it, which would stop a blur on the card inside
     '[data-search-panel]{border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,0.84) 0%,rgba(255,255,255,0.62) 55%,rgba(255,255,255,0.76) 100%);' +
       'backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%)}' +
     '[data-search-panel]>div{background:transparent!important;border:1px solid rgba(255,255,255,0.8)!important;' +
-      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(15,107,102,0.07)!important}' +
+      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),inset 0 -1px 0 rgba(27,26,23,0.07)!important}' +
     '[data-search-input]:not(:focus){background-color:rgba(255,255,255,0.5)!important;border-color:rgba(255,255,255,0.85)!important;' +
-      'box-shadow:inset 0 1px 2px rgba(15,107,102,0.08)}' +
+      'box-shadow:inset 0 1px 2px rgba(27,26,23,0.08)}' +
     '[data-search-result]:hover,[data-search-result]:focus-visible{background-color:rgba(255,255,255,0.55)!important}' +
     '@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-search-panel]{background:rgba(255,255,255,0.96)}}' +
     // the drop and the links above it
@@ -49,10 +49,10 @@
     '[data-nav-header] nav[aria-label="Main"] [data-nav-link]{z-index:1}' +
     '[data-nav-header] [data-nav-link]:not([aria-current]):hover{background-color:transparent!important}' +
     '[data-nav-blob]{position:absolute;left:0;top:0;z-index:0;box-sizing:border-box;pointer-events:none;border-radius:999px;opacity:0;' +
-      // stormy teal (#0F6B66) with a glassy top sheen so it still reads as liquid
-      'background:linear-gradient(180deg,#2A8A84 0%,#0F6B66 52%,#0C5B57 100%);' +
+      // stormy teal (#1B1A17) with a glassy top sheen so it still reads as liquid
+      'background:linear-gradient(180deg,#4A483E 0%,#1B1A17 52%,#2E2D26 100%);' +
       'border:1px solid rgba(255,255,255,0.28);' +
-      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),inset 0 -2px 5px rgba(0,0,0,0.12),0 8px 18px -8px rgba(15,107,102,0.65);' +
+      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),inset 0 -2px 5px rgba(0,0,0,0.12),0 8px 18px -8px rgba(27,26,23,0.65);' +
       // soft: a slight overshoot on the move, none on the width, so the drop never spills over the next link
       'transition:transform 520ms cubic-bezier(0.33,1.18,0.55,1),width 420ms cubic-bezier(0.25,1,0.5,1),height 300ms ease,opacity 220ms ease,scale 300ms ease-out}' +
     '[data-nav-blob][data-on]{opacity:1}' +
@@ -167,7 +167,7 @@
     '[data-ges-dd]{position:fixed;z-index:1005;width:340px;box-sizing:border-box;padding:8px;border-radius:20px;font-family:var(--font-sans,Lato,system-ui,sans-serif);' +
       'background:linear-gradient(135deg,rgba(255,255,255,0.92) 0%,rgba(255,255,255,0.75) 55%,rgba(255,255,255,0.86) 100%);' +
       'backdrop-filter:blur(24px) saturate(185%);-webkit-backdrop-filter:blur(24px) saturate(185%);border:1px solid rgba(255,255,255,0.85);' +
-      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 24px 48px -18px rgba(15,107,102,0.45),0 2px 6px rgba(20,40,40,0.06);' +
+      'box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 24px 48px -18px rgba(27,26,23,0.45),0 2px 6px rgba(34,33,28,0.06);' +
       'visibility:hidden;opacity:0;transform:translateY(-14px);clip-path:inset(0 0 100% 0 round 20px);-webkit-clip-path:inset(0 0 100% 0 round 20px);' +
       'transition:clip-path 300ms cubic-bezier(0.4,0,1,1),-webkit-clip-path 300ms cubic-bezier(0.4,0,1,1),transform 300ms ease-in,opacity 220ms ease 80ms,visibility 0s linear 300ms}' +
     '[data-ges-dd][data-open]{visibility:visible;opacity:1;transform:none;clip-path:inset(-30px -30px -60px -30px round 20px);-webkit-clip-path:inset(-30px -30px -60px -30px round 20px);' +
@@ -177,13 +177,13 @@
     '[data-ges-dd][data-open] a{opacity:1;transform:none}' +
     '[data-ges-dd][data-open] a:nth-child(1){transition-delay:0s,70ms,70ms}' +
     '[data-ges-dd][data-open] a:nth-child(2){transition-delay:0s,140ms,140ms}' +
-    '[data-ges-dd] a:hover,[data-ges-dd] a:focus-visible{background:rgba(15,107,102,0.08);outline:none}' +
-    '[data-ges-dd] a[aria-current]{background:rgba(15,107,102,0.1)}' +
-    '[data-ges-dd] i{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#0F6B66;color:#fff;font-style:normal}' +
+    '[data-ges-dd] a:hover,[data-ges-dd] a:focus-visible{background:rgba(27,26,23,0.08);outline:none}' +
+    '[data-ges-dd] a[aria-current]{background:rgba(27,26,23,0.1)}' +
+    '[data-ges-dd] i{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#1B1A17;color:#fff;font-style:normal}' +
     '[data-ges-dd] a + a i{background:#F16356}' +
     '[data-ges-dd] svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
     '[data-ges-dd] b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;line-height:1.3}' +
-    '[data-ges-dd] em,[data-ges-subnav] em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#3BC0D5;border-radius:999px;padding:2px 8px}' +
+    '[data-ges-dd] em,[data-ges-subnav] em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#B5C98E;border-radius:999px;padding:2px 8px}' +
     '[data-ges-dd] small{display:block;font-size:13px;line-height:1.35;color:rgba(32,40,40,0.65);margin-top:2px}' +
     '@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){[data-ges-dd]{background:rgba(255,255,255,0.97)}}' +
     // mobile menu: "Program" slides the two pages open under it
@@ -194,11 +194,11 @@
     '[data-ges-subnav][data-open]{grid-template-rows:1fr}' +
     '[data-ges-subnav]>div{overflow:hidden;min-height:0}' +
     '[data-ges-subnav]>div>div{display:flex;flex-direction:column;gap:4px;padding:6px 0 10px 14px;border-bottom:1px solid var(--border-default,#e3e7e6)}' +
-    '[data-ges-subnav] a{display:block;font-size:16px;color:#202828;text-decoration:none;padding:10px 12px;border-left:3px solid #0F6B66;border-radius:0 8px 8px 0}' +
+    '[data-ges-subnav] a{display:block;font-size:16px;color:#202828;text-decoration:none;padding:10px 12px;border-left:3px solid #1B1A17;border-radius:0 8px 8px 0}' +
     '[data-ges-subnav] a + a{border-left-color:#F16356}' +
     '[data-ges-subnav] a b{display:flex;align-items:center;gap:8px;font-weight:700}' +
     '[data-ges-subnav] a small{display:block;font-size:13px;color:rgba(32,40,40,0.65)}' +
-    '[data-ges-subnav] a[aria-current]{background:rgba(15,107,102,0.08)}' +
+    '[data-ges-subnav] a[aria-current]{background:rgba(27,26,23,0.08)}' +
     '@media (prefers-reduced-motion: reduce){[data-ges-dd],[data-ges-dd][data-open],[data-ges-dd] a,[data-ges-subnav]{transition:opacity 120ms ease,visibility 0s!important;transform:none!important}' +
       '[data-ges-dd],[data-ges-dd][data-open]{clip-path:none!important;-webkit-clip-path:none!important}}';
   (document.head || document.documentElement).appendChild(css);
@@ -335,22 +335,22 @@
     '[data-zoom]{position:relative;isolation:isolate;overflow:hidden;cursor:pointer;border-radius:24px;box-sizing:border-box;min-width:0;outline-offset:4px}',
     // no backdrop blur on the boxes: they sit on white, so it showed nothing and made every frame expensive
     // on the page's white sections: teal boxes are solid stormy teal, blue ones a frosted Pacific blue tint
-    '[data-glass="teal"]{background-color:#0F6B66;background-image:linear-gradient(150deg,rgba(255,255,255,0.16) 0%,rgba(255,255,255,0) 55%,rgba(59,192,213,0.16) 100%);',
-    '  border:1px solid rgba(15,107,102,0.4);box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 24px 48px -26px rgba(15,107,102,0.7);color:#FFFFFF}',
-    '[data-glass="blue"]{background-color:rgba(59,192,213,0.12);background-image:linear-gradient(150deg,rgba(255,255,255,0.7) 0%,rgba(255,255,255,0.2) 60%,rgba(59,192,213,0.12) 100%);',
-    '  border:1px solid rgba(59,192,213,0.5);box-shadow:inset 0 1px 0 rgba(255,255,255,0.9),0 24px 48px -28px rgba(59,192,213,0.7);color:#0F6B66}',
-    '[data-glass="solid"]{background-color:#0F6B66;background-image:linear-gradient(150deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0) 55%);border:1px solid rgba(255,255,255,0.3);',
-    '  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 24px 48px -26px rgba(15,107,102,0.75);color:#FFFFFF}',
+    '[data-glass="teal"]{background-color:#1B1A17;background-image:linear-gradient(150deg,rgba(255,255,255,0.16) 0%,rgba(255,255,255,0) 55%,rgba(181,201,142,0.16) 100%);',
+    '  border:1px solid rgba(27,26,23,0.4);box-shadow:inset 0 1px 0 rgba(255,255,255,0.25),0 24px 48px -26px rgba(27,26,23,0.7);color:#FFFFFF}',
+    '[data-glass="blue"]{background-color:rgba(181,201,142,0.12);background-image:linear-gradient(150deg,rgba(255,255,255,0.7) 0%,rgba(255,255,255,0.2) 60%,rgba(181,201,142,0.12) 100%);',
+    '  border:1px solid rgba(181,201,142,0.5);box-shadow:inset 0 1px 0 rgba(255,255,255,0.9),0 24px 48px -28px rgba(181,201,142,0.7);color:#1B1A17}',
+    '[data-glass="solid"]{background-color:#1B1A17;background-image:linear-gradient(150deg,rgba(255,255,255,0.14) 0%,rgba(255,255,255,0) 55%);border:1px solid rgba(255,255,255,0.3);',
+    '  box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 24px 48px -26px rgba(27,26,23,0.75);color:#FFFFFF}',
     '[data-zoom]:hover{--ty:-6px}',
-    '[data-glass="teal"]:hover{background-color:#117570;border-color:#3BC0D5}',
-    '[data-glass="blue"]:hover{background-color:rgba(59,192,213,0.2);border-color:#3BC0D5}',
+    '[data-glass="teal"]:hover{background-color:#35342D;border-color:#B5C98E}',
+    '[data-glass="blue"]:hover{background-color:rgba(181,201,142,0.2);border-color:#B5C98E}',
     // a soft glow wandering across the glass on its own (each box on its own pace and phase), and a light bar on hover
     '@keyframes zx-wander{0%{transform:translate(-30%,-25%)}20%{transform:translate(35%,-10%)}40%{transform:translate(10%,30%)}60%{transform:translate(-35%,15%)}80%{transform:translate(25%,25%)}100%{transform:translate(-30%,-25%)}}',
     '[data-zoom]::before{content:"";position:absolute;left:-40%;top:-60%;width:180%;height:220%;z-index:-1;pointer-events:none;',
     '  background:radial-gradient(closest-side,rgba(255,255,255,0.20),transparent 70%);animation:zx-wander var(--zw,14s) ease-in-out infinite;animation-delay:var(--zwd,0s)}',
     '[data-zoom]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;pointer-events:none;transform:scaleX(0);transform-origin:left;',
-    '  background:linear-gradient(90deg,#3BC0D5,#FFFFFF,#3BC0D5);transition:transform 420ms ' + OUT + '}',
-    '[data-glass="blue"]::after{background:linear-gradient(90deg,#0F6B66,#3BC0D5,#0F6B66)}',
+    '  background:linear-gradient(90deg,#B5C98E,#FFFFFF,#B5C98E);transition:transform 420ms ' + OUT + '}',
+    '[data-glass="blue"]::after{background:linear-gradient(90deg,#1B1A17,#B5C98E,#1B1A17)}',
     '[data-zoom]:hover::after,[data-zoom]:focus-visible::after{transform:scaleX(1)}',
     '[data-zoom].zx-src{opacity:0 !important;transition:opacity 160ms ease !important}',
     '[data-zx]{display:none !important}',
@@ -360,24 +360,24 @@
     // the full-screen layer
     '.zx-layer{position:fixed;inset:0;z-index:3000;pointer-events:none}',
     '.zx-layer.zx-live{pointer-events:auto}',
-    '.zx-veil{position:absolute;inset:0;background:rgba(3,26,25,0.66);opacity:0}',
+    '.zx-veil{position:absolute;inset:0;background:rgba(10,10,8,0.66);opacity:0}',
     // the card: dark teal glass. It grows out of the box with a transform (GPU only); its tint is opaque while it moves,
     // then the frosted blur (.zx-glass) switches on and the tint thins out, so the blur never slows the animation
     '.zx-card{position:absolute;inset:clamp(8px,1.6vw,20px);overflow:hidden;isolation:isolate;border-radius:32px;color:#FFFFFF;font-family:var(--font-sans,Lato,sans-serif);',
     '  border:1px solid rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),0 40px 120px -30px rgba(0,0,0,0.7);transform-origin:0 0;will-change:transform}',
     '.zx-card.zx-glass{-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);will-change:auto}',
-    '.zx-tint{position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(140deg,#0E4F4C 0%,#0A3F3D 50%,#062C2A 100%)}',
+    '.zx-tint{position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(140deg,#2B2A24 0%,#24231D 50%,#131210 100%)}',
     '.zx-card.zx-glass .zx-tint{opacity:.88}',
     // blue tone: deep Pacific blue washing in from the right over the dark teal, so white text keeps its contrast
-    '.zx-card.zx-blue .zx-tint{background-image:linear-gradient(115deg,#093A38 0%,#0B4A4F 55%,#0F5F69 100%)}',
+    '.zx-card.zx-blue .zx-tint{background-image:linear-gradient(115deg,#1F1E19 0%,#2A2D22 55%,#33382A 100%)}',
     // the drifting grid is its own layer moved with a transform, so the card isn't repainted every frame
     '.zx-card::before{content:"";position:absolute;left:-72px;top:-72px;right:0;bottom:0;z-index:-1;pointer-events:none;background-image:' + GRID + ';background-size:72px 72px;animation:zx-drift 9s linear infinite;will-change:transform}',
     '@keyframes zx-drift{to{transform:translate3d(72px,72px,0)}}',
     // two glows that wander round the card at random (moved by script)
     '.zx-glow{position:absolute;width:70vmax;height:70vmax;left:50%;top:50%;margin:-35vmax 0 0 -35vmax;border-radius:50%;pointer-events:none;',
-    '  background:radial-gradient(closest-side,rgba(59,192,213,0.26),rgba(59,192,213,0) 72%);transition:transform 5s ease-in-out;will-change:transform}',
+    '  background:radial-gradient(closest-side,rgba(181,201,142,0.26),rgba(181,201,142,0) 72%);transition:transform 5s ease-in-out;will-change:transform}',
     '.zx-glow.zx-g2{width:50vmax;height:50vmax;margin:-25vmax 0 0 -25vmax;background:radial-gradient(closest-side,rgba(255,255,255,0.08),rgba(255,255,255,0) 72%)}',
-    '.zx-card.zx-blue .zx-glow{background:radial-gradient(closest-side,rgba(59,192,213,0.3),rgba(59,192,213,0) 72%)}',
+    '.zx-card.zx-blue .zx-glow{background:radial-gradient(closest-side,rgba(181,201,142,0.3),rgba(181,201,142,0) 72%)}',
     '.zx-card.zx-blue .zx-glow.zx-g2{background:radial-gradient(closest-side,rgba(255,255,255,0.1),rgba(255,255,255,0) 72%)}',
     '.zx-stage{position:absolute;inset:0;display:flex;overflow:hidden}',
     '.zx-inner{position:relative;margin:auto;width:min(1180px,100%);box-sizing:border-box;padding:clamp(64px,9vh,96px) clamp(24px,6vw,88px) clamp(72px,10vh,104px);display:flex;flex-direction:column;gap:clamp(14px,2.4vh,26px)}',
@@ -387,12 +387,12 @@
     '.zx-i{display:block;transform:translate3d(0,110%,0);opacity:0}',
     '.zx-k{display:inline-flex;align-self:flex-start;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,0.14);',
     '  border:1px solid rgba(255,255,255,0.35);font-size:14px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase}',
-    '.zx-k::before{content:"";width:9px;height:9px;border-radius:50%;background:#3BC0D5;box-shadow:0 0 0 4px rgba(59,192,213,0.25)}',
+    '.zx-k::before{content:"";width:9px;height:9px;border-radius:50%;background:#B5C98E;box-shadow:0 0 0 4px rgba(181,201,142,0.25)}',
     '.zx-card.zx-blue .zx-k::before{background:#FFFFFF;box-shadow:0 0 0 4px rgba(255,255,255,0.3)}',
     '.zx-t{margin:0;font-size:clamp(36px,min(6.4vw,9vh),84px);font-weight:900;line-height:1.02;letter-spacing:-0.03em;text-wrap:balance}',
     '.zx-b{margin:0;font-size:clamp(19px,min(2.2vw,3.2vh),28px);font-weight:400;line-height:1.5;max-width:920px;text-wrap:pretty}',
     '.zx-b ul,.zx-b ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.5em}',
-    '.zx-b li{position:relative;padding-left:1.2em}.zx-b li::before{content:"";position:absolute;left:0;top:.62em;width:.42em;height:.42em;border-radius:50%;background:#3BC0D5}',
+    '.zx-b li{position:relative;padding-left:1.2em}.zx-b li::before{content:"";position:absolute;left:0;top:.62em;width:.42em;height:.42em;border-radius:50%;background:#B5C98E}',
     '.zx-card.zx-blue .zx-b li::before{background:#FFFFFF}',
     '.zx-x{margin-top:clamp(4px,1vh,12px)}',
     '.zx-x [data-zx]{display:block !important}',
@@ -407,7 +407,7 @@
     '  box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 30px 60px -30px rgba(0,0,0,0.6);position:relative}',
     '.zx-frame-win iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent}',
     '.zx-frame-win .zx-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;opacity:.8}',
-    '.zx-newtab{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:#3BC0D5;color:#FFFFFF;font-weight:700;font-size:14px;text-decoration:none}',
+    '.zx-newtab{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:999px;background:#B5C98E;color:#FFFFFF;font-weight:700;font-size:14px;text-decoration:none}',
     // controls
     '.zx-nav{position:absolute;right:clamp(16px,2.4vw,28px);bottom:clamp(14px,2.2vw,26px);z-index:3;display:flex;align-items:center;gap:10px;opacity:0}',
     '.zx-nav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;',
@@ -721,7 +721,7 @@
   var OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
   var TOP = 'clamp(48px, 7vh, 72px)', BOTTOM = 'clamp(64px, 9vh, 84px)';
   var GRID = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M72 0H0v72' fill='none' stroke='white' stroke-opacity='0.09'/%3E%3C/svg%3E\")";
-  var GLASS = 'background:#0F6B66;border:1px solid rgba(255,255,255,0.28);box-shadow:0 18px 40px -20px rgba(15,107,102,0.7);';
+  var GLASS = 'background:#1B1A17;border:1px solid rgba(255,255,255,0.28);box-shadow:0 18px 40px -20px rgba(27,26,23,0.7);';
   var css = [
     'html.ig-deck,html.ig-deck body{height:100%;overflow:hidden !important;overscroll-behavior:none}',
     'html.ig-deck #ges-progress{display:none !important}',
@@ -739,12 +739,12 @@
     'html.ig-deck main[data-ig-deck]>section>[data-parallax-inner]{width:100%;flex:none}',
     // wandering glows
     '.ig-glow{position:absolute;left:50%;top:50%;width:62vmax;height:62vmax;margin:-31vmax 0 0 -31vmax;border-radius:50%;pointer-events:none;z-index:-1;',
-    '  background:radial-gradient(closest-side,var(--igc,rgba(59,192,213,0.42)),transparent 72%);transition:transform 7s ease-in-out;will-change:transform}',
+    '  background:radial-gradient(closest-side,var(--igc,rgba(181,201,142,0.42)),transparent 72%);transition:transform 7s ease-in-out;will-change:transform}',
     '.ig-glow+.ig-glow{width:44vmax;height:44vmax;margin:-22vmax 0 0 -22vmax;--igc:rgba(255,255,255,0.14)}',
     // bottom controls
-    '.ig-ctl{position:fixed;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vh,20px);z-index:2000;display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:#0F6B66;box-shadow:0 18px 40px -20px rgba(15,107,102,0.7);font-family:var(--font-sans,Lato,sans-serif);color:#FFFFFF}',
+    '.ig-ctl{position:fixed;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vh,20px);z-index:2000;display:flex;align-items:center;gap:8px;padding:6px;border-radius:999px;background:#1B1A17;box-shadow:0 18px 40px -20px rgba(27,26,23,0.7);font-family:var(--font-sans,Lato,sans-serif);color:#FFFFFF}',
     '.ig-ctl button{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;background:rgba(255,255,255,0.14);transition:background-color 200ms ease,transform 200ms ease}',
-    '.ig-ctl button:hover{background:#3BC0D5;transform:translateY(-2px)}',
+    '.ig-ctl button:hover{background:#B5C98E;transform:translateY(-2px)}',
     '.ig-ctl button:disabled{opacity:.35;cursor:default;transform:none;background:rgba(255,255,255,0.14)}',
     '.ig-ctl button:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}',
     '.ig-ctl .ig-count{display:flex;flex-direction:column;align-items:center;min-width:120px;padding:0 6px;line-height:1.15}',
@@ -753,19 +753,19 @@
     '@media (max-width:760px){.ig-ctl .ig-count{min-width:70px}.ig-ctl .ig-count span{display:none}}',
     // break timer
     '.ig-timer{position:fixed;inset:0;z-index:4000;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#FFFFFF;font-family:var(--font-sans,Lato,sans-serif);',
-    '  background-color:#0F6B66;background-image:' + GRID + ',radial-gradient(circle at 50% 45%,#16867F 0%,#0F6B66 45%,#0A4A47 100%);background-size:72px 72px,auto;animation:ig-grid 9s linear infinite}',
+    '  background-color:#1B1A17;background-image:' + GRID + ',radial-gradient(circle at 50% 45%,#3A3931 0%,#1B1A17 45%,#131210 100%);background-size:72px 72px,auto;animation:ig-grid 9s linear infinite}',
     '@keyframes ig-grid{to{background-position:72px 72px,0 0}}',
-    '.ig-timer .ig-glow{--igc:rgba(59,192,213,0.5);z-index:0}',
+    '.ig-timer .ig-glow{--igc:rgba(181,201,142,0.5);z-index:0}',
     '.ig-tbody{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.6vh,26px);text-align:center;padding:24px}',
     '.ig-tpill{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:900;letter-spacing:.12em;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.32);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}',
-    '.ig-tpill::before{content:"";width:8px;height:8px;border-radius:50%;background:#3BC0D5;box-shadow:0 0 0 4px rgba(59,192,213,0.25);animation:ig-tpulse 1.2s ease-in-out infinite}',
+    '.ig-tpill::before{content:"";width:8px;height:8px;border-radius:50%;background:#B5C98E;box-shadow:0 0 0 4px rgba(181,201,142,0.25);animation:ig-tpulse 1.2s ease-in-out infinite}',
     '@keyframes ig-tpulse{50%{transform:scale(1.5)}}',
     '.ig-ring{position:relative;width:min(58vh,82vw);aspect-ratio:1}',
     '.ig-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}',
     '.ig-ring .ig-track{fill:none;stroke:rgba(255,255,255,0.14);stroke-width:10}',
     '.ig-ring .ig-ticks{fill:none;stroke:rgba(255,255,255,0.35);stroke-width:14;stroke-dasharray:1.2 13.6}',
-    '.ig-ring .ig-prog{fill:none;stroke:url(#igRingGrad);stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 12px rgba(59,192,213,0.9))}',
-    '.ig-ring .ig-dot{fill:#FFFFFF;filter:drop-shadow(0 0 10px #3BC0D5)}',
+    '.ig-ring .ig-prog{fill:none;stroke:url(#igRingGrad);stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 0 12px rgba(181,201,142,0.9))}',
+    '.ig-ring .ig-dot{fill:#FFFFFF;filter:drop-shadow(0 0 10px #B5C98E)}',
     '.ig-ring .ig-face{position:absolute;inset:12%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;',
     '  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.22);box-shadow:inset 0 1px 0 rgba(255,255,255,0.3),0 30px 80px -30px rgba(0,0,0,0.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}',
     '.ig-digits{font-size:min(13vh,18vw);font-weight:900;line-height:1;letter-spacing:-0.04em;font-variant-numeric:tabular-nums}',
@@ -774,16 +774,16 @@
     '.ig-tbtns button{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:700;',
     '  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.35);transition:transform 160ms ease,background-color 160ms ease}',
     '.ig-tbtns button:hover{transform:translateY(-3px);background:rgba(255,255,255,0.22)}',
-    '.ig-tbtns button.ig-main{background:#3BC0D5;border-color:#3BC0D5}',
+    '.ig-tbtns button.ig-main{background:#B5C98E;border-color:#B5C98E}',
     '.ig-tbtns button:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px}',
     '.ig-mini{all:unset;position:fixed;left:clamp(12px,2vw,24px);bottom:clamp(68px,10vh,84px);z-index:2100;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;' + GLASS,
     '  font:900 15px/1 var(--font-sans,Lato,sans-serif);color:#FFFFFF;font-variant-numeric:tabular-nums}',
-    '.ig-mini::before{content:"";width:8px;height:8px;border-radius:50%;background:#3BC0D5;animation:ig-tpulse 1.2s ease-in-out infinite}',
+    '.ig-mini::before{content:"";width:8px;height:8px;border-radius:50%;background:#B5C98E;animation:ig-tpulse 1.2s ease-in-out infinite}',
     // the late warning
     '.ig-timer.ig-late{background-color:#B8372D;background-image:' + GRID + ',radial-gradient(circle at 50% 45%,#F16356 0%,#D9473C 45%,#8F2D25 100%);animation:ig-grid 9s linear infinite,ig-flash 1.4s ease-in-out infinite}',
     '@keyframes ig-flash{50%{box-shadow:inset 0 0 0 14px rgba(255,255,255,0.55),inset 0 0 160px rgba(255,255,255,0.25)}}',
     '.ig-timer.ig-late .ig-glow{--igc:rgba(255,220,210,0.4)}',
-    '.ig-hazard{position:absolute;left:0;right:0;height:22px;z-index:1;background:repeating-linear-gradient(-45deg,#FFFFFF 0 22px,#0F6B66 22px 44px);background-size:62px 62px;animation:ig-haz 1.2s linear infinite;opacity:.92}',
+    '.ig-hazard{position:absolute;left:0;right:0;height:22px;z-index:1;background:repeating-linear-gradient(-45deg,#FFFFFF 0 22px,#1B1A17 22px 44px);background-size:62px 62px;animation:ig-haz 1.2s linear infinite;opacity:.92}',
     '.ig-hazard.ig-t{top:0}.ig-hazard.ig-b{bottom:0;animation-direction:reverse}',
     '@keyframes ig-haz{to{background-position:62px 0}}',
     '.ig-warn{width:min(20vh,30vw);height:auto;animation:ig-bob 1.1s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,0.35))}',
@@ -812,7 +812,7 @@
       if (sec.querySelector(':scope > .ig-glow')) return;
       for (var g = 0; g < 2; g++) {
         var d = document.createElement('div'); d.className = 'ig-glow'; d.setAttribute('aria-hidden', 'true');
-        d.style.setProperty('--igc', g ? 'rgba(15,107,102,0.10)' : 'rgba(59,192,213,0.20)');
+        d.style.setProperty('--igc', g ? 'rgba(27,26,23,0.10)' : 'rgba(181,201,142,0.20)');
         sec.insertBefore(d, sec.firstChild);
       }
     });
@@ -973,7 +973,7 @@
     el.innerHTML = '<div class="ig-glow"></div><div class="ig-glow"></div>' +
       '<div class="ig-tbody">' +
       '<span class="ig-tpill">TEA BREAK · PLEASE BE BACK IN 15 MINUTES</span>' +
-      '<div class="ig-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="igRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#3BC0D5"/></linearGradient></defs>' +
+      '<div class="ig-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="igRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B5C98E"/></linearGradient></defs>' +
       '<circle class="ig-ticks" cx="50" cy="50" r="' + (R + 6) + '"/><circle class="ig-track" cx="50" cy="50" r="' + R + '"/>' +
       '<circle class="ig-prog" cx="50" cy="50" r="' + R + '" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="0"/><circle class="ig-dot" cx="' + (50 + R) + '" cy="50" r="2.6"/></svg>' +
       '<div class="ig-face"><span class="ig-digits" role="timer" aria-live="off">15:00</span><span class="ig-sub">minutes left</span></div></div>' +
@@ -1126,29 +1126,29 @@
 (function () {
   if (window.__gesIgniteWalkthrough) return;
   window.__gesIgniteWalkthrough = 1;
-  var T = '#0F6B66', B = '#3BC0D5', C = '#F16356';
+  var T = '#1B1A17', B = '#B5C98E', C = '#F16356';
   var css = [
     'section>[data-parallax-inner] [data-ig-wt]{display:none !important}',
-    '.wt-win{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vh,32px) clamp(10px,3vw,40px);background:rgba(3,26,25,.66);font-family:var(--font-sans,Lato,sans-serif)}',
-    '.wt-card-win{display:flex;flex-direction:column;width:min(1180px,100%);height:100%;border-radius:28px;overflow:hidden;background:linear-gradient(140deg,#0E4F4C,#062C2A);border:1px solid rgba(255,255,255,.22);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}',
+    '.wt-win{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vh,32px) clamp(10px,3vw,40px);background:rgba(10,10,8,.66);font-family:var(--font-sans,Lato,sans-serif)}',
+    '.wt-card-win{display:flex;flex-direction:column;width:min(1180px,100%);height:100%;border-radius:28px;overflow:hidden;background:linear-gradient(140deg,#2B2A24,#131210);border:1px solid rgba(255,255,255,.22);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}',
     '.wt-bar{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,2.4vw,28px);color:#FFFFFF}.wt-bar h2{margin:0;font-size:clamp(20px,2.6vw,32px);font-weight:900;letter-spacing:-.02em;line-height:1.15;color:#FFFFFF}',
     '.wt-back{all:unset;display:none;flex:none;cursor:pointer;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:rgba(255,255,255,.16);font-size:18px}',
     '@media (hover:none){.wt-back{display:flex}}',
     '.wt-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 clamp(8px,1vw,14px) clamp(8px,1vw,14px);padding:0 clamp(10px,2vw,28px) 28px;border-radius:20px;background:#FFFFFF;outline:none}',
-    '.wt{display:flex;flex-direction:column;gap:clamp(20px,3vw,32px);color:#1C2B2A;font-size:17px;line-height:1.65;text-align:left}',
+    '.wt{display:flex;flex-direction:column;gap:clamp(20px,3vw,32px);color:#24231F;font-size:17px;line-height:1.65;text-align:left}',
     '.wt p{margin:0 0 12px}.wt p:last-child{margin-bottom:0}.wt ul,.wt ol{margin:0;padding:0;list-style:none}',
-    '.wt-nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;background:#FFFFFF;border-bottom:1px solid rgba(15,107,102,.14);scrollbar-width:none}',
-    '.wt-nav button{all:unset;flex:none;cursor:pointer;padding:9px 15px;border-radius:999px;font:900 13px/1.1 var(--font-sans,Lato,sans-serif);color:' + T + ';background:rgba(59,192,213,.14);transition:background-color 200ms ease,color 200ms ease}',
-    '.wt-nav button:hover{background:rgba(59,192,213,.3)}.wt-nav button[aria-current="true"]{background:' + T + ';color:#FFFFFF}',
+    '.wt-nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;background:#FFFFFF;border-bottom:1px solid rgba(27,26,23,.14);scrollbar-width:none}',
+    '.wt-nav button{all:unset;flex:none;cursor:pointer;padding:9px 15px;border-radius:999px;font:900 13px/1.1 var(--font-sans,Lato,sans-serif);color:' + T + ';background:rgba(181,201,142,.14);transition:background-color 200ms ease,color 200ms ease}',
+    '.wt-nav button:hover{background:rgba(181,201,142,.3)}.wt-nav button[aria-current="true"]{background:' + T + ';color:#FFFFFF}',
     '.wt-nav button:focus-visible{outline:2px solid ' + B + ';outline-offset:2px}',
-    '.wt-block{box-sizing:border-box;padding:clamp(22px,3.4vw,44px);border-radius:28px;background:#FFFFFF;border:1px solid rgba(15,107,102,.16);box-shadow:0 24px 50px -40px rgba(15,107,102,.6);min-width:0}',
-    '.wt-tint{background:#EAF7FA;border-color:rgba(59,192,213,.35)}',
-    '.wt-teal{background:linear-gradient(150deg,#13807A,' + T + ' 45%,#0A4E4B);border-color:transparent;color:#FFFFFF}',
+    '.wt-block{box-sizing:border-box;padding:clamp(22px,3.4vw,44px);border-radius:28px;background:#FFFFFF;border:1px solid rgba(27,26,23,.16);box-shadow:0 24px 50px -40px rgba(27,26,23,.6);min-width:0}',
+    '.wt-tint{background:#F4F5EC;border-color:rgba(181,201,142,.35)}',
+    '.wt-teal{background:linear-gradient(150deg,#3F3E35,' + T + ' 45%,#1B1A17);border-color:transparent;color:#FFFFFF}',
     '.wt-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px 44px;align-items:start;margin-bottom:12px}',
     'article.wt-2{margin-bottom:0}',
     '.wt-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin:8px 0 24px}',
     '.wt-h h3{margin:0 0 16px;font-size:clamp(28px,3.4vw,40px);line-height:1.12;font-weight:900;letter-spacing:-.025em;color:#101A19}',
-    '.wt-h h3 em{font-style:normal;color:' + B + '}.wt-on h3{color:#FFFFFF}.wt-on h3 em{color:#8FE0EE}',
+    '.wt-h h3 em{font-style:normal;color:' + B + '}.wt-on h3{color:#FFFFFF}.wt-on h3 em{color:#D3E2B0}',
     '.wt h5{margin:18px 0 10px;font-size:19px;font-weight:900;line-height:1.3;color:' + T + '}.wt h5:first-child{margin-top:0}',
     '.wt h5.wt-coral{color:#D9473C}.wt-teal h5{color:#FFFFFF}',
     '.wt-must{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin:18px 0 !important}',
@@ -1158,22 +1158,22 @@
     '.wt-must strong{font-size:17px;line-height:1.25;color:' + T + '}',
     '.wt-tile,.wt-card{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:20px;font-size:15px;line-height:1.55}',
     '.wt-tile{background:' + T + ';color:#FFFFFF}.wt-tile strong{font-size:20px;line-height:1.25}',
-    '.wt-card{--a:' + T + ';background:#FFFFFF;border:1px solid rgba(15,107,102,.18);border-left:6px solid var(--a)}.wt-card strong{font-size:18px;line-height:1.3;color:' + T + '}',
+    '.wt-card{--a:' + T + ';background:#FFFFFF;border:1px solid rgba(27,26,23,.18);border-left:6px solid var(--a)}.wt-card strong{font-size:18px;line-height:1.3;color:' + T + '}',
     '.wt-card.wt-c1{--a:' + C + '}.wt-card.wt-c3{--a:' + B + '}',
     '.wt-rules>div{padding:14px 0 0;border-top:3px solid ' + B + ';font-size:15px}.wt-rules strong{color:' + T + '}',
     '.wt-banner{margin:20px 0 0 !important;padding:24px clamp(18px,3vw,40px);border-radius:20px;background:' + T + ';color:#FFFFFF;font-size:clamp(19px,2.1vw,25px);font-weight:900;line-height:1.45;text-align:center}',
     '.wt-team{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}',
-    '.wt-person{grid-column:span 2;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-content:start;padding:18px;border-radius:22px;border:1px solid rgba(15,107,102,.22);min-width:0}',
+    '.wt-person{grid-column:span 2;display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-content:start;padding:18px;border-radius:22px;border:1px solid rgba(27,26,23,.22);min-width:0}',
     '.wt-person.wt-lead{grid-column:span 3;background:' + T + ';border-color:transparent;color:#FFFFFF}',
-    '.wt-face{width:76px;height:76px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 80% 70%,' + B + ',#0A4E4B 75%)}',
+    '.wt-face{width:76px;height:76px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 80% 70%,' + B + ',#1B1A17 75%)}',
     '.wt-face img{width:100%;height:auto;display:block;transform:scale(1.5);transform-origin:57% 22%}',
     '.wt-person small{display:block;font-size:12px;font-weight:900;line-height:1.3}.wt-person strong{display:block;font-size:18px;line-height:1.25;margin:2px 0 6px}',
-    '.wt-pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#D5EEF2;color:' + T + ';font-size:12px;font-weight:900;line-height:1.6}',
+    '.wt-pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#E8EBD9;color:' + T + ';font-size:12px;font-weight:900;line-height:1.6}',
     '.wt-person ul{grid-column:1/-1;list-style:disc !important;padding-left:18px !important;font-size:14px;line-height:1.55}.wt-person li::marker{color:' + B + '}',
     '.wt-formula h3{margin:0;font-size:clamp(52px,8vw,108px);font-weight:900;line-height:1;letter-spacing:-.04em}',
     '.wt-sub{font-size:clamp(19px,2.2vw,26px);font-weight:900;margin:10px 0 22px !important}',
     '.wt-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}',
-    '.wt-facts>div{padding:14px 18px;border-radius:16px;background:#FFFFFF;color:#1C2B2A;font-size:16px}.wt-facts strong{display:block;color:' + T + '}.wt-facts .wt-wide{grid-column:1/-1}',
+    '.wt-facts>div{padding:14px 18px;border-radius:16px;background:#FFFFFF;color:#24231F;font-size:16px}.wt-facts strong{display:block;color:' + T + '}.wt-facts .wt-wide{grid-column:1/-1}',
     '.wt-checks li{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}',
     '.wt-box{display:inline-block;flex:none;width:17px;height:17px;border:2px solid ' + T + ';border-radius:4px;vertical-align:-3px;background:#FFFFFF}.wt-checks .wt-box{margin-top:5px}',
     '.wt-stagehead{display:flex;flex-direction:column;gap:2px;margin:0 0 20px;padding-left:18px;border-left:8px solid ' + B + '}',
@@ -1181,28 +1181,28 @@
     '.wt-stagehead h4{margin:0;font-size:clamp(28px,3.6vw,46px);font-weight:900;line-height:1.1;letter-spacing:-.025em;color:' + B + '}',
     '.wt-scroll{overflow-x:auto;margin:4px 0 14px;border-radius:14px}',
     '.wt-table{width:100%;border-collapse:collapse;background:#FFFFFF;font-size:14px;line-height:1.4}',
-    '.wt-table th{padding:10px 12px;background:#D5EEF2;color:' + T + ';font-weight:900;border:1px solid rgba(15,107,102,.45)}',
-    '.wt-table td{height:36px;padding:8px 12px;border:1px solid rgba(15,107,102,.28)}.wt-tall td{height:120px}',
+    '.wt-table th{padding:10px 12px;background:#E8EBD9;color:' + T + ';font-weight:900;border:1px solid rgba(27,26,23,.45)}',
+    '.wt-table td{height:36px;padding:8px 12px;border:1px solid rgba(27,26,23,.28)}.wt-tall td{height:120px}',
     '.wt-first td:first-child{font-weight:700}.wt-center td:not(:first-child){text-align:center}',
-    '.wt-lines i{display:block;height:34px;border-bottom:1.5px solid rgba(15,107,102,.35)}.wt-lines{margin-bottom:14px}',
-    '.wt-blank{display:inline-block;max-width:100%;height:1em;border-bottom:1.5px solid rgba(15,107,102,.55);vertical-align:-2px}',
-    '.wt-circle b{display:inline-block;margin:0 6px;padding:2px 14px;border:1.5px solid ' + T + ';border-radius:999px;color:' + T + '}.wt-circle small,.wt-small{font-size:13px;color:#51605F}',
+    '.wt-lines i{display:block;height:34px;border-bottom:1.5px solid rgba(27,26,23,.35)}.wt-lines{margin-bottom:14px}',
+    '.wt-blank{display:inline-block;max-width:100%;height:1em;border-bottom:1.5px solid rgba(27,26,23,.55);vertical-align:-2px}',
+    '.wt-circle b{display:inline-block;margin:0 6px;padding:2px 14px;border:1.5px solid ' + T + ';border-radius:999px;color:' + T + '}.wt-circle small,.wt-small{font-size:13px;color:#5E5C54}',
     '.wt-video{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin:14px 0;padding:20px 22px;border-radius:18px;background:#FDECEA;border-left:7px solid ' + C + '}',
     '.wt-video>div{display:flex;flex-direction:column;gap:4px;min-width:0}.wt-video a{color:#C53B30;font-weight:700;word-break:break-all}',
     '.wt-video figure{margin:0;text-align:center;font-size:12px;font-weight:900}.wt-video img{display:block;width:130px;height:130px;border-radius:10px}',
-    '.wt-note{font-size:12.5px;font-style:italic;color:#51605F;border-top:1px solid rgba(241,99,86,.5);padding-top:10px}',
-    '.wt-rulelist li{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(15,107,102,.2)}.wt-rulelist b{font-size:24px;color:' + T + '}.wt-rulelist li:nth-child(3n+1) b{color:' + B + '}.wt-rulelist li:nth-child(3n) b{color:' + C + '}',
+    '.wt-note{font-size:12.5px;font-style:italic;color:#5E5C54;border-top:1px solid rgba(241,99,86,.5);padding-top:10px}',
+    '.wt-rulelist li{display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(27,26,23,.2)}.wt-rulelist b{font-size:24px;color:' + T + '}.wt-rulelist li:nth-child(3n+1) b{color:' + B + '}.wt-rulelist li:nth-child(3n) b{color:' + C + '}',
     '.wt-flag{display:inline-block;margin-top:12px !important;padding:8px 14px;border-radius:10px;background:#FDECEA;font-size:13px;font-weight:900;font-style:italic}',
     '.wt-safety{margin:6px 0 16px;padding:18px 22px;border-radius:18px;background:#FDECEA;text-align:center;font-style:italic}',
     '.wt-safety span{display:inline-block;margin-bottom:8px;padding:4px 16px;border-radius:8px;background:' + C + ';color:#FFFFFF;font-style:normal;font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:13px}',
-    '.wt-callout{padding:16px 20px;border-radius:14px;background:#D5EEF2;font-size:15px}',
-    '.wt-pad{min-height:170px;margin:8px 0 20px;padding:14px 18px;border:1.5px solid rgba(15,107,102,.5);border-radius:14px;background:#FFFFFF;font-weight:900;color:#51605F}.wt-label{min-height:280px;text-align:center}',
-    '.wt-part{padding:18px 20px;border-radius:18px;border:1px solid rgba(59,192,213,.5);background:#FFFFFF;font-size:15px}.wt-part h6{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#D5EEF2;color:' + T + ';font-size:17px;font-weight:900}',
+    '.wt-callout{padding:16px 20px;border-radius:14px;background:#E8EBD9;font-size:15px}',
+    '.wt-pad{min-height:170px;margin:8px 0 20px;padding:14px 18px;border:1.5px solid rgba(27,26,23,.5);border-radius:14px;background:#FFFFFF;font-weight:900;color:#5E5C54}.wt-label{min-height:280px;text-align:center}',
+    '.wt-part{padding:18px 20px;border-radius:18px;border:1px solid rgba(181,201,142,.5);background:#FFFFFF;font-size:15px}.wt-part h6{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#E8EBD9;color:' + T + ';font-size:17px;font-weight:900}',
     '.wt-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 4px}.wt-frac b{font-weight:700}.wt-frac b:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}',
     '.wt-dots li{position:relative;padding-left:24px;margin-bottom:8px}.wt-dots li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;border:3px solid ' + B + '}',
     '.wt h5.wt-step::before{content:"→ ";color:' + C + '}',
     '.wt-moral{margin:22px 0;padding:22px 0;border-top:3px solid ' + B + ';border-bottom:3px solid ' + B + '}',
-    '.wt-hadith{margin:0 0 14px;padding:22px;border-radius:18px;background:#D5EEF2;border-left:8px solid ' + C + ';text-align:center}',
+    '.wt-hadith{margin:0 0 14px;padding:22px;border-radius:18px;background:#E8EBD9;border-left:8px solid ' + C + ';text-align:center}',
     '.wt-hadith p{margin:0 0 8px !important;font-size:clamp(28px,3.4vw,40px);line-height:1.9;color:' + T + ';font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-weight:700}',
     '.wt-hadith em{display:block;font-weight:700;color:' + T + '}.wt-hadith cite{display:block;margin-top:8px;font-style:normal;font-size:13px;font-weight:900}',
     '.wt-qs{list-style:decimal !important;padding-left:22px !important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px 56px}.wt-qs li::marker{font-weight:900;color:' + T + '}',
@@ -1364,13 +1364,13 @@
 
   var css = [
     '.ig-voice{position:fixed;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vh,20px);z-index:4100;display:flex;align-items:center;gap:10px;font-family:var(--font-sans,Lato,sans-serif)}',
-    '.ig-voice button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;height:54px;padding:0 20px;box-sizing:border-box;border-radius:999px;background:#FFFFFF;color:#0F6B66;border:1px solid rgba(15,107,102,.3);font-size:14px;font-weight:900;box-shadow:0 18px 40px -22px rgba(15,107,102,.8)}',
-    '.ig-voice button:focus-visible{outline:2px solid #3BC0D5;outline-offset:2px}',
+    '.ig-voice button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;height:54px;padding:0 20px;box-sizing:border-box;border-radius:999px;background:#FFFFFF;color:#1B1A17;border:1px solid rgba(27,26,23,.3);font-size:14px;font-weight:900;box-shadow:0 18px 40px -22px rgba(27,26,23,.8)}',
+    '.ig-voice button:focus-visible{outline:2px solid #B5C98E;outline-offset:2px}',
     '.ig-voice svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}',
     '.ig-voice.on button{background:#F16356;border-color:#F16356;color:#FFFFFF}',
     '.ig-voice i{display:none;width:9px;height:9px;border-radius:50%;background:#FFFFFF}.ig-voice.on i{display:block;animation:ig-vp 1.2s ease-in-out infinite}',
     '@keyframes ig-vp{50%{transform:scale(1.7);opacity:.5}}',
-    '.ig-voice span.say{max-width:min(46vw,460px);padding:9px 16px;border-radius:999px;background:#062C2A;color:#FFFFFF;font-size:13px;font-weight:700;opacity:0;transform:translateY(6px);transition:opacity 250ms ease,transform 250ms ease;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+    '.ig-voice span.say{max-width:min(46vw,460px);padding:9px 16px;border-radius:999px;background:#131210;color:#FFFFFF;font-size:13px;font-weight:700;opacity:0;transform:translateY(6px);transition:opacity 250ms ease,transform 250ms ease;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.ig-voice span.say.show{opacity:1;transform:none}',
     '@media (max-width:760px){.ig-voice{bottom:72px}.ig-voice b{display:none}.ig-voice button{padding:0 17px}}',
     '@media (prefers-reduced-motion:reduce){.ig-voice.on i{animation:none}.ig-voice span.say{transition:none}}'
@@ -1452,6 +1452,93 @@
   if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
 })();
 </script>
+<script>// Genesis Ignite theme (window.__gesIgniteTheme), from the owner's reference: a charcoal page, a cream sheet per
+// slide with a dark photo header, sage accents; and its own slide change, the next sheet rising over the last.
+// The build also turns the deck's teal / blue into charcoal / sage (`ignite_recolor`), so colours here are the new ones.
+(function () {
+  if (window.__gesIgniteTheme) return;
+  window.__gesIgniteTheme = 1;
+  var EASE = 'cubic-bezier(0.76, 0, 0.18, 1)';
+  window.__gesDeckTransition = function (prev, next, dir) {
+    var a = next.animate([
+      { transform: 'translate3d(0,' + (dir * 100) + '%,0)', clipPath: 'inset(0 4% round 48px)' },
+      { transform: 'translate3d(0,0,0)', clipPath: 'inset(0 0% round 0px)' }], { duration: 850, easing: EASE });
+    var b = prev.animate([
+      { transform: 'none', opacity: 1 },
+      { transform: 'translate3d(0,' + (-dir * 16) + '%,0) scale(.9)', opacity: 0.25 }], { duration: 850, easing: EASE, fill: 'forwards' });
+    setTimeout(function () { b.cancel(); }, 900);
+    return [a, b];
+  };
+  var INK = '#1B1A17', PAPER = '#FBFBF7', CARD = '#F1F0E9', LINE = '#E1DFD4', SAGE = '#B5C98E', MOSS = '#5F7340';
+  var D = 'html.ig-deck main[data-ig-deck] ', IN = D + '> section:not(#top) > [data-parallax-inner]', HEAD = IN + ' > div:first-child';
+  var css = [
+    'html.ig-deck body{background:' + INK + '}',
+    D + '> section{background:' + INK + ' !important;padding:clamp(8px,1.6vh,18px) clamp(8px,1.4vw,22px) 82px !important;justify-content:stretch}',
+    D + '.ig-glow,' + D + '[data-ig-orb],' + D + '[data-ig-ring],' + D + '[data-ig-arc]{display:none !important}',
+    // the footer strip the controls sit on
+    'html.ig-deck body::after{content:"";position:fixed;left:50%;bottom:22px;width:150px;height:40px;margin-left:-75px;z-index:1500;background:url(/assets/images/genesis-grade-4/logo-white.webp) center/contain no-repeat;opacity:.75;pointer-events:none}',
+    '@media (max-width:760px){html.ig-deck body::after{display:none}}',
+    D + '> section > [data-parallax-inner]{flex:1 0 auto !important;max-width:none !important;box-sizing:border-box;margin:0 !important;border-radius:28px;background:' + PAPER + ';color:' + INK + '}',
+    IN + '{padding:clamp(14px,2.2vh,24px) !important;gap:clamp(12px,2vh,22px) !important;align-content:stretch;align-items:stretch !important}',
+    IN + ' > div:nth-child(n+2){justify-content:center}',
+    // the dark photo header
+    HEAD + '{position:relative;isolation:isolate;border-radius:20px;overflow:hidden;color:#FFFFFF;padding:clamp(18px,3vh,34px) clamp(20px,2.6vw,40px) !important;justify-content:flex-end;background:linear-gradient(90deg,rgba(20,19,15,.94) 0%,rgba(20,19,15,.82) 45%,rgba(20,19,15,.5) 100%),url(/assets/images/genesis-ignite/band.webp) center 40%/cover}',
+    HEAD + ' h2{margin:0 !important}',
+    HEAD + ' h2 span{color:#FFFFFF !important;font-size:clamp(34px,4.6vw,66px) !important;line-height:1.04 !important;letter-spacing:-0.03em !important}',
+    HEAD + ' h2 [data-ig-thin]{font-weight:300}',
+    HEAD + ' h2 [data-ig-bold]{font-weight:900}',
+    HEAD + ' p,' + HEAD + ' p strong{color:#FFFFFF !important}',
+    D + '[data-ig-pill]{align-self:flex-start;width:fit-content;background:' + SAGE + ';color:' + INK + ';border:0;box-shadow:none}',
+    D + '[data-ig-pill]::before{display:none}',
+    // cards: cream ones, and charcoal feature ones
+    D + '[data-zoom]{border-radius:18px}',
+    'html [data-ig-deck] [data-glass="blue"]{background:' + CARD + ';border:1px solid ' + LINE + ';box-shadow:none;color:' + INK + '}',
+    'html [data-ig-deck] [data-glass="blue"]:hover{background:#E8EBD9;border-color:' + SAGE + '}',
+    'html [data-ig-deck] [data-glass="teal"],html [data-ig-deck] [data-glass="solid"]{background:' + INK + ';border:1px solid ' + INK + ';box-shadow:none;color:#FFFFFF}',
+    'html [data-ig-deck] [data-glass="teal"]:hover,html [data-ig-deck] [data-glass="solid"]:hover{background:#35342D;border-color:' + SAGE + '}',
+    D + '[data-glass="blue"] [data-zk],' + D + '[data-glass="blue"] h3 span[style*="color"]{color:' + MOSS + ' !important}',
+    HEAD + ' [data-zoom]{background:' + PAPER + ' !important;border-color:' + PAPER + ' !important;color:' + INK + ' !important}',
+    HEAD + ' [data-zoom] h3{color:' + INK + ' !important}',
+    HEAD + ' [data-zoom] [data-zk]{color:' + MOSS + ' !important}',
+    // sage buttons carry charcoal text, as in the reference
+    D + '[data-ig-btn],' + D + '[data-ig-exp],' + D + '[data-wt-open]{background:' + SAGE + ' !important;color:' + INK + ' !important;border-color:' + SAGE + ' !important;box-shadow:none !important}',
+    D + '[data-ig-deck] strong{color:' + MOSS + '}',
+    '.ig-ctl{background:' + PAPER + ' !important;color:' + INK + ' !important;box-shadow:none !important}',
+    '.ig-ctl button{background:' + INK + ' !important;color:#FFFFFF}',
+    '.ig-ctl button:hover{background:' + SAGE + ' !important;color:' + INK + '}',
+    '.ig-voice button{background:' + PAPER + ';color:' + INK + ';border:0;box-shadow:none}',
+    D + '#s10 > [data-parallax-inner] > div:nth-child(2) h2{color:' + INK + ' !important}',
+    D + '#break > [data-parallax-inner] > div:nth-child(2) > span{color:' + MOSS + ' !important}',
+    // charcoal, not white, text on the sage panel of an opened box
+    'html [style*="background:#B5C98E"],html [style*="background:#B5C98E"] *,html [style*="background: rgb(181, 201, 142)"],html [style*="background: rgb(181, 201, 142)"] *{color:' + INK + ' !important}',
+    // first slide: the photo, then a cream sheet drawn up over it
+    '[data-igx]{display:flex !important;flex-direction:column;height:calc(100vh - 82px - clamp(8px,1.6vh,18px));min-height:520px;overflow:hidden;background:' + PAPER + '}',
+    '[data-igx-photo]{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(16px,2.4vh,28px) clamp(20px,3vw,48px) clamp(40px,6vh,64px);color:#FFFFFF;isolation:isolate}',
+    '[data-igx-photo]::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,19,15,.9) 0%,rgba(20,19,15,.62) 45%,rgba(20,19,15,.12) 100%),url(/assets/images/genesis-ignite/hero.webp) center 35%/cover;animation:igx-zoom 18s ease-in-out infinite alternate}',
+    '@keyframes igx-zoom{to{transform:scale(1.07)}}',
+    '[data-igx-top]{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px;font-weight:700}',
+    '[data-igx-top] img{width:clamp(130px,12vw,180px);height:auto}',
+    '[data-igx-top] span:last-child{background:#FFFFFF;color:' + INK + ';border-radius:999px;padding:9px 18px;font-weight:900}',
+    '[data-igx] h1{margin:0;font-size:clamp(46px,min(8vw,12vh),124px);font-weight:900;line-height:.98;letter-spacing:-0.035em;color:#FFFFFF}',
+    '[data-igx-school]{margin:10px 0 0;font-size:clamp(20px,min(2.6vw,4vh),36px);font-weight:300}',
+    '[data-igx-go]{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(12px,2.2vh,22px);padding:0 26px;height:48px;border-radius:999px;background:' + SAGE + ';color:' + INK + ';font-size:15px;font-weight:900;text-decoration:none;transition:transform 250ms ease,background-color 250ms ease}',
+    '[data-igx-go]:hover{transform:translateY(-3px);background:#FFFFFF}',
+    '[data-igx-sheet]{position:relative;margin-top:-28px;border-radius:28px 28px 0 0;background:' + PAPER + ';display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:clamp(16px,3vw,48px);padding:clamp(16px,2.8vh,30px) clamp(20px,3vw,48px) clamp(14px,2.2vh,24px);color:' + INK + '}',
+    '[data-igx-label]{display:block;margin-bottom:10px;font-size:13px;font-weight:700;color:#85837A}',
+    '[data-igx-sheet] ul{margin:0;padding:0;list-style:none;font-size:clamp(13px,1.9vh,16px);font-weight:700;line-height:1.65}',
+    '[data-igx-sheet] li::before{content:"·";margin-right:9px;color:' + MOSS + ';font-weight:900}',
+    '[data-igx-sheet] h2{margin:0;font-size:clamp(22px,min(2.2vw,3.6vh),32px);font-weight:900;line-height:1.08;letter-spacing:-0.02em}',
+    '[data-igx-date]{display:inline-flex;margin-top:14px;padding:11px 20px;border-radius:999px;background:' + INK + ';color:#FFFFFF;font-size:14px;font-weight:900}',
+    '[data-igx-card]{border-radius:20px;background:' + INK + ';color:#FFFFFF;padding:clamp(16px,2.6vh,28px) clamp(18px,2vw,30px);display:flex;flex-direction:column;justify-content:space-between;gap:12px}',
+    '[data-igx-card] h2{color:#FFFFFF}',
+    '@media (max-width:760px){[data-igx-top] span:nth-of-type(1):not(:last-child){display:none}[data-igx-top] span:last-child{white-space:nowrap}}',
+    '[data-igx-card] p{margin:0;font-size:14px;line-height:1.5;color:rgba(255,255,255,.75)}',
+    '@media (max-width:760px){html.ig-deck main[data-ig-deck]>section#top{overflow-y:auto !important}[data-igx]{height:auto}[data-igx-photo]{min-height:430px}[data-igx-sheet]{grid-template-columns:1fr}}',
+    '@media (prefers-reduced-motion:reduce){[data-igx-photo]::before{animation:none}}'
+  ].join('\n');
+  var st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+})();
+</script>
 <style>html{scrollbar-gutter:stable}</style>
 <link rel="preload" href="/dc/react.production.min.js" as="script">
 <link rel="preload" href="/dc/react-dom.production.min.js" as="script">
@@ -1485,15 +1572,15 @@
   <style>
     body { margin:0; background:#FFFFFF; }
     a { color:inherit; }
-    :focus-visible { outline:2px solid #3BC0D5; outline-offset:3px; }
+    :focus-visible { outline:2px solid #B5C98E; outline-offset:3px; }
   </style>
   <script src="/dc/page-curtain.js"></script>
   <script src="/dc/site-motion.js"></script>
   <style>
     [data-ig-pill] { display:inline-flex; align-self:flex-start; align-items:center; gap:10px; padding:9px 18px; border-radius:999px; font-size:14px; font-weight:900; letter-spacing:0.04em; }
-    [data-ig-pill="teal"] { color:#FFFFFF; background:#0F6B66; border:1px solid #0F6B66; box-shadow:0 10px 24px -12px rgba(15,107,102,0.8); }
-    [data-ig-pill="blue"] { color:#FFFFFF; background:#3BC0D5; border:1px solid #3BC0D5; box-shadow:0 10px 24px -12px rgba(59,192,213,0.9); }
-    [data-ig-pill]::before { content:""; width:8px; height:8px; border-radius:50%; background:#3BC0D5; box-shadow:0 0 0 4px rgba(59,192,213,0.25); animation:ig-pulse 2.4s ease-in-out infinite; }
+    [data-ig-pill="teal"] { color:#FFFFFF; background:#1B1A17; border:1px solid #1B1A17; box-shadow:0 10px 24px -12px rgba(27,26,23,0.8); }
+    [data-ig-pill="blue"] { color:#FFFFFF; background:#B5C98E; border:1px solid #B5C98E; box-shadow:0 10px 24px -12px rgba(181,201,142,0.9); }
+    [data-ig-pill]::before { content:""; width:8px; height:8px; border-radius:50%; background:#B5C98E; box-shadow:0 0 0 4px rgba(181,201,142,0.25); animation:ig-pulse 2.4s ease-in-out infinite; }
     [data-ig-pill]::before { background:#FFFFFF; box-shadow:0 0 0 4px rgba(255,255,255,0.25); }
     @keyframes ig-pulse { 0%, 100% { transform:scale(0.85); } 50% { transform:scale(1.2); } }
     [data-ig-head] { margin:0; display:flex; flex-direction:column; line-height:0.95; letter-spacing:-0.03em; }
@@ -1502,17 +1589,17 @@
     [data-ig-bold] { font-weight:900; font-size:clamp(56px, 10vw, 140px); line-height:0.92; }
     [data-ig-arrow] { flex:none; width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900; transition:transform 400ms cubic-bezier(0.22, 1, 0.36, 1); }
     [data-zoom]:hover [data-ig-arrow] { transform:translateX(6px) rotate(-8deg); }
-    [data-ig-chip] { display:flex; align-items:center; gap:12px; padding:14px 18px; border-radius:16px; text-decoration:none; color:#0F6B66; background:rgba(15,107,102,0.05); border:1px solid rgba(15,107,102,0.18); transition:background-color 250ms ease, border-color 250ms ease, transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
-    [data-ig-chip]:hover { background:rgba(59,192,213,0.14); border-color:#3BC0D5; transform:translateY(-3px); }
-    [data-ig-chip] b { font-size:13px; font-weight:900; color:#3BC0D5; letter-spacing:0.06em; }
+    [data-ig-chip] { display:flex; align-items:center; gap:12px; padding:14px 18px; border-radius:16px; text-decoration:none; color:#1B1A17; background:rgba(27,26,23,0.05); border:1px solid rgba(27,26,23,0.18); transition:background-color 250ms ease, border-color 250ms ease, transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
+    [data-ig-chip]:hover { background:rgba(181,201,142,0.14); border-color:#B5C98E; transform:translateY(-3px); }
+    [data-ig-chip] b { font-size:13px; font-weight:900; color:#B5C98E; letter-spacing:0.06em; }
     [data-ig-chip] span { font-size:15px; font-weight:700; }
     [data-ig-qr] { flex:none; display:flex; flex-direction:column; align-items:center; gap:10px; }
-    [data-ig-qr] img { display:block; border:1px solid rgba(15,107,102,0.15); width:clamp(116px, 12vw, 148px); height:auto; padding:10px; box-sizing:border-box; background:#FFFFFF; border-radius:18px; box-shadow:0 18px 36px -18px rgba(4,32,30,0.8); }
-    [data-ig-qr] span { display:inline-flex; align-items:center; height:30px; padding:0 16px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:13px; font-weight:900; letter-spacing:0.04em; }
+    [data-ig-qr] img { display:block; border:1px solid rgba(27,26,23,0.15); width:clamp(116px, 12vw, 148px); height:auto; padding:10px; box-sizing:border-box; background:#FFFFFF; border-radius:18px; box-shadow:0 18px 36px -18px rgba(12,12,9,0.8); }
+    [data-ig-qr] span { display:inline-flex; align-items:center; height:30px; padding:0 16px; border-radius:999px; background:#B5C98E; color:#FFFFFF; font-size:13px; font-weight:900; letter-spacing:0.04em; }
     @keyframes ig-float { 0%, 100% { transform:translate3d(0, -10px, 0); } 50% { transform:translate3d(0, 10px, 0); } }
     @keyframes ig-spin { to { transform:rotate(360deg); } }
     [data-ig-orb] { position:absolute; border-radius:50%; pointer-events:none; animation:ig-float 7s ease-in-out infinite; }
-    [data-ig-ring] { position:absolute; border-radius:50%; pointer-events:none; border:1px dashed rgba(15,107,102,0.18); animation:ig-spin 60s linear infinite; }
+    [data-ig-ring] { position:absolute; border-radius:50%; pointer-events:none; border:1px dashed rgba(27,26,23,0.18); animation:ig-spin 60s linear infinite; }
     [data-ig-dots] { display:flex; gap:6px; flex-wrap:wrap; }
     [data-ig-dots] i { width:12px; height:12px; border-radius:50%; border:1.5px solid currentColor; opacity:0.75; }
     [data-ig-dots] i:nth-child(-n+3) { background:currentColor; opacity:1; }
@@ -1527,8 +1614,8 @@
     [data-ig-deck] [data-ig-bold] { font-size:clamp(44px, min(8.4vw, 11.5vh), 128px) !important; }
     [data-ig-deck] [data-ig-head] { line-height:0.98; }
     [data-ig-deck] [data-parallax-inner] { gap:clamp(18px, 3.2vh, 40px) !important; }
-    [data-ig-exp] { display:inline-flex !important; align-items:center; gap:10px; padding:11px 18px !important; border-radius:999px !important; font:900 14px/1.1 var(--font-sans, Lato, sans-serif); letter-spacing:0.02em; color:#FFFFFF !important; white-space:nowrap; background:#3BC0D5 !important; background-image:none !important; border:1px solid rgba(255,255,255,0.6) !important; box-shadow:0 12px 26px -12px rgba(59,192,213,0.95) !important; }
-    [data-ig-exp]:hover { background:#4FCDE0 !important; }
+    [data-ig-exp] { display:inline-flex !important; align-items:center; gap:10px; padding:11px 18px !important; border-radius:999px !important; font:900 14px/1.1 var(--font-sans, Lato, sans-serif); letter-spacing:0.02em; color:#FFFFFF !important; white-space:nowrap; background:#B5C98E !important; background-image:none !important; border:1px solid rgba(255,255,255,0.6) !important; box-shadow:0 12px 26px -12px rgba(181,201,142,0.95) !important; }
+    [data-ig-exp]:hover { background:#C3D69D !important; }
     /* PBL or Not? verdicts: face down when the card opens; a click flips them, coral for Not PBL, Pacific blue for PBL */
     [data-flip] { all:unset; box-sizing:border-box; display:block; width:min(760px, 100%); cursor:pointer; perspective:1600px; border-radius:26px; }
     [data-flip]:focus-visible { outline:3px solid #FFFFFF; outline-offset:4px; }
@@ -1541,92 +1628,31 @@
     @keyframes ig-qbob { 0%, 100% { transform:translateY(-4px) rotate(-4deg); } 50% { transform:translateY(4px) rotate(4deg); } }
     [data-flip-back] { transform:rotateY(180deg); align-items:flex-start; text-align:left; box-shadow:0 30px 60px -28px rgba(0,0,0,0.6); border:2px solid rgba(255,255,255,0.55); }
     [data-flip="not"] [data-flip-back] { background:#F16356; }
-    [data-flip="pbl"] [data-flip-back] { background:#3BC0D5; }
+    [data-flip="pbl"] [data-flip-back] { background:#B5C98E; }
     [data-flip-back] b { font-size:clamp(40px, 6.4vh, 72px); font-weight:900; line-height:1; letter-spacing:-0.02em; }
     [data-flip-k] { font-size:clamp(13px, 1.4vw, 16px); font-weight:900; letter-spacing:0.16em; opacity:0.9; }
     [data-flip-why] { font-size:clamp(19px, 2.2vw, 28px); font-weight:700; line-height:1.4; }
-    /* the first slide: a dark rounded panel, headline with a highlighted word, the two facilitators, a ticker */
-    html.ig-deck main[data-ig-deck] > section#top { padding:clamp(8px, 1.6vh, 16px) clamp(8px, 1.4vw, 18px) 86px !important; justify-content:stretch; }
-    [data-igh] { display:flex !important; flex-direction:column; gap:0 !important; height:calc(100vh - 86px - 2 * clamp(8px, 1.6vh, 16px)); min-height:420px; border-radius:clamp(20px, 2.4vw, 36px); overflow:hidden; color:#FFFFFF; background:radial-gradient(ellipse 60% 80% at 78% 60%, rgba(15,107,102,0.75), rgba(15,107,102,0) 70%), linear-gradient(150deg, #0A3533 0%, #06201E 60%, #041514 100%); position:relative; }
-    [data-igh-main] { flex:1; min-height:0; display:grid; grid-template-columns:minmax(0, 1.1fr) minmax(0, 0.9fr); }
-    [data-igh-text] { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:clamp(10px, 2vh, 24px); z-index:4; padding:clamp(14px, 2.6vh, 44px) 0 clamp(14px, 2.6vh, 44px) clamp(22px, 4vw, 60px); min-width:0; position:relative; z-index:2; }
-    [data-igh-top] { display:flex; flex-wrap:wrap; align-items:center; gap:18px; }
-    [data-igh-top] img { width:clamp(140px, 13vw, 190px); height:auto; }
-    [data-igh-tag] { padding:8px 16px; border-radius:999px; border:1px solid rgba(255,255,255,0.35); font-size:12px; font-weight:900; letter-spacing:0.08em; }
-    [data-igh] h1 { margin:0; font-size:clamp(52px, min(9vw, 13vh), 150px); font-weight:300; line-height:1.02; letter-spacing:-0.04em; color:#FFFFFF; }
-    [data-igh] h1 b { display:inline-block; font-weight:900; color:#06201E; background:#3BC0D5; border-radius:999px; padding:0 0.3em 0.07em; }
-    [data-igh-school] { margin:0; font-size:clamp(24px, min(3.4vw, 5.4vh), 46px); font-weight:900; line-height:1.15; color:#FFFFFF; }
-    [data-igh-pills] { display:flex; flex-wrap:wrap; gap:10px; }
-    [data-igh-pills] [data-igh-chip] { display:inline-flex; align-items:center; min-height:42px; padding:0 20px; border-radius:999px; border:1px solid rgba(255,255,255,0.35); font-size:15px; font-weight:700; }
-    [data-igh-pills] [data-igh-date] { background:#F16356; border-color:#F16356; font-weight:900; }
-    [data-igh-who] { display:flex; align-items:center; gap:18px; margin-top:clamp(0px, 1vh, 12px); }
-    [data-igh-who] p { margin:0; max-width:240px; font-size:14px; font-weight:700; line-height:1.5; color:rgba(255,255,255,0.82); }
-    [data-igh-go] { position:relative; flex:none; display:block; width:clamp(80px, 12vh, 118px); aspect-ratio:1; color:#06201E; }
-    [data-igh-go] svg { position:absolute; inset:0; width:100%; height:100%; animation:ig-spin 16s linear infinite; }
-    [data-igh-go] text { fill:#FFFFFF; font-size:10.5px; font-weight:900; letter-spacing:0.08em; }
-    [data-igh-go] > span { position:absolute; inset:27%; border-radius:50%; background:#3BC0D5; display:flex; align-items:center; justify-content:center; font-size:22px; transition:transform 350ms cubic-bezier(0.22, 1, 0.36, 1), background-color 250ms ease; }
-    [data-igh-go]:hover > span { transform:scale(1.14); background:#FFFFFF; }
-    [data-igh-people] { position:relative; z-index:1; min-width:0; min-height:0; }
-    [data-igh-disc] { position:absolute; left:50%; bottom:-22%; height:96%; aspect-ratio:1; transform:translateX(-50%); border-radius:50%; background:linear-gradient(160deg, #3BC0D5, rgba(15,107,102,0.25) 70%); opacity:0.5; }
-    [data-igh-person] { position:absolute; bottom:0; display:block; height:min(94%, 40vw); aspect-ratio:3 / 4; background:center bottom / contain no-repeat; -webkit-mask-image:linear-gradient(to bottom, #000 82%, transparent 100%); mask-image:linear-gradient(to bottom, #000 82%, transparent 100%); }
-    [data-igh-person="adil"] { left:50%; transform:translateX(-86%); z-index:2; }
-    [data-igh-person="hasnain"] { left:50%; transform:translateX(-26%); z-index:1; height:min(91%, 38.7vw); }
-    [data-igh-ticker] { flex:none; overflow:hidden; background:#3BC0D5; color:#06201E; padding:clamp(9px, 1.6vh, 15px) 0; position:relative; z-index:3; }
-    [data-igh-ticker] > div { display:flex; width:max-content; align-items:center; gap:34px; padding-right:34px; white-space:nowrap; font-size:15px; font-weight:900; animation:igh-tick 34s linear infinite; }
-    [data-igh-ticker] i { font-style:normal; }
-    @keyframes igh-tick { to { transform:translate3d(-50%, 0, 0); } }
-    @media (max-width: 760px) {
-      html.ig-deck main[data-ig-deck] > section#top { overflow-y:auto !important; }
-      [data-igh] { height:auto; }
-      [data-igh-main] { grid-template-columns:1fr; }
-      [data-igh-text] { padding:24px 20px 10px; }
-      [data-igh-people] { height:330px; }
-      [data-igh-person="adil"] { height:94%; }
-      [data-igh-person="hasnain"] { height:91%; }
-    }
-    /* the other slides, to match: the big word sits in a highlight pill, outlined section labels, deep-teal and pale
-       cards with a corner notch */
-    [data-ig-deck] > section:not(#top) [data-ig-bold] { display:block; width:fit-content; max-width:100%; color:#06201E !important; background:#3BC0D5; border-radius:0.56em; padding:0.02em 0.28em 0.1em; margin:0.04em 0; line-height:0.96 !important; }
-    [data-ig-deck] [data-ig-pill] { color:#0F6B66; background:#FFFFFF; border:1px solid rgba(15,107,102,0.35); box-shadow:none; }
-    [data-ig-deck] [data-ig-pill]::before { content:"✦"; width:auto; height:auto; background:none; box-shadow:none; color:#F16356; font-size:15px; line-height:1; }
-    html [data-ig-deck] [data-glass="solid"], html [data-ig-deck] [data-glass="teal"] { background-color:#0A2725; background-image:linear-gradient(150deg, rgba(59,192,213,0.16) 0%, rgba(59,192,213,0) 55%); border:1px solid rgba(59,192,213,0.28); box-shadow:0 24px 44px -28px rgba(4,21,20,0.9); }
-    html [data-ig-deck] [data-glass="solid"]:hover, html [data-ig-deck] [data-glass="teal"]:hover { background-color:#0F3A37; border-color:#3BC0D5; }
-    html [data-ig-deck] [data-glass="blue"] { background-color:#EEF7F6; background-image:linear-gradient(#0A2725, #0A2725); background-size:22px 22px; background-position:right bottom; background-repeat:no-repeat; border:1px solid rgba(15,107,102,0.2); box-shadow:0 20px 40px -32px rgba(15,107,102,0.8); }
-    html [data-ig-deck] [data-glass="blue"]:hover { background-color:#DDF1F3; border-color:#3BC0D5; }
-    @media (prefers-reduced-motion: reduce) { [data-ig-pill]::before, [data-ig-orb], [data-ig-ring], [data-flip-front] b, [data-igh-go] svg, [data-igh-ticker] > div { animation:none; } [data-flip-in] { transition:none; } }
+    @media (prefers-reduced-motion: reduce) { [data-ig-pill]::before, [data-ig-orb], [data-ig-ring], [data-flip-front] b { animation:none; } [data-flip-in] { transition:none; } }
   </style>
 </helmet>
-<div style="font-family:var(--font-sans); color:#0F6B66; background:#FFFFFF; overflow-x:hidden;">
+<div style="font-family:var(--font-sans); color:#1B1A17; background:#FFFFFF; overflow-x:hidden;">
   <main data-ig-deck="" data-no-motion="">
 
-  <section id="top" data-ig-tab="Start" data-ig-title="Welcome" data-screen-label="Genesis Ignite" style="position:relative; overflow:hidden; background-color:#FFFFFF; margin:0 auto; box-sizing:border-box; width:100%;">
-    <div data-parallax-inner="" data-no-motion="" data-igh="">
-      <div data-igh-main="">
-        <div data-igh-text="">
-          <div data-ig-rise="" data-igh-top=""><img src="/assets/images/genesis-grade-4/logo-white.webp" alt="Genesis Education Solutions" width="363" height="93"><span data-igh-tag="">INTERNAL · TRAINING SESSION</span></div>
-          <h1 data-ig-rise="">Genesis <b>Ignite</b></h1>
-          <p data-ig-rise="" data-igh-school="">{{ session.school }}</p>
-          <div data-ig-rise="" data-igh-pills="">
-            <sc-if value="{{ whenLabel }}" hint-placeholder-val="{{ true }}"><span data-igh-chip="" data-igh-date="">{{ whenLabel }}</span></sc-if>
-            <span data-igh-chip="">Structured Project Based Learning</span>
-            <span data-igh-chip="">Session 2026-27</span>
-          </div>
-          <div data-ig-rise="" data-igh-who="">
-            <a href="#objectives" data-igh-go="" aria-label="Start the session">
-              <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="igh-ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#igh-ring" textLength="284">START THE SESSION ✦ GENESIS IGNITE ✦</textPath></text></svg>
-              <span><i class="ges-arr" data-dir="ur" aria-hidden="true"></i></span>
-            </a>
-            <p>{{ facilitatorsLabel }}</p>
-          </div>
-        </div>
-        <div data-igh-people="">
-          <span data-igh-disc="" aria-hidden="true"></span>
-          <sc-for list="{{ people }}" as="f" hint-placeholder-count="2">
-            <span data-igh-person="{{ f.k }}" role="img" aria-label="{{ f.alt }}" style="background-image:url({{ f.src }})"></span>
-          </sc-for>
+  <section id="top" data-ig-tab="Start" data-ig-title="Welcome" data-screen-label="Genesis Ignite" style="position:relative; overflow:hidden; margin:0 auto; box-sizing:border-box; width:100%;">
+    <div data-parallax-inner="" data-no-motion="" data-igx="">
+      <div data-igx-photo="">
+        <div data-ig-rise="" data-igx-top=""><img src="/assets/images/genesis-grade-4/logo-white.webp" alt="Genesis Education Solutions" width="363" height="93"><span>Internal · Training session</span><span>Session 2026-27</span></div>
+        <div data-ig-rise="">
+          <h1>Genesis Ignite</h1>
+          <p data-igx-school="">{{ session.school }}</p>
+          <a href="#objectives" data-igx-go="">Start the session <i class="ges-arr" data-dir="r" aria-hidden="true"></i></a>
         </div>
       </div>
-      <div data-igh-ticker="" aria-hidden="true"><div><span>Structured PBL</span><i aria-hidden="true">✦</i><span>Critical Thinking</span><i aria-hidden="true">✦</i><span>Collaboration</span><i aria-hidden="true">✦</i><span>Creativity</span><i aria-hidden="true">✦</i><span>Communication</span><i aria-hidden="true">✦</i><span>Tarbiyah with Learning</span><i aria-hidden="true">✦</i><span>Structured PBL</span><i aria-hidden="true">✦</i><span>Critical Thinking</span><i aria-hidden="true">✦</i><span>Collaboration</span><i aria-hidden="true">✦</i><span>Creativity</span><i aria-hidden="true">✦</i><span>Communication</span><i aria-hidden="true">✦</i><span>Tarbiyah with Learning</span><i aria-hidden="true">✦</i></div></div>
+      <div data-igx-sheet="">
+        <div data-ig-rise=""><span data-igx-label="">Today</span><ul><li>What real PBL is</li><li>The seven components</li><li>Four Corners</li><li>Subject mapping</li><li>Tarbiyah in PBL</li><li>21st-century skills</li><li>Assessment</li></ul></div>
+        <div data-ig-rise=""><span data-igx-label="">Teacher training</span><h2>Structured Project Based Learning</h2><sc-if value="{{ whenLabel }}" hint-placeholder-val="{{ true }}"><span data-igx-date="">{{ whenLabel }}</span></sc-if></div>
+        <div data-ig-rise="" data-igx-card=""><h2>Let’s build classrooms where students learn by doing.</h2><p>{{ facilitatorsLabel }}</p></div>
+      </div>
     </div>
   </section>
 
@@ -1634,15 +1660,15 @@
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:40px clamp(40px, 6vw, 88px); align-items:center;">
       <div style="display:flex; flex-direction:column; gap:22px;">
         <span data-ig-pill="blue">LEARNING OBJECTIVES</span>
-        <h2 data-ig-head=""><span data-ig-thin="" style="color:#3BC0D5;">By the</span><span data-ig-bold="" style="color:#0F6B66;">End of Today…</span></h2>
-        <p style="margin:0; font-size:16px; line-height:1.65; color:#0F6B66; max-width:440px;">Five things every teacher leaves with.</p>
+        <h2 data-ig-head=""><span data-ig-thin="" style="color:#B5C98E;">By the</span><span data-ig-bold="" style="color:#1B1A17;">End of Today…</span></h2>
+        <p style="margin:0; font-size:16px; line-height:1.65; color:#1B1A17; max-width:440px;">Five things every teacher leaves with.</p>
       </div>
       <div data-no-motion="" style="display:flex; flex-direction:column; gap:14px;">
         <sc-for list="{{ objectives }}" as="o" hint-placeholder-count="5">
           <div data-zoom="blue" data-glass="blue" data-zoom-k="{{ o.k }}" style="display:flex; align-items:center; gap:20px; padding:18px 22px;">
-            <span data-zk="" style="flex:none; width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; background:{{ o.bg }}; color:#FFFFFF; font-size:20px; font-weight:900; box-shadow:0 10px 20px -10px rgba(15,107,102,0.8);">{{ o.n }}</span>
+            <span data-zk="" style="flex:none; width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; background:{{ o.bg }}; color:#FFFFFF; font-size:20px; font-weight:900; box-shadow:0 10px 20px -10px rgba(27,26,23,0.8);">{{ o.n }}</span>
             <div style="display:flex; flex-direction:column; gap:4px; min-width:0;">
-              <h3 data-zt="" style="margin:0; font-size:clamp(17px, 1.7vw, 20px); font-weight:700; line-height:1.35; color:#0F6B66;">{{ o.t }}</h3>
+              <h3 data-zt="" style="margin:0; font-size:clamp(17px, 1.7vw, 20px); font-weight:700; line-height:1.35; color:#1B1A17;">{{ o.t }}</h3>
               <div data-zb="" style="display:none;">{{ o.where }}</div>
             </div>
           </div>
@@ -1655,23 +1681,23 @@
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:40px clamp(40px, 6vw, 88px); align-items:end;">
       <div style="display:flex; flex-direction:column; gap:22px;">
         <span data-ig-pill="teal">SECTION 01</span>
-        <h2 data-ig-head=""><span data-ig-thin="">The Best</span><span data-ig-bold="" style="color:#3BC0D5;">Class</span><span data-ig-thin="">I Have Taught</span></h2>
+        <h2 data-ig-head=""><span data-ig-thin="">The Best</span><span data-ig-bold="" style="color:#B5C98E;">Class</span><span data-ig-thin="">I Have Taught</span></h2>
       </div>
       <div data-no-motion="" style="display:flex; flex-direction:column; gap:16px;">
         <div data-zoom="teal" data-glass="teal" style="display:flex; align-items:center; gap:20px; padding:24px 26px;">
           <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
-            <span data-zk="" style="font-size:14px; font-weight:900; color:#3BC0D5;">Instructions</span>
+            <span data-zk="" style="font-size:14px; font-weight:900; color:#B5C98E;">Instructions</span>
             <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35;">Scan and share your valuable thoughts</h3>
             <div data-zb="" style="display:none;">Think of the best class you have ever taught. What happened in it, and how did your students feel? Scan the code on the screen and share it with the room.</div>
           </div>
-          <span data-ig-arrow="" aria-hidden="true" style="background:#3BC0D5; color:#0F6B66;"><i class="ges-arr" data-dir="r"></i></span>
+          <span data-ig-arrow="" aria-hidden="true" style="background:#B5C98E; color:#1B1A17;"><i class="ges-arr" data-dir="r"></i></span>
         </div>
         <div data-zoom="teal" data-glass="teal" data-zoom-split="" style="display:flex; flex-wrap:wrap; align-items:center; gap:22px 26px; padding:28px 26px;">
           <div style="display:flex; flex-direction:column; gap:10px; flex:1 1 220px; min-width:0;">
-            <span data-zk="" style="font-size:14px; font-weight:900; color:#3BC0D5;">Reflect</span>
-            <h3 data-zt="" style="margin:0; font-size:clamp(24px, 3vw, 36px); font-weight:900; line-height:1.1; letter-spacing:-0.02em;">What makes your class a <span style="color:#3BC0D5;">Best Experience</span> for students?</h3>
+            <span data-zk="" style="font-size:14px; font-weight:900; color:#B5C98E;">Reflect</span>
+            <h3 data-zt="" style="margin:0; font-size:clamp(24px, 3vw, 36px); font-weight:900; line-height:1.1; letter-spacing:-0.02em;">What makes your class a <span style="color:#B5C98E;">Best Experience</span> for students?</h3>
             <div data-zb="" style="display:none;">Scan the code and share your thoughts: the moments when students were curious, talking to each other and proud of what they made.</div>
-            <div data-zx="" style="margin-top:8px;"><div style="display:inline-flex; flex-direction:column; align-items:center; gap:14px;"><img src="/assets/images/genesis-ignite/qr-best-experience.png" alt="" width="800" height="800" style="display:block; width:min(52vh, 420px, 68vw); height:auto; padding:16px; box-sizing:border-box; background:#FFFFFF; border-radius:24px; box-shadow:0 30px 60px -24px rgba(4,32,30,0.9);"><span style="display:inline-flex; align-items:center; height:40px; padding:0 22px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:16px; font-weight:900; letter-spacing:0.04em;">SCAN ME</span></div></div>
+            <div data-zx="" style="margin-top:8px;"><div style="display:inline-flex; flex-direction:column; align-items:center; gap:14px;"><img src="/assets/images/genesis-ignite/qr-best-experience.png" alt="" width="800" height="800" style="display:block; width:min(52vh, 420px, 68vw); height:auto; padding:16px; box-sizing:border-box; background:#FFFFFF; border-radius:24px; box-shadow:0 30px 60px -24px rgba(12,12,9,0.9);"><span style="display:inline-flex; align-items:center; height:40px; padding:0 22px; border-radius:999px; background:#B5C98E; color:#FFFFFF; font-size:16px; font-weight:900; letter-spacing:0.04em;">SCAN ME</span></div></div>
           </div>
           <div data-ig-qr=""><img src="/assets/images/genesis-ignite/qr-best-experience.png" alt="QR code: share what makes your class a best experience" width="800" height="800" loading="lazy"><button type="button" data-zoom="teal" data-glass="solid" data-zoom-frame="https://padlet.app/qr-code/s024w0ml1u3nvkcts58w?source=image" data-ig-exp="" aria-label="Let’s see your experiences"><span data-zt="">Let’s see your experiences</span><span aria-hidden="true"><i class="ges-arr" data-dir="r"></i></span></button></div>
         </div>
@@ -1684,29 +1710,29 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
           <span data-ig-pill="blue">SECTION 02</span>
-          <h2 data-ig-head=""><span data-ig-bold="" style="color:#3BC0D5;">PBL</span><span data-ig-thin="" style="color:#0F6B66;">or Not?</span></h2>
+          <h2 data-ig-head=""><span data-ig-bold="" style="color:#B5C98E;">PBL</span><span data-ig-thin="" style="color:#1B1A17;">or Not?</span></h2>
         </div>
         <div data-no-motion="">
           <div data-zoom="blue" data-glass="blue" style="display:flex; align-items:center; gap:20px; padding:24px 26px;">
             <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
-              <span data-zk="" style="font-size:14px; font-weight:900; color:#0F6B66;">Instructions</span>
-              <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35; color:#0F6B66;">Analyze the classroom scenarios and identify which is PBL or not</h3>
+              <span data-zk="" style="font-size:14px; font-weight:900; color:#1B1A17;">Instructions</span>
+              <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35; color:#1B1A17;">Analyze the classroom scenarios and identify which is PBL or not</h3>
               <div data-zb="" style="display:none;">Read each scenario card, decide PBL or not PBL, and say why. Then reveal the verdict.</div>
             </div>
-            <span data-ig-arrow="" aria-hidden="true" style="background:#0F6B66; color:#FFFFFF;"><i class="ges-arr" data-dir="r"></i></span>
+            <span data-ig-arrow="" aria-hidden="true" style="background:#1B1A17; color:#FFFFFF;"><i class="ges-arr" data-dir="r"></i></span>
           </div>
         </div>
       </div>
-      <h3 style="margin:0; font-size:clamp(24px, 3.4vw, 32px); font-weight:900; letter-spacing:-0.02em; color:#0F6B66;">Scenario Cards · A–G</h3>
+      <h3 style="margin:0; font-size:clamp(24px, 3.4vw, 32px); font-weight:900; letter-spacing:-0.02em; color:#1B1A17;">Scenario Cards · A–G</h3>
       <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:16px;">
         <sc-for list="{{ scenarios }}" as="s" hint-placeholder-count="7">
           <div data-zoom="blue" data-glass="blue" data-zoom-k="{{ s.zk }}" style="display:flex; flex-direction:column; gap:14px; padding:24px;">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-              <span data-zk="" style="width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; background:{{ s.bg }}; color:#FFFFFF; font-size:28px; font-weight:900; box-shadow:0 10px 20px -10px rgba(15,107,102,0.8);">{{ s.l }}</span>
-              <span style="font-size:13px; font-weight:900; letter-spacing:0.08em; color:#0F6B66; opacity:0.8;">{{ s.g }}</span>
+              <span data-zk="" style="width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; background:{{ s.bg }}; color:#FFFFFF; font-size:28px; font-weight:900; box-shadow:0 10px 20px -10px rgba(27,26,23,0.8);">{{ s.l }}</span>
+              <span style="font-size:13px; font-weight:900; letter-spacing:0.08em; color:#1B1A17; opacity:0.8;">{{ s.g }}</span>
             </div>
-            <h3 data-zt="" style="margin:0; font-size:clamp(20px, 2.2vw, 24px); font-weight:900; line-height:1.2; color:#0F6B66;">{{ s.t }}</h3>
-            <p data-zb="" style="margin:0; font-size:15px; line-height:1.6; color:#0F6B66;">{{ s.d }}</p>
+            <h3 data-zt="" style="margin:0; font-size:clamp(20px, 2.2vw, 24px); font-weight:900; line-height:1.2; color:#1B1A17;">{{ s.t }}</h3>
+            <p data-zb="" style="margin:0; font-size:15px; line-height:1.6; color:#1B1A17;">{{ s.d }}</p>
             <div data-zx="">
               <button type="button" data-flip="{{ s.vk }}" aria-label="Reveal the verdict">
                 <span data-flip-in="">
@@ -1718,7 +1744,7 @@
           </div>
         </sc-for>
         <div data-zoom="teal" data-glass="solid" data-zoom-k="Key Takeaway" style="display:flex; flex-direction:column; gap:14px; padding:28px;">
-          <span data-zk="" style="font-size:14px; font-weight:900; letter-spacing:0.08em; color:#3BC0D5;">KEY TAKEAWAY</span>
+          <span data-zk="" style="font-size:14px; font-weight:900; letter-spacing:0.08em; color:#B5C98E;">KEY TAKEAWAY</span>
           <h3 data-zt="" style="margin:0; font-size:clamp(22px, 2.6vw, 28px); font-weight:900; line-height:1.25;">A real-world theme or a display alone doesn’t make PBL.</h3>
           <p data-zb="" style="margin:0; font-size:16px; line-height:1.6;">Look for all SEVEN components working together. Of the seven scenarios, only C (The Thirsty City) and E (Zero-Waste Challenge) are PBL.</p>
         </div>
@@ -1731,23 +1757,23 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
           <span data-ig-pill="teal">SECTION 03</span>
-          <h2 data-ig-head=""><span data-ig-thin="">Components of</span><span data-ig-bold="">Structure</span><span data-ig-bold="" style="color:#3BC0D5;">PBL</span></h2>
+          <h2 data-ig-head=""><span data-ig-thin="">Components of</span><span data-ig-bold="">Structure</span><span data-ig-bold="" style="color:#B5C98E;">PBL</span></h2>
         </div>
         <div data-no-motion="">
           <div data-zoom="teal" data-glass="teal" style="display:flex; align-items:center; gap:20px; padding:24px 26px;">
             <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
-              <span data-zk="" style="font-size:14px; font-weight:900; color:#3BC0D5;">What Genuine PBL Requires</span>
+              <span data-zk="" style="font-size:14px; font-weight:900; color:#B5C98E;">What Genuine PBL Requires</span>
               <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35;">Dive deep into the Gold Standard Project Based Learning</h3>
               <div data-zb="" style="display:none;">Seven components, working together. A project missing any one of them is an activity, not PBL.</div>
             </div>
-            <span data-ig-arrow="" aria-hidden="true" style="background:#3BC0D5; color:#0F6B66;"><i class="ges-arr" data-dir="r"></i></span>
+            <span data-ig-arrow="" aria-hidden="true" style="background:#B5C98E; color:#1B1A17;"><i class="ges-arr" data-dir="r"></i></span>
           </div>
         </div>
       </div>
       <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:18px;">
         <sc-for list="{{ components }}" as="c" hint-placeholder-count="7">
           <div data-zoom="{{ c.z }}" data-glass="{{ c.glass }}" data-zoom-k="{{ c.zk }}" style="display:flex; flex-direction:column; gap:12px; padding:26px; grid-column:{{ c.span }};">
-            <span data-zk="" style="font-size:clamp(40px, 4.4vw, 56px); font-weight:900; line-height:1; letter-spacing:-0.03em; color:#3BC0D5;">{{ c.n }}</span>
+            <span data-zk="" style="font-size:clamp(40px, 4.4vw, 56px); font-weight:900; line-height:1; letter-spacing:-0.03em; color:#B5C98E;">{{ c.n }}</span>
             <h3 data-zt="" style="margin:0; font-size:clamp(20px, 2.2vw, 26px); font-weight:900; line-height:1.15;">{{ c.t }}</h3>
             <p data-zb="" style="margin:0; font-size:16px; line-height:1.6;">{{ c.d }}</p>
           </div>
@@ -1761,20 +1787,20 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
           <span data-ig-pill="blue">SECTION 04</span>
-          <h2 data-ig-head=""><span data-ig-thin="" style="color:#3BC0D5;">Four</span><span data-ig-bold="" style="color:#0F6B66;">Corners</span></h2>
+          <h2 data-ig-head=""><span data-ig-thin="" style="color:#B5C98E;">Four</span><span data-ig-bold="" style="color:#1B1A17;">Corners</span></h2>
         </div>
         <div data-no-motion="">
           <div data-zoom="blue" data-glass="blue" style="display:flex; align-items:center; gap:20px; padding:24px 26px;">
             <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
-              <span data-zk="" style="font-size:14px; font-weight:900; color:#0F6B66;">Can you get it right?</span>
-              <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35; color:#0F6B66;">Sort the given feature cards for the Four Corners tagged in the room</h3>
+              <span data-zk="" style="font-size:14px; font-weight:900; color:#1B1A17;">Can you get it right?</span>
+              <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35; color:#1B1A17;">Sort the given feature cards for the Four Corners tagged in the room</h3>
               <div data-zb="" style="display:none;">The four corners are PBL, Inquiry-Based Learning, STEM Education and Activity-Based Learning. Sort each feature slip into the right corner, then open a slip below to check your answers.</div>
             </div>
-            <span data-ig-arrow="" aria-hidden="true" style="background:#0F6B66; color:#FFFFFF;"><i class="ges-arr" data-dir="r"></i></span>
+            <span data-ig-arrow="" aria-hidden="true" style="background:#1B1A17; color:#FFFFFF;"><i class="ges-arr" data-dir="r"></i></span>
           </div>
         </div>
       </div>
-      <h3 style="margin:0; font-size:clamp(24px, 3.4vw, 32px); font-weight:900; letter-spacing:-0.02em; color:#0F6B66;">Feature-Slips · PBL, IBL, STEM, ABL</h3>
+      <h3 style="margin:0; font-size:clamp(24px, 3.4vw, 32px); font-weight:900; letter-spacing:-0.02em; color:#1B1A17;">Feature-Slips · PBL, IBL, STEM, ABL</h3>
       <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:18px;">
         <sc-for list="{{ slips }}" as="f" hint-placeholder-count="8">
           <div data-zoom="blue" data-glass="{{ f.glass }}" data-zoom-k="{{ f.zk }}" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; min-height:180px; padding:26px; text-align:center;">
@@ -1783,10 +1809,10 @@
             <div data-zb="" style="display:none;">How each approach answers “{{ f.t }}”.</div>
             <div data-zx="">
               <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap:14px;">
-                <div style="display:flex; flex-direction:column; gap:8px; padding:20px; border-radius:20px; background:#3BC0D5; border:1px solid rgba(255,255,255,0.6); box-shadow:0 20px 40px -24px rgba(0,0,0,0.5);"><span style="font-size:13px; font-weight:900; letter-spacing:0.1em;">PBL · PROJECT BASED</span><span style="font-size:clamp(17px, 1.7vw, 21px); font-weight:700; line-height:1.4;">{{ f.p }}</span></div>
-                <div style="display:flex; flex-direction:column; gap:8px; padding:20px; border-radius:20px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.3);"><span style="font-size:13px; font-weight:900; letter-spacing:0.1em; color:#3BC0D5;">INQUIRY-BASED (IBL)</span><span style="font-size:clamp(17px, 1.7vw, 21px); line-height:1.4;">{{ f.i }}</span></div>
-                <div style="display:flex; flex-direction:column; gap:8px; padding:20px; border-radius:20px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.3);"><span style="font-size:13px; font-weight:900; letter-spacing:0.1em; color:#3BC0D5;">STEM EDUCATION</span><span style="font-size:clamp(17px, 1.7vw, 21px); line-height:1.4;">{{ f.s }}</span></div>
-                <div style="display:flex; flex-direction:column; gap:8px; padding:20px; border-radius:20px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.3);"><span style="font-size:13px; font-weight:900; letter-spacing:0.1em; color:#3BC0D5;">ACTIVITY-BASED (ABL)</span><span style="font-size:clamp(17px, 1.7vw, 21px); line-height:1.4;">{{ f.a }}</span></div>
+                <div style="display:flex; flex-direction:column; gap:8px; padding:20px; border-radius:20px; background:#B5C98E; border:1px solid rgba(255,255,255,0.6); box-shadow:0 20px 40px -24px rgba(0,0,0,0.5);"><span style="font-size:13px; font-weight:900; letter-spacing:0.1em;">PBL · PROJECT BASED</span><span style="font-size:clamp(17px, 1.7vw, 21px); font-weight:700; line-height:1.4;">{{ f.p }}</span></div>
+                <div style="display:flex; flex-direction:column; gap:8px; padding:20px; border-radius:20px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.3);"><span style="font-size:13px; font-weight:900; letter-spacing:0.1em; color:#B5C98E;">INQUIRY-BASED (IBL)</span><span style="font-size:clamp(17px, 1.7vw, 21px); line-height:1.4;">{{ f.i }}</span></div>
+                <div style="display:flex; flex-direction:column; gap:8px; padding:20px; border-radius:20px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.3);"><span style="font-size:13px; font-weight:900; letter-spacing:0.1em; color:#B5C98E;">STEM EDUCATION</span><span style="font-size:clamp(17px, 1.7vw, 21px); line-height:1.4;">{{ f.s }}</span></div>
+                <div style="display:flex; flex-direction:column; gap:8px; padding:20px; border-radius:20px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.3);"><span style="font-size:13px; font-weight:900; letter-spacing:0.1em; color:#B5C98E;">ACTIVITY-BASED (ABL)</span><span style="font-size:clamp(17px, 1.7vw, 21px); line-height:1.4;">{{ f.a }}</span></div>
               </div>
             </div>
           </div>
@@ -1796,19 +1822,19 @@
   </section>
 
   <section id="break" data-ig-tab="Break" data-ig-title="Tea Break" data-screen-label="Tea Break" data-parallax="" style="position:relative; overflow:hidden; background-color:#FFFFFF; margin:0 auto; padding:clamp(48px, 7vw, 128px) clamp(20px, 4vw, 40px); box-sizing:border-box; width:100%;">
-    <div aria-hidden="true" data-ig-orb="" style="width:min(40vw, 480px); aspect-ratio:1; left:-10%; bottom:-30%; background:radial-gradient(circle at 50% 50%, rgba(59,192,213,0.45), rgba(59,192,213,0) 65%); animation-delay:-3s;"></div>
+    <div aria-hidden="true" data-ig-orb="" style="width:min(40vw, 480px); aspect-ratio:1; left:-10%; bottom:-30%; background:radial-gradient(circle at 50% 50%, rgba(181,201,142,0.45), rgba(181,201,142,0) 65%); animation-delay:-3s;"></div>
     <div data-parallax-inner="" style="position:relative; max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:40px clamp(40px, 6vw, 88px); align-items:center;">
       <div style="display:flex; flex-direction:column; gap:22px;">
         <span data-ig-pill="teal">GENESIS IGNITE</span>
         <h2 data-ig-head=""><span data-ig-thin="">Tea</span><span data-ig-bold="">Break</span></h2>
-        <p style="margin:0; font-size:clamp(20px, 2.4vw, 28px); font-weight:300; line-height:1.3;">Please be back in <strong style="font-weight:900; color:#3BC0D5;">15 minutes</strong></p>
+        <p style="margin:0; font-size:clamp(20px, 2.4vw, 28px); font-weight:300; line-height:1.3;">Please be back in <strong style="font-weight:900; color:#B5C98E;">15 minutes</strong></p>
       </div>
-      <div data-no-motion="" data-ig-rise="" style="display:flex; flex-direction:column; align-items:center; gap:22px; padding:clamp(28px, 4vw, 48px); border-radius:32px; background:rgba(15,107,102,0.05); border:1px solid rgba(15,107,102,0.18); box-shadow:0 30px 60px -34px rgba(15,107,102,0.45); text-align:center;">
-        <span style="font-size:14px; font-weight:900; letter-spacing:0.12em; color:#3BC0D5;">BREAK TIMER</span>
-        <div data-ig-ringmini="" aria-hidden="true" style="position:relative; width:clamp(150px, 22vh, 220px); aspect-ratio:1; border-radius:50%; display:flex; align-items:center; justify-content:center; background:conic-gradient(#3BC0D5 0 100%); padding:8px; box-sizing:border-box;">
-          <div style="width:100%; height:100%; border-radius:50%; background:#0F6B66; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:clamp(40px, 6vh, 60px); font-weight:900; letter-spacing:-0.03em; font-variant-numeric:tabular-nums;">15:00</div>
+      <div data-no-motion="" data-ig-rise="" style="display:flex; flex-direction:column; align-items:center; gap:22px; padding:clamp(28px, 4vw, 48px); border-radius:32px; background:rgba(27,26,23,0.05); border:1px solid rgba(27,26,23,0.18); box-shadow:0 30px 60px -34px rgba(27,26,23,0.45); text-align:center;">
+        <span style="font-size:14px; font-weight:900; letter-spacing:0.12em; color:#B5C98E;">BREAK TIMER</span>
+        <div data-ig-ringmini="" aria-hidden="true" style="position:relative; width:clamp(150px, 22vh, 220px); aspect-ratio:1; border-radius:50%; display:flex; align-items:center; justify-content:center; background:conic-gradient(#B5C98E 0 100%); padding:8px; box-sizing:border-box;">
+          <div style="width:100%; height:100%; border-radius:50%; background:#1B1A17; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:clamp(40px, 6vh, 60px); font-weight:900; letter-spacing:-0.03em; font-variant-numeric:tabular-nums;">15:00</div>
         </div>
-        <button type="button" data-ig-btn="" data-ig-break-start="" style="background:#3BC0D5; color:#FFFFFF; height:56px; padding:0 30px; font-size:18px; font-weight:900;">Start 15-minute timer</button>
+        <button type="button" data-ig-btn="" data-ig-break-start="" style="background:#B5C98E; color:#FFFFFF; height:56px; padding:0 30px; font-size:18px; font-weight:900;">Start 15-minute timer</button>
       </div>
     </div>
   </section>
@@ -1817,16 +1843,16 @@
     <div data-parallax-inner="" style="max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:40px clamp(40px, 6vw, 88px); align-items:end;">
       <div style="display:flex; flex-direction:column; gap:22px;">
         <span data-ig-pill="blue">SECTION 05</span>
-        <h2 data-ig-head=""><span data-ig-thin="" style="color:#3BC0D5;">Subject</span><span data-ig-bold="" style="color:#0F6B66;">Mapping</span></h2>
+        <h2 data-ig-head=""><span data-ig-thin="" style="color:#B5C98E;">Subject</span><span data-ig-bold="" style="color:#1B1A17;">Mapping</span></h2>
       </div>
       <div data-no-motion="" style="display:flex; flex-direction:column; gap:16px;">
         <div data-zoom="blue" data-glass="blue" style="display:flex; align-items:center; gap:20px; padding:24px 26px;">
           <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
-            <span data-zk="" style="font-size:14px; font-weight:900; color:#0F6B66;">Read the Students Manual</span>
-            <h3 data-zt="" style="margin:0; font-size:clamp(22px, 2.4vw, 28px); font-weight:900; line-height:1.25; color:#0F6B66;">Track the Active Subject</h3>
+            <span data-zk="" style="font-size:14px; font-weight:900; color:#1B1A17;">Read the Students Manual</span>
+            <h3 data-zt="" style="margin:0; font-size:clamp(22px, 2.4vw, 28px); font-weight:900; line-height:1.25; color:#1B1A17;">Track the Active Subject</h3>
             <div data-zb="" style="display:none;">Open the students’ manual and follow the project stage by stage. At each step, note which subject is active: where science, maths, language, social studies or Islamiat is being learned, and which curriculum SLO it covers.</div>
           </div>
-          <span data-ig-arrow="" aria-hidden="true" style="background:#0F6B66; color:#FFFFFF;"><i class="ges-arr" data-dir="r"></i></span>
+          <span data-ig-arrow="" aria-hidden="true" style="background:#1B1A17; color:#FFFFFF;"><i class="ges-arr" data-dir="r"></i></span>
         </div>
       </div>
     </div>
@@ -1837,16 +1863,16 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
           <span data-ig-pill="teal">SECTION 06</span>
-          <h2 data-ig-head=""><span data-ig-thin="">Grow with</span><span data-ig-bold="" style="color:#3BC0D5;">Genesis</span></h2>
+          <h2 data-ig-head=""><span data-ig-thin="">Grow with</span><span data-ig-bold="" style="color:#B5C98E;">Genesis</span></h2>
         </div>
         <div data-no-motion="">
           <div data-zoom="teal" data-glass="teal" style="display:flex; align-items:center; gap:20px; padding:24px 26px;">
             <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
-              <span data-zk="" style="font-size:14px; font-weight:900; color:#3BC0D5;">How Genesis PBL includes Tarbiyah</span>
+              <span data-zk="" style="font-size:14px; font-weight:900; color:#B5C98E;">How Genesis PBL includes Tarbiyah</span>
               <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35;">Let’s learn from the Best Examples</h3>
               <div data-zb="" style="display:none;">Each of the seven components of Structured PBL has a precedent in the pedagogy of the Prophet ﷺ. Open each one to see the classroom component next to its prophetic example.</div>
             </div>
-            <span data-ig-arrow="" aria-hidden="true" style="background:#3BC0D5; color:#0F6B66;"><i class="ges-arr" data-dir="r"></i></span>
+            <span data-ig-arrow="" aria-hidden="true" style="background:#B5C98E; color:#1B1A17;"><i class="ges-arr" data-dir="r"></i></span>
           </div>
         </div>
       </div>
@@ -1854,12 +1880,12 @@
       <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap:18px;">
         <sc-for list="{{ prophetic }}" as="c" hint-placeholder-count="7">
           <div data-zoom="teal" data-glass="{{ c.glass }}" data-zoom-k="{{ c.zk }}" style="display:flex; flex-direction:column; gap:12px; padding:26px; grid-column:{{ c.span }};">
-            <span data-zk="" style="font-size:clamp(40px, 4.4vw, 56px); font-weight:900; line-height:1; letter-spacing:-0.03em; color:#3BC0D5;">{{ c.n }}</span>
+            <span data-zk="" style="font-size:clamp(40px, 4.4vw, 56px); font-weight:900; line-height:1; letter-spacing:-0.03em; color:#B5C98E;">{{ c.n }}</span>
             <h3 data-zt="" style="margin:0; font-size:clamp(20px, 2.2vw, 26px); font-weight:900; line-height:1.15;">{{ c.t }}</h3>
             <p data-zb="" style="margin:0; font-size:16px; line-height:1.6;">{{ c.d }}</p>
             <div data-zx="">
               <div style="display:flex; flex-direction:column; gap:8px; padding:clamp(18px, 2.4vw, 26px); border-radius:22px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.3);">
-                <span style="font-size:13px; font-weight:900; letter-spacing:0.12em; color:#3BC0D5;">IN THE CLASSROOM</span>
+                <span style="font-size:13px; font-weight:900; letter-spacing:0.12em; color:#B5C98E;">IN THE CLASSROOM</span>
                 <span style="font-size:clamp(17px, 1.8vw, 22px); line-height:1.5;">{{ c.cls }}</span>
               </div>
             </div>
@@ -1874,16 +1900,16 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
           <span data-ig-pill="blue">SECTION 07</span>
-          <h2 data-ig-head=""><span data-ig-thin="" style="color:#3BC0D5;">21st-Century</span><span data-ig-bold="" style="color:#0F6B66;">Skills</span><span data-ig-thin="" style="color:#3BC0D5;">in Genesis PBL</span></h2>
+          <h2 data-ig-head=""><span data-ig-thin="" style="color:#B5C98E;">21st-Century</span><span data-ig-bold="" style="color:#1B1A17;">Skills</span><span data-ig-thin="" style="color:#B5C98E;">in Genesis PBL</span></h2>
         </div>
         <div data-no-motion="">
           <div data-zoom="blue" data-glass="blue" style="display:flex; align-items:center; gap:20px; padding:24px 26px;">
             <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
-              <span data-zk="" style="font-size:14px; font-weight:900; color:#0F6B66;">Preparing Future Leaders</span>
-              <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35; color:#0F6B66;">Can you find these skills in the project?</h3>
+              <span data-zk="" style="font-size:14px; font-weight:900; color:#1B1A17;">Preparing Future Leaders</span>
+              <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35; color:#1B1A17;">Can you find these skills in the project?</h3>
               <div data-zb="" style="display:none;">Ten skills, each with the behaviours that show it. While you read the project manual, find where each skill is practised.</div>
             </div>
-            <span data-ig-arrow="" aria-hidden="true" style="background:#0F6B66; color:#FFFFFF;"><i class="ges-arr" data-dir="r"></i></span>
+            <span data-ig-arrow="" aria-hidden="true" style="background:#1B1A17; color:#FFFFFF;"><i class="ges-arr" data-dir="r"></i></span>
           </div>
         </div>
       </div>
@@ -1910,23 +1936,23 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
           <span data-ig-pill="teal">SECTION 08</span>
-          <h2 data-ig-head=""><span data-ig-thin="">Skills in</span><span data-ig-bold="" style="color:#3BC0D5;">Action</span></h2>
+          <h2 data-ig-head=""><span data-ig-thin="">Skills in</span><span data-ig-bold="" style="color:#B5C98E;">Action</span></h2>
         </div>
         <div data-no-motion="">
           <div data-zoom="teal" data-glass="teal" style="display:flex; align-items:center; gap:20px; padding:24px 26px;">
             <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
-              <span data-zk="" style="font-size:14px; font-weight:900; color:#3BC0D5;">Practical Methods for Evaluation</span>
+              <span data-zk="" style="font-size:14px; font-weight:900; color:#B5C98E;">Practical Methods for Evaluation</span>
               <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35;">Assessing 21st-century skills in execution</h3>
               <div data-zb="" style="display:none;">Skills are assessed while students work, not only at the end. These are the practical methods teachers use during a Genesis project.</div>
             </div>
-            <span data-ig-arrow="" aria-hidden="true" style="background:#3BC0D5; color:#0F6B66;"><i class="ges-arr" data-dir="r"></i></span>
+            <span data-ig-arrow="" aria-hidden="true" style="background:#B5C98E; color:#1B1A17;"><i class="ges-arr" data-dir="r"></i></span>
           </div>
         </div>
       </div>
       <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap:14px;">
         <sc-for list="{{ methods }}" as="m" hint-placeholder-count="5">
           <div data-zoom="teal" data-glass="teal" data-zoom-k="{{ m.zk }}" style="display:grid; grid-template-columns:auto minmax(0, 1fr); gap:6px 24px; align-items:center; padding:22px 26px;">
-            <span data-zk="" style="grid-row:span 2; font-size:clamp(30px, 3.4vw, 40px); font-weight:900; line-height:1; color:#3BC0D5;">{{ m.n }}</span>
+            <span data-zk="" style="grid-row:span 2; font-size:clamp(30px, 3.4vw, 40px); font-weight:900; line-height:1; color:#B5C98E;">{{ m.n }}</span>
             <h3 data-zt="" style="margin:0; font-size:clamp(18px, 2vw, 22px); font-weight:900; line-height:1.25;">{{ m.t }}</h3>
             <p data-zb="" data-keep="" style="margin:0; font-size:15px; line-height:1.55; opacity:0.9;">{{ m.d }}</p>
           </div>
@@ -1934,7 +1960,7 @@
       </div>
       <div data-no-motion="">
         <div data-zoom="teal" data-glass="solid" data-zoom-k="Sample Observation Checklist" style="display:flex; flex-direction:column; gap:14px; padding:clamp(24px, 3vw, 36px);">
-          <span data-zk="" style="font-size:14px; font-weight:900; letter-spacing:0.08em; color:#3BC0D5;">SAMPLE OBSERVATION CHECKLIST</span>
+          <span data-zk="" style="font-size:14px; font-weight:900; letter-spacing:0.08em; color:#B5C98E;">SAMPLE OBSERVATION CHECKLIST</span>
           <h3 data-zt="" style="margin:0; font-size:clamp(22px, 2.8vw, 32px); font-weight:900; line-height:1.15; letter-spacing:-0.02em;">Student Competency Assessment Frequency Rubric</h3>
           <p data-zb="" style="margin:0; font-size:16px; line-height:1.6; max-width:760px;">An Excel file shared with the teachers for registered students. For each student, mark 1 to 8: the number of times the student showed each skill. Five students per sheet.</p>
           <div data-zx="">
@@ -1942,7 +1968,7 @@
               <sc-for list="{{ skills }}" as="k" hint-placeholder-count="10">
                 <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; padding:10px 16px; border-radius:14px; background:rgba(255,255,255,0.10); border:1px solid rgba(255,255,255,0.22);">
                   <span style="font-size:clamp(15px, 1.5vw, 18px); font-weight:700;">{{ k.short }}</span>
-                  <span data-ig-dots="" aria-label="1 to 8" style="color:#3BC0D5;"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span data-ig-dots="" aria-label="1 to 8" style="color:#B5C98E;"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
                 </div>
               </sc-for>
             </div>
@@ -1957,20 +1983,20 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
           <span data-ig-pill="blue">SECTION 09</span>
-          <h2 data-ig-head=""><span data-ig-bold="" style="color:#3BC0D5; white-space:nowrap; font-size:clamp(48px, 8.4vw, 116px);">Role-Play</span><span data-ig-thin="" style="color:#0F6B66;">Walkthrough</span></h2>
+          <h2 data-ig-head=""><span data-ig-bold="" style="color:#B5C98E; white-space:nowrap; font-size:clamp(48px, 8.4vw, 116px);">Role-Play</span><span data-ig-thin="" style="color:#1B1A17;">Walkthrough</span></h2>
         </div>
         <div data-no-motion="">
           <div data-zoom="blue" data-glass="blue" style="display:flex; align-items:center; gap:20px; padding:24px 26px;">
             <div style="display:flex; flex-direction:column; gap:6px; flex:1; min-width:0;">
-              <span data-zk="" style="font-size:14px; font-weight:900; color:#0F6B66;">Switching Role and much more</span>
-              <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35; color:#0F6B66;">One project stage, enacted and observed in mini-classrooms</h3>
+              <span data-zk="" style="font-size:14px; font-weight:900; color:#1B1A17;">Switching Role and much more</span>
+              <h3 data-zt="" style="margin:0; font-size:clamp(19px, 2vw, 22px); font-weight:700; line-height:1.35; color:#1B1A17;">One project stage, enacted and observed in mini-classrooms</h3>
               <div data-zb="" style="display:none;">Teachers split into mini-classrooms. Some play students, others are teacher-observers with the checklist. Then everyone runs and debriefs one project stage.</div>
             </div>
-            <span data-ig-arrow="" aria-hidden="true" style="background:#0F6B66; color:#FFFFFF;"><i class="ges-arr" data-dir="r"></i></span>
+            <span data-ig-arrow="" aria-hidden="true" style="background:#1B1A17; color:#FFFFFF;"><i class="ges-arr" data-dir="r"></i></span>
           </div>
         </div>
       </div>
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;"><h3 style="margin:0; font-size:clamp(24px, 3.4vw, 32px); font-weight:900; letter-spacing:-0.02em; color:#0F6B66;">Role-Play: Run &amp; Debrief</h3><span data-no-motion=""><button type="button" data-ig-exp="" data-wt-open="" aria-haspopup="dialog" style="border:0; cursor:pointer;"><span>Open the Genesis Program</span><span aria-hidden="true"><i class="ges-arr" data-dir="ur"></i></span></button></span></div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;"><h3 style="margin:0; font-size:clamp(24px, 3.4vw, 32px); font-weight:900; letter-spacing:-0.02em; color:#1B1A17;">Role-Play: Run &amp; Debrief</h3><span data-no-motion=""><button type="button" data-ig-exp="" data-wt-open="" aria-haspopup="dialog" style="border:0; cursor:pointer;"><span>Open the Genesis Program</span><span aria-hidden="true"><i class="ges-arr" data-dir="ur"></i></span></button></span></div>
       <div data-no-motion="" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:18px;">
         <sc-for list="{{ roleplay }}" as="r" hint-placeholder-count="3">
           <div data-zoom="{{ r.z }}" data-glass="{{ r.glass }}" data-zoom-k="{{ r.zk }}" style="display:flex; flex-direction:column; gap:16px; padding:clamp(24px, 3vw, 34px); min-height:320px;">
@@ -2011,16 +2037,16 @@
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap:32px clamp(40px, 6vw, 88px); align-items:end;">
         <div style="display:flex; flex-direction:column; gap:22px;">
           <span data-ig-pill="teal">SECTION 10</span>
-          <h2 data-ig-head=""><span data-ig-thin="">Debrief &amp;</span><span data-ig-bold="" style="color:#3BC0D5;">Closing</span></h2>
+          <h2 data-ig-head=""><span data-ig-thin="">Debrief &amp;</span><span data-ig-bold="" style="color:#B5C98E;">Closing</span></h2>
         </div>
         <div data-no-motion="" style="display:flex; flex-direction:column; gap:16px;">
           <div data-zoom="teal" data-glass="teal" data-zoom-split="" style="display:flex; flex-wrap:wrap; align-items:center; gap:20px; padding:24px 26px;">
             <div style="display:flex; flex-direction:column; gap:6px; flex:1 1 200px; min-width:0;">
-              <span data-zk="" style="font-size:14px; font-weight:900; color:#3BC0D5;">Feedback Form</span>
+              <span data-zk="" style="font-size:14px; font-weight:900; color:#B5C98E;">Feedback Form</span>
               <h3 data-zt="" style="margin:0; font-size:clamp(22px, 2.4vw, 28px); font-weight:900; line-height:1.25;">Tell us how today went</h3>
-              <a href="/feedback" target="_blank" rel="noopener" data-cta="ignite-feedback" style="flex:none; align-self:flex-start; margin-top:10px; display:inline-flex; align-items:center; height:48px; padding:0 22px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:16px; font-weight:700; text-decoration:none;">Open form</a>
+              <a href="/feedback" target="_blank" rel="noopener" data-cta="ignite-feedback" style="flex:none; align-self:flex-start; margin-top:10px; display:inline-flex; align-items:center; height:48px; padding:0 22px; border-radius:999px; background:#B5C98E; color:#FFFFFF; font-size:16px; font-weight:700; text-decoration:none;">Open form</a>
               <div data-zb="" style="display:none;">Scan the code, or open the feedback form from this page. Your answers shape the next Genesis Ignite session.</div>
-              <div data-zx="" style="margin-top:8px;"><div style="display:inline-flex; flex-direction:column; align-items:center; gap:14px;"><img src="/assets/images/genesis-ignite/qr-feedback.png" alt="" width="800" height="800" style="display:block; width:min(52vh, 420px, 68vw); height:auto; padding:16px; box-sizing:border-box; background:#FFFFFF; border-radius:24px; box-shadow:0 30px 60px -24px rgba(4,32,30,0.9);"><span style="display:inline-flex; align-items:center; height:40px; padding:0 22px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:16px; font-weight:900; letter-spacing:0.04em;">SCAN ME</span></div></div>
+              <div data-zx="" style="margin-top:8px;"><div style="display:inline-flex; flex-direction:column; align-items:center; gap:14px;"><img src="/assets/images/genesis-ignite/qr-feedback.png" alt="" width="800" height="800" style="display:block; width:min(52vh, 420px, 68vw); height:auto; padding:16px; box-sizing:border-box; background:#FFFFFF; border-radius:24px; box-shadow:0 30px 60px -24px rgba(12,12,9,0.9);"><span style="display:inline-flex; align-items:center; height:40px; padding:0 22px; border-radius:999px; background:#B5C98E; color:#FFFFFF; font-size:16px; font-weight:900; letter-spacing:0.04em;">SCAN ME</span></div></div>
             </div>
             <div data-ig-qr=""><img src="/assets/images/genesis-ignite/qr-feedback.png" alt="QR code: Genesis Ignite feedback form" width="800" height="800" loading="lazy"><span>Scan me</span></div>
 
@@ -2028,10 +2054,10 @@
         </div>
       </div>
       <div style="display:flex; flex-direction:column; align-items:center; gap:22px; text-align:center;">
-        <h2 style="margin:0; font-size:clamp(64px, min(13vw, 17vh), 200px); font-weight:900; line-height:0.88; letter-spacing:-0.05em; color:#3BC0D5;">Thank You</h2>
-        <span style="display:inline-flex; align-items:center; height:52px; padding:0 30px; border-radius:999px; background:#3BC0D5; color:#FFFFFF; font-size:clamp(18px, 2vw, 22px); font-weight:900; box-shadow:0 14px 30px -14px rgba(59,192,213,0.9);">Genesis Ignite</span>
-        <span style="display:inline-flex; align-items:center; height:44px; padding:0 24px; border-radius:999px; background:rgba(15,107,102,0.06); border:1px solid rgba(15,107,102,0.22); font-size:16px; font-weight:700;">Support Contact: Team Genesis Evaluation</span>
-        <span style="font-size:15px; font-weight:700; color:rgba(15,107,102,0.8);">{{ closingLabel }}</span>
+        <h2 style="margin:0; font-size:clamp(64px, min(13vw, 17vh), 200px); font-weight:900; line-height:0.88; letter-spacing:-0.05em; color:#B5C98E;">Thank You</h2>
+        <span style="display:inline-flex; align-items:center; height:52px; padding:0 30px; border-radius:999px; background:#B5C98E; color:#FFFFFF; font-size:clamp(18px, 2vw, 22px); font-weight:900; box-shadow:0 14px 30px -14px rgba(181,201,142,0.9);">Genesis Ignite</span>
+        <span style="display:inline-flex; align-items:center; height:44px; padding:0 24px; border-radius:999px; background:rgba(27,26,23,0.06); border:1px solid rgba(27,26,23,0.22); font-size:16px; font-weight:700;">Support Contact: Team Genesis Evaluation</span>
+        <span style="font-size:15px; font-weight:700; color:rgba(27,26,23,0.8);">{{ closingLabel }}</span>
       </div>
     </div>
   </section>
@@ -2047,9 +2073,6 @@ const SESSION = {
   date: 'January 05, 2027',  // e.g. '27 December 2026'
   day: '',           // e.g. 'Saturday'
   facilitators: ['Muhammad Adil', 'Hasnain Murad'],
-  // The facilitators' photos on the first slide: the home page's team cut-outs, by id
-  // (/assets/images/team-cards/team-card-<id>.webp). [] shows none.
-  photos: ['adil', 'hasnain'],
 };
 // ===================================================================================================
 
@@ -2059,7 +2082,7 @@ class Component extends DCLogic {
     const f = session.facilitators.filter(Boolean);
     const facilitatorsLabel = (f.length > 1 ? 'Facilitators: ' : 'Facilitator: ') + (f.length > 1 ? f.slice(0, -1).join(', ') + ' & ' + f[f.length - 1] : (f[0] || 'Team Genesis'));
     const whenLabel = [session.day, session.date].filter(Boolean).join(' · ');
-    const T = '#0F6B66', B = '#3BC0D5';
+    const T = '#1B1A17', B = '#B5C98E';
     const pad = (n) => String(n).padStart(2, '0');
 
     const comps = [
@@ -2103,9 +2126,8 @@ class Component extends DCLogic {
       ['Real-World Connection', ['Strong and authentic connection to real-world issues.', 'Moderate to strong connection through questions investigated.', 'Strong connection through real-world problems and applications.', 'Limited or indirect connection to the real world.']],
       ['Example', ['Design a rainwater harvesting system for our school.', 'Why do leaves change color in autumn?', 'Build a bridge using engineering principles.', 'Solve worksheet problems on fractions.']]
     ];
-    const people = (session.photos || []).map((id, i) => ({ src: '/assets/images/team-cards/team-card-' + id + '.webp', alt: session.facilitators[i] || '', k: id }));
     return {
-      session, facilitatorsLabel, whenLabel, people,
+      session, facilitatorsLabel, whenLabel,
       closingLabel: ['Genesis Ignite 2026-27', session.school, whenLabel].filter(Boolean).join(' · '),
       agenda: sections.map((t, i) => ({ n: pad(i + 1), t, href: '#s' + pad(i + 1) })),
       objectives: [

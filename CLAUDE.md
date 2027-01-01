@@ -140,26 +140,24 @@ owner updates the school, date, day and facilitators in the `SESSION` block at t
 `python3 -I tools/build-from-design.py --page "Genesis Ignite"`. Keep the school name out of the URL and the page
 title. It is `noindex, nofollow`, not linked from the nav or the search, and in `INTERNAL_PAGES` in the build script,
 so it gets no "Explore our programmes" button. It has **no nav bar and no footer** (the owner asked for no nav).
-The look is "exactly the reference's styling, in our colour theme" (the owner's words; a clean agency site):
-`tools/snippets/ignite-theme.js`, which also holds the **slide change** (the next slide rises over the last;
-`__gesDeckTransition`). **Light slides** are off-white with white cards and solid stormy teal feature cards, Pacific
-blue pills and buttons, and large regular-weight headlines. **Teal slides** (`DARK`: objectives, components, prophetic
-pedagogy, skills in action) have the headline on the left and, on the right, the boxes as plain features under a
-four-part Pacific blue mark. **The window a box opens into** is restyled by the same file (flat off-white, teal for a
-teal slide's box via `data-from`; heading left, content in white cards; no dark glass, grid, glows or big outline
-lettering, which the Booklet keeps). A box with `data-zoom-img` shows that picture on the right of its window
-(Scenario A in PBL or Not: `scenario-a.webp`, the owner's picture; set `img` in the scenarios list for others). **First slide** (`[data-igc]`): a
-centred headline "Genesis Ignite at <school>" and the date, then a partnership lockup (the Genesis logo × the school's logo, `SESSION.schoolLogo`, a file in
-`assets/images/genesis-ignite/`; change it with the school). The owner removed the button and cards.
-Slides are **moved with the keyboard** (the owner asked). At the owner's request there is no navigation bar on
-the first slide, no on-screen arrows or slide numbers (on the deck or in an opened box) and no voice control. **No facilitator
-photos** and no agenda boxes (the owner removed them). Subject Mapping has a wide training photo
-(`assets/images/genesis-ignite/hero.webp`). No on-page instructions ("click to open", key hints): the owner asked for
-none. Every arrow is the owner's arrow icon, `<i class="ges-arr">` (a CSS mask in `zoom-boxes.js`; it points left,
-`data-dir="r"` right, `"ur"` up-right). The other images are the deck's two QR codes in
-`assets/images/genesis-ignite/` (outside `assets/img/`, which the build wipes): `qr-best-experience.png` (the "Best
-Experience" Padlet, in Section 01's Reflect box) and `qr-feedback.png` (the feedback form's me-qr link, in the Debrief
-box). Each shows small in its box and large beside the text when the box opens (`data-zoom-split`).
+**Design system** (January 2027; the owner asked for the whole deck to be "very neat and clean, sophisticated, modern",
+after current web design trends): `tools/snippets/ignite-theme.js` with the `gx-*` classes in the design source. Warm
+off-white slides, typography first (Lato 900 headlines with one teal word), the same header on every content slide
+(number + eyebrow, headline, the instruction box on the right; left column on the `gx-split` slides), one grid of white
+hairline cards that fills the screen, at most one stormy teal card per slide, Pacific blue buttons; only the closing
+slide is full teal. All sizes follow `--u` (min of a share of width and height), so slides look alike on any projector;
+phones get one column. The same file holds the **slide change** (a short fade and rise, no `fill`: a held animation
+gets revived by the deck and leaves slides faded) and styles the **window a box opens into** (flat off-white, heading
+left, content in white cards; the Booklet keeps the dark glass). A box with `data-zoom-img` shows that picture on the
+right of its window (Scenario A: `scenario-a.webp`, the owner's picture; set `img` in the scenarios list for others).
+**Cover**: partner logos (Genesis × the school's, `SESSION.schoolLogo`, a file in `assets/images/genesis-ignite/`),
+"Genesis Ignite", school and date, and the training photo (`hero.webp`, also on Subject Mapping). At the owner's
+request there is no navigation bar, no on-screen arrows or slide numbers, no voice control, no facilitator photos, no
+agenda boxes and no on-page instructions; slides are **moved with the keyboard**. Every arrow is the owner's arrow icon,
+`<i class="ges-arr">` (a CSS mask in `zoom-boxes.js`; it points left, `data-dir="r"` right, `"ur"` up-right). The other
+images are the deck's two QR codes in `assets/images/genesis-ignite/` (outside `assets/img/`, which the build wipes):
+`qr-best-experience.png` (Section 01's Reflect card) and `qr-feedback.png` (the Debrief card). Each shows small on the
+slide and large when its box opens (`data-zoom-split`).
 
 It is a **tab deck** (`tools/snippets/ignite-deck.js`, added by `patch_page('Genesis Ignite')`): each `<section>` of
 `main[data-ig-deck]` is one full screen, with **no bar at the top** (the owner asked for it to be removed), and on this page no on-screen
